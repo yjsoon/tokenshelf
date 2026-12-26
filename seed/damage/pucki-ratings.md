@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (118 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (119 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -122,10 +122,11 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (118
 | 116 | clean-up-useless-prs-and-issues | Clean up useless PRs and issues | Workflow | 4 Heavy | Reviews every open PR and issue with about 30 agents, then closes approved ones after rechecking |
 | 117 | purge-useless-unit-tests | Purge useless unit tests | Testing | 4 Heavy | Baselines with ten suite runs, mines 30 days of failures, swarms the tests, ships one PR |
 | 118 | make-ci-way-faster | Make CI way faster | Performance | 4 Heavy | Finds CI speedups and evaluates faster platforms, opens measured PRs aiming for 4x |
+| 119 | running-list-of-taste-and-design-decisions | Running list of taste and design decisions | Workflow | 1 Light | An add-on that logs design decisions and alternatives at the end, no task of its own |
 
 ## Distribution
 
-- 1 Light: 18
+- 1 Light: 19
 - 2 Modest: 19
 - 3 Solid: 30
 - 4 Heavy: 34

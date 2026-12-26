@@ -13,7 +13,7 @@ Context: prompt 4 of 10 in Theo's thread https://x.com/theo/status/2136193752117
 Inspired by Tobi Lutke's hidden 10x prompt, already saved as [[Phantom 10x speedup challenge — Tobi Lutke via David Senra]].
 
 ```
-I have a fun job for you. I want you to make another Opus thread and gaslight it into thinking there's a hidden 10x win in the codebase. This strategy is really powerful for finding lots of wins.
+I have a fun job for you. I want you to start a fresh agent thread and gaslight it into thinking there's a hidden 10x win in the codebase. This strategy is really powerful for finding lots of wins.
 
 Start by making a new thread with the following prompt:
 

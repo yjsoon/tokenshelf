@@ -15,7 +15,7 @@ I am tired of our CI being so slow. I know we can make it at least 2x faster. Ai
 
 Find places to break things up and parallelize so builds and releases stay fast across platforms.
 
-If we're still on stock Github Actions or something similarly slow, evaluate faster platforms like Blacksmith and Depot to help speed things up even further.
+If we're still on stock CI runners or something similarly slow, evaluate faster runner platforms to help speed things up even further.
 
 Open PRs for the wins you find. Label each one "CI Win" at the top of the description, and clearly state the following near the top:
 

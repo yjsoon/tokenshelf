@@ -823,5 +823,12 @@
     "category": "Performance",
     "damage": 4,
     "reason": "Finds CI speedups and evaluates faster platforms, opens measured PRs aiming for 4x"
+  },
+  {
+    "id": "running-list-of-taste-and-design-decisions",
+    "title": "Running list of taste and design decisions",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "An add-on that logs design decisions and alternatives at the end, no task of its own"
   }
 ]

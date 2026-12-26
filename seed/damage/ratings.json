@@ -966,5 +966,13 @@
     "pucki": 4,
     "model": 4,
     "reason": "Measured CI PRs and platform evaluation, aiming for a 4× speedup"
+  },
+  {
+    "id": "running-list-of-taste-and-design-decisions",
+    "title": "Running list of taste and design decisions",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "Logs design choices and alternatives while working, no task of its own"
   }
 ]
