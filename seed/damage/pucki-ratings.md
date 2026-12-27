@@ -1,4 +1,4 @@
-# Token Sink damage ratings: Pucki first pass
+# Token Shelf damage ratings: Pucki first pass
 
 Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (126 cards).
 

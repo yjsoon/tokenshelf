@@ -24,8 +24,8 @@ const xqc = 'https://github.com/malonehedges/XQC-SWARM/blob/main/SKILL.md'
 
 test('link previews identify each page without JavaScript and share the static card', () => {
   for (const [page, path, title] of [
-    ['index', '/', 'Prompts for coding agents · Token Sink'],
-    ['glossary', '/glossary', 'Glossary · Token Sink'],
+    ['index', '/', 'Prompts for coding agents · Token Shelf'],
+    ['glossary', '/glossary', 'Glossary · Token Shelf'],
   ]) {
     const html = readFileSync(`dist/${page}.html`, 'utf8')
     const tags = [...html.matchAll(/property="og:(\w+)"\s+content="([^"]+)"/g)]

@@ -1,5 +1,5 @@
 {
-  "name": "tokensink",
+  "name": "tokenshelf",
   "private": true,
   "scripts": {
     "build": "node build.mjs",

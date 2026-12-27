@@ -392,7 +392,7 @@ cpSync('public', 'dist', { recursive: true })
 writeFileSync(
   'dist/glossary.html',
   readFileSync('public/index.html', 'utf8')
-    .replaceAll('Prompts for coding agents · Token Sink', 'Glossary · Token Sink')
+    .replaceAll('Prompts for coding agents · Token Shelf', 'Glossary · Token Shelf')
     .replace('content="https://tokensink.tk.sg/"', 'content="https://tokensink.tk.sg/glossary"')
     .replace('/shelf-cat.svg', '/reading-cat.svg'),
 )
