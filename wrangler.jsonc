@@ -1,9 +1,13 @@
 {
-  "name": "tokensink",
+  "name": "tokenshelf",
   "account_id": "b8b1032c61d9475cd00229c74db7ec72",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./dist" },
-  "routes": [{ "pattern": "tokensink.tk.sg", "custom_domain": true }]
+  "main": "worker.mjs",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [
+    { "pattern": "tokenshelf.tk.sg", "custom_domain": true },
+    { "pattern": "tokensink.tk.sg", "custom_domain": true }
+  ]
 }

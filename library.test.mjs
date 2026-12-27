@@ -31,9 +31,19 @@ test('link previews identify each page without JavaScript and share the static c
     const tags = [...html.matchAll(/property="og:(\w+)"\s+content="([^"]+)"/g)]
     const og = Object.fromEntries(tags.map(([, key, value]) => [key, value]))
     assert.equal(og.title, title)
-    assert.equal(og.url, `https://tokensink.tk.sg${path}`)
-    assert.equal(og.image, 'https://tokensink.tk.sg/og.png')
+    assert.equal(og.url, `https://tokenshelf.tk.sg${path}`)
+    assert.equal(og.image, 'https://tokenshelf.tk.sg/og.png')
   }
+})
+
+test('old tokensink.tk.sg links redirect to the same page on tokenshelf.tk.sg', async () => {
+  const { default: worker } = await import('./worker.mjs')
+  const env = { ASSETS: { fetch: (request) => new Response(`asset ${new URL(request.url).pathname}`) } }
+  const old = await worker.fetch(new Request('https://tokensink.tk.sg/prompts/no-tautological-tests.txt?q=a'), env)
+  assert.equal(old.status, 301)
+  assert.equal(old.headers.get('location'), 'https://tokenshelf.tk.sg/prompts/no-tautological-tests.txt?q=a')
+  const current = await worker.fetch(new Request('https://tokenshelf.tk.sg/glossary'), env)
+  assert.equal(await current.text(), 'asset /glossary')
 })
 
 test('every seed note has at least one card', () => {

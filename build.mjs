@@ -393,7 +393,7 @@ writeFileSync(
   'dist/glossary.html',
   readFileSync('public/index.html', 'utf8')
     .replaceAll('Prompts for coding agents · Token Shelf', 'Glossary · Token Shelf')
-    .replace('content="https://tokensink.tk.sg/"', 'content="https://tokensink.tk.sg/glossary"')
+    .replace('content="https://tokenshelf.tk.sg/"', 'content="https://tokenshelf.tk.sg/glossary"')
     .replace('/shelf-cat.svg', '/reading-cat.svg'),
 )
 for (const [path, content] of localFiles) writeFileSync(`dist${path}`, content)

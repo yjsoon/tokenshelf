@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (126 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (126 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
