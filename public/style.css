@@ -295,7 +295,12 @@ aside summary small {
   text-align: center;
   padding: 28px 0;
 }
-/* JRR Token peeks over the line when nothing matches. */
+/* JRR Token peeks over the line when nothing matches, unimpressed, as in logo-squint.svg. */
+.peek .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1 0.22;
+}
 .peek {
   display: block;
   width: 44px;
