@@ -85,10 +85,13 @@ function damage({ level, pucki, model, astra, reason }) {
 }
 
 const bySlug = Object.fromEntries(prompts.map((p) => [p.slug, p]))
+// Below 0.4 a card's closest card is usually unrelated, so the card names no other.
 function repeat({ score, closest, signal, kept }) {
-  const by = signal === 'subject' ? 'its title’s subject phrase' : 'wording'
-  const def = `How much this card repeats its closest card, from 0 to 1, by ${by}. Tests flag scores over 0.75.${kept ? ` Kept: ${kept}.` : ''}`
-  return `<span tabindex="0" class="repeat" data-def="${escape(def)}">Repeat ${score.toFixed(2)}</span><span aria-hidden="true">·</span><span>closest: <a href="#${closest}">${escape(bySlug[closest].title)}</a></span>`
+  if (score < 0.4) return ''
+  const near = score > 0.75
+  const why = signal === 'subject' ? 'Both cards cover the same subject in different words.' : `Much of the wording ${near ? 'is the same' : 'matches'}.`
+  const def = `${why}${kept ? ` Kept on purpose. ${kept}.` : ''}`
+  return `<span aria-hidden="true">·</span><span><span tabindex="0" class="repeat" data-def="${escape(def)}">${near ? 'Near copy of' : 'Similar to'}</span> <a href="#${closest}">${escape(bySlug[closest].title)}</a></span>`
 }
 
 function card(p, id, { text, freshness, label, def }) {
@@ -106,7 +109,7 @@ function card(p, id, { text, freshness, label, def }) {
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
     <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}${p.edited ? ` · ${escape(p.edited)}` : ''}</span>${sources}</footer>
-    <div class="meta"><span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span><span aria-hidden="true">·</span>${damage(p.damage)}<span aria-hidden="true">·</span>${repeat(p.repeat)}</div>
+    <div class="meta"><span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span><span aria-hidden="true">·</span>${damage(p.damage)}${repeat(p.repeat)}</div>
   </article>`
 }
 

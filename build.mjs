@@ -377,8 +377,8 @@ for (const p of prompts) {
 }
 if (ratings.size) throw Error(`Unused damage ratings: ${[...ratings.keys()]}`)
 
-// Each card shows its closest card by the same score npm test checks. Pairs that seed/repeats.json keeps
-// still count here, so they show their real score and the reason they stay.
+// Each card records its closest card by the same score npm test checks, and close pairs link to each other.
+// Pairs that seed/repeats.json keeps still count here, so they show as close along with the reason they stay.
 const kept = JSON.parse(readFileSync('seed/repeats.json', 'utf8'))
 scoreRepeats(prompts).forEach(({ score, closest, signal }, i) => {
   const p = prompts[i]

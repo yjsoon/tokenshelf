@@ -329,7 +329,6 @@ aside summary small {
   cursor: help;
 }
 .repeat {
-  font-variant-numeric: tabular-nums;
   line-height: 24px;
 }
 .meta a {

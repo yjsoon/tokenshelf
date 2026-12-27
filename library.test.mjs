@@ -99,7 +99,7 @@ test('no card repeats another unless seed/repeats.json keeps the pair, with a re
   )
 })
 
-test('every card shows its repeat score and links to its closest card, kept pairs included', () => {
+test('every card knows its closest card and score, kept pairs included', () => {
   const ids = new Set(prompts.map((p) => p.slug))
   assert.equal(ids.size, prompts.length)
   // Card anchors share the page with these element ids.
