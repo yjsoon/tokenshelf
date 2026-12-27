@@ -114,5 +114,10 @@
   "tool call": "A request from an AI model to run an outside tool and give it the result.",
   "wall time": "The real time a task takes from start to finish, including any waiting.",
   "rate limit": "A cap a service puts on how many requests a client can make in a given period. Requests over the cap are slowed or refused.",
-  "hill climb": "Improve a result one small change at a time: measure each change, keep it if the score goes up, and repeat until it stops improving or reaches the goal."
+  "hill climb": "Improve a result one small change at a time: measure each change, keep it if the score goes up, and repeat until it stops improving or reaches the goal.",
+  "migration": "A scripted, one-time change that moves a database or system from its old structure to a new one.",
+  "database constraint": "A rule the database itself enforces on the data it stores. It rejects any write that would break the rule.",
+  "payload": "The data that a request, message or queued job carries.",
+  "staging": "A copy of the live system where changes are tried before real users see them.",
+  "source of truth": "The one place that holds the official version of a piece of data. Every other copy should follow it."
 }

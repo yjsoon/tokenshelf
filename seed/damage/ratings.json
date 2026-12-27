@@ -991,5 +991,47 @@
     "pucki": 1,
     "model": 1,
     "reason": "Three style rules for an explainer script, no task of its own"
+  },
+  {
+    "id": "retries-and-races",
+    "title": "Retries and races",
+    "damage": 3,
+    "pucki": 4,
+    "model": 3,
+    "astra": 3,
+    "reason": "Audits every write for duplicates and races; outlines tests, proposes fixes"
+  },
+  {
+    "id": "half-finished-work",
+    "title": "Half-finished work",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Traces every multi-system operation for crash gaps; report only"
+  },
+  {
+    "id": "deploy-safety",
+    "title": "Deploy safety",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Replays 20 migrations against mixed versions and rollback; lists CI checks"
+  },
+  {
+    "id": "silent-failures",
+    "title": "Silent failures",
+    "damage": 3,
+    "pucki": 3,
+    "model": 4,
+    "astra": 3,
+    "reason": "Ten flows, reproduces every silent failure in staging, proposes alerts"
+  },
+  {
+    "id": "multiple-sources-of-truth",
+    "title": "Multiple sources of truth",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Maps every duplicated fact and checks real data for disagreements"
   }
 ]

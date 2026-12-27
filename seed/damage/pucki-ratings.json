@@ -844,5 +844,40 @@
     "category": "Writing",
     "damage": 1,
     "reason": "Three style rules for one explainer video, no task of its own"
+  },
+  {
+    "id": "retries-and-races",
+    "title": "Retries and races",
+    "category": "Review",
+    "damage": 4,
+    "reason": "Repo-wide hunt for duplicate, overwritten or lost writes, with a failing test outlined and a fix proposed for each"
+  },
+  {
+    "id": "half-finished-work",
+    "title": "Half-finished work",
+    "category": "Review",
+    "damage": 3,
+    "reason": "Repo-wide audit of multi-system operations and crash gaps, reported rather than fixed"
+  },
+  {
+    "id": "deploy-safety",
+    "title": "Deploy safety",
+    "category": "Lint & guardrails",
+    "damage": 3,
+    "reason": "Reviews the last 20 migrations and API changes for rollback breaks and lists CI patterns"
+  },
+  {
+    "id": "silent-failures",
+    "title": "Silent failures",
+    "category": "Testing",
+    "damage": 3,
+    "reason": "Checks the 10 most important flows for unnoticed failures and proposes one alert each"
+  },
+  {
+    "id": "multiple-sources-of-truth",
+    "title": "Multiple sources of truth",
+    "category": "Review",
+    "damage": 3,
+    "reason": "Repo-wide search for facts stored twice, reporting owners, sync and disagreements"
   }
 ]

@@ -356,6 +356,11 @@ add('Make CI way', 'Performance', ['Make CI way faster'], { edited })
 add('Running list', 'Workflow', ['Running list of taste and design decisions'])
 add('CI guardrails', 'Lint & guardrails', ['CI guardrails from past regressions'])
 add('Better explainer', 'Writing', ['Better explainer videos'])
+add('Retries', 'Review', ['Retries and races'])
+add('Half-finished', 'Review', ['Half-finished work'])
+add('Deploy safety', 'Lint & guardrails', ['Deploy safety'])
+add('Silent', 'Testing', ['Silent failures'])
+add('Multiple', 'Review', ['Multiple sources of truth'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

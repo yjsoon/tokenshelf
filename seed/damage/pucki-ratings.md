@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (121 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (126 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -125,11 +125,16 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (121
 | 119 | running-list-of-taste-and-design-decisions | Running list of taste and design decisions | Workflow | 1 Light | An add-on that logs design decisions and alternatives at the end, no task of its own |
 | 120 | ci-guardrails-from-past-regressions | CI guardrails from past regressions | Lint & guardrails | 4 Heavy | Mines every past bug and regression, adds CI checks, and iterates toward preventing 90% |
 | 121 | better-explainer-videos | Better explainer videos | Writing | 1 Light | Three style rules for one explainer video, no task of its own |
+| 122 | retries-and-races | Retries and races | Review | 4 Heavy | Repo-wide hunt for duplicate, overwritten or lost writes, with a failing test outlined and a fix proposed for each |
+| 123 | half-finished-work | Half-finished work | Review | 3 Solid | Repo-wide audit of multi-system operations and crash gaps, reported rather than fixed |
+| 124 | deploy-safety | Deploy safety | Lint & guardrails | 3 Solid | Reviews the last 20 migrations and API changes for rollback breaks and lists CI patterns |
+| 125 | silent-failures | Silent failures | Testing | 3 Solid | Checks the 10 most important flows for unnoticed failures and proposes one alert each |
+| 126 | multiple-sources-of-truth | Multiple sources of truth | Review | 3 Solid | Repo-wide search for facts stored twice, reporting owners, sync and disagreements |
 
 ## Distribution
 
 - 1 Light: 20
 - 2 Modest: 19
-- 3 Solid: 30
-- 4 Heavy: 35
+- 3 Solid: 34
+- 4 Heavy: 36
 - 5 Wrecking ball: 17
