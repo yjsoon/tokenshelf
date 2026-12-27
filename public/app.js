@@ -116,8 +116,12 @@ async function copy(button, text) {
     attempt.timer = setTimeout(resetCopy, 1800)
   } catch {
     if (attempt !== copyAttempt) return
+    if (document.activeElement !== attempt.focus) {
+      button.textContent = 'Copy failed'
+      attempt.timer = setTimeout(resetCopy, 1800)
+      return
+    }
     button.textContent = 'Copy manually'
-    if (document.activeElement !== attempt.focus) return
     const article = button.closest('article')
     if (article.querySelector('details')) {
       const field = document.createElement('textarea')
@@ -125,7 +129,10 @@ async function copy(button, text) {
       field.readOnly = true
       field.value = text
       article.querySelector('h2').after(field)
-      field.onblur = () => field.remove()
+      field.onblur = () => {
+        field.remove()
+        if (attempt === copyAttempt) resetCopy()
+      }
       field.focus()
       field.select()
       field.scrollTop = 0
