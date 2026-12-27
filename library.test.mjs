@@ -22,6 +22,20 @@ const models = JSON.parse(readFileSync('models.json'))
 // YJ supplied this source; the note is the SKILL.md itself.
 const xqc = 'https://github.com/malonehedges/XQC-SWARM/blob/main/SKILL.md'
 
+test('link previews identify each page without JavaScript and share the static card', () => {
+  for (const [page, path, title] of [
+    ['index', '/', 'Prompts for coding agents · Token Sink'],
+    ['glossary', '/glossary', 'Glossary · Token Sink'],
+  ]) {
+    const html = readFileSync(`dist/${page}.html`, 'utf8')
+    const tags = [...html.matchAll(/property="og:(\w+)"\s+content="([^"]+)"/g)]
+    const og = Object.fromEntries(tags.map(([, key, value]) => [key, value]))
+    assert.equal(og.title, title)
+    assert.equal(og.url, `https://tokensink.tk.sg${path}`)
+    assert.equal(og.image, 'https://tokensink.tk.sg/og.png')
+  }
+})
+
 test('every seed note has at least one card', () => {
   assert.deepEqual(Object.keys(byNote).sort(), notes.toSorted())
 })

@@ -6,7 +6,6 @@ const tip = $('#tip')
 const status = $(glossary ? '.hero p' : 'aside small')
 $(glossary ? '#glossary' : '#library').ariaCurrent = 'page'
 if (glossary) {
-  document.title = 'Glossary · Token Sink'
   $('h1').textContent = 'Glossary'
   status.textContent = 'Terms from the prompt library.'
   status.role = 'status'

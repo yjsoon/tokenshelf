@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 136" fill="none" stroke="#171617" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-  <path stroke-width="12" d="M119 88c49 9 49-46 36-62-15-19-30-6-18 5 11 10 12 29-4 32"/>
+  <path fill="#171617" stroke="none" d="M128 78C157 62 154 18 135 24C125 27 122 16 132 11C165-5 185 68 143 91Z"/>
   <ellipse cx="98" cy="76" rx="50" ry="37" fill="#171617"/>
   <g transform="translate(17 -6)">
     <path fill="#171617" d="M16 60 19 12q1-6 7-1l21 17q12-3 24 0L92 10q6-5 6 4l3 42c4 42-91 44-85 4Z"/>
@@ -21,8 +21,12 @@
       <path d="M55 52h6"/>
     </g>
   </g>
-  <path fill="#ef4035" d="M16 69l64 15 65-15-6 52-58 12-59-12Z"/>
-  <path fill="#fff" d="M23 63q30-4 57 20 25-23 58-20l-4 47q-26-1-53 15-29-16-54-15Z"/>
-  <path d="M80 83l1 42m-45-48q18 1 32 11m-30-1q16 0 30 10m25-9q15-11 32-12m-31 20q12-9 26-10" stroke-width="2.6"/>
+  <path fill="white" d="M21 71l4-10q30-2 55 18 26-20 55-18l5 10-59 17Z"/>
+  <path fill="#ef4035" d="M16 69l58 13q6 2 13 0l58-13-6 51-52 12q-6 2-12 0l-53-12Z"/>
+  <path d="M74 82l1 50m12-50v50M74 91q6 2 13 0m-12 32q6 2 12 0" stroke-width="2.6"/>
+  <g transform="translate(109 100) skewY(-13) skewX(-4) scale(1.4) translate(-16 -16)">
+    <path stroke="#fff" stroke-width="2.8" stroke-linejoin="miter" stroke-linecap="butt" d="m7 9 7 7-7 7"/>
+    <path fill="#fff" stroke="none" d="M15 20h10a5 5 0 0 1-10 0Z"/>
+  </g>
   <path d="M14 96c-8-16 19-18 20-5q1 12-17 10Zm131-13c16 3 11 23-10 18q-15-12 10-18Z" fill="#171617"/>
 </svg>
