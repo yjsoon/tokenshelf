@@ -127,7 +127,7 @@ async function copy(button, text) {
   try {
     await navigator.clipboard.writeText(text)
     if (attempt !== copyAttempt) return
-    button.innerHTML = icons.check + 'Copied'
+    button.innerHTML = icons['paw-print'] + 'Copied'
     attempt.timer = setTimeout(resetCopy, 1800)
   } catch {
     if (attempt !== copyAttempt) return
@@ -202,8 +202,12 @@ const definitions = words.toSorted((a, b) => a.localeCompare(b)).map((word) => {
   return { row, term: word.toLowerCase(), index: `${word} ${terms[word]}`.toLowerCase() }
 })
 const empty = document.createElement('p')
+const message = new Text()
 const clear = document.createElement('button')
 empty.className = 'empty'
+// JRR Token's head from the logo, cropped below the nose.
+empty.innerHTML = `<span class="peek" aria-hidden="true"><svg viewBox="0 1 32 21">${$('.brand .face').outerHTML}</svg></span>`
+empty.append(message, clear)
 results.append(leadingTerms, empty, relatedTerms)
 const filters = $('#filters')
 if (filters) {
@@ -313,11 +317,10 @@ function render() {
   const filtered = hasMatches || (category !== all && matches.length > 0)
   empty.hidden = promptCount > 0 || (total > 0 && !filtered)
   if (!empty.hidden) {
-    empty.textContent = filtered
+    message.data = filtered
       ? 'Filters are hiding matches.'
       : glossary ? 'No matching terms.' : 'No matches.'
     clear.textContent = filtered ? 'Clear filters' : 'Clear search'
-    empty.append(clear)
     clear.onclick = () => {
       if (filtered) {
         category = all

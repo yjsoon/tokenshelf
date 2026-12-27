@@ -391,12 +391,19 @@ scoreRepeats(prompts).forEach(({ score, closest, signal }, i) => {
 
 rmSync('dist', { recursive: true, force: true })
 cpSync('public', 'dist', { recursive: true })
+// The logo and JRR Token are inlined so CSS can animate their parts without another request.
+const svg = (file, attributes) =>
+  readFileSync(`public/${file}`, 'utf8').trim().replace('<svg ', `<svg aria-hidden="true" ${attributes} `)
+const page = (cat) =>
+  readFileSync('public/index.html', 'utf8')
+    .replace('<img alt="" width="31" height="31" src="/logo.svg" />', svg('logo.svg', 'width="31" height="31"'))
+    .replace('<img src="/shelf-cat.svg" alt="" />', svg(cat, `class="${cat.slice(0, -4)}"`))
+writeFileSync('dist/index.html', page('shelf-cat.svg'))
 writeFileSync(
   'dist/glossary.html',
-  readFileSync('public/index.html', 'utf8')
+  page('reading-cat.svg')
     .replaceAll('Prompts for coding agents · Token Shelf', 'Glossary · Token Shelf')
-    .replace('content="https://tokenshelf.tk.sg/"', 'content="https://tokenshelf.tk.sg/glossary"')
-    .replace('/shelf-cat.svg', '/reading-cat.svg'),
+    .replace('content="https://tokenshelf.tk.sg/"', 'content="https://tokenshelf.tk.sg/glossary"'),
 )
 for (const [path, content] of localFiles) writeFileSync(`dist${path}`, content)
 const font = 'node_modules/@fontsource-variable/dm-sans'
@@ -408,7 +415,7 @@ for (const key of [
   ...Object.values(categories),
   'arrow-up-right',
   'copy',
-  'check',
+  'paw-print',
   'search',
   'book-open',
   'library',
