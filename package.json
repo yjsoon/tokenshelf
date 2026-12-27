@@ -4,6 +4,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "npm run build && node --test",
+    "repeats": "node repeats.mjs",
     "deploy": "npm test && wrangler deploy"
   },
   "devDependencies": {

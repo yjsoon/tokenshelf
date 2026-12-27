@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { scoreRepeats, threshold } from './repeats.mjs'
 
 const notes = readdirSync('seed/prompts').filter((name) => name.endsWith('.md'))
 const seed = (name) => readFileSync(`seed/prompts/${name}`, 'utf8').replaceAll('\r\n', '\n')
@@ -57,6 +58,45 @@ test('every card has a damage level, Pucki’s unchanged first pass and a short 
     assert.equal(astra === undefined, pucki === model, title)
     assert.equal(level, median, title)
   }
+})
+
+test('no card repeats another unless seed/repeats.json keeps the pair, with a reason', () => {
+  const kept = JSON.parse(readFileSync('seed/repeats.json'))
+  const titles = new Set(prompts.map((p) => p.title))
+  for (const { cards, reason } of kept) {
+    assert.ok(cards.length === 2 && cards.every((t) => titles.has(t)), String(cards))
+    assert.ok(reason?.trim(), String(cards))
+  }
+  const repeats = scoreRepeats(prompts, kept.map((r) => r.cards)).filter((r) => r.score > threshold)
+  assert.deepEqual(
+    repeats.map((r) => `${r.title} repeats ${r.closest} (${r.score} ${r.signal})`),
+    [],
+    'Rework the card, or keep the pair in seed/repeats.json with a reason',
+  )
+})
+
+test('the repeat check flags a repost and the same task in new words, but not an edit', () => {
+  // Marko Marinovic's first prompt asks for Find implicit state machines in other words.
+  const marko = `Find every implicit state machine in this codebase: status spread across booleans, nullable fields, timestamps and strings. Then list the rules we assume are always true, like "an order has one successful payment".
+
+For each, show what we intended, what the data actually allows, and where it's enforced: database, types, app code or nowhere. Show me the impossible states that are reachable, with the exact path that gets there.
+
+Propose the smallest change that makes each bad state impossible.`
+  // George nurijanian's repost of Deeper, not bigger, which adds "and then run it."
+  const george =
+    'I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I’m not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that and then run it.'
+  const scores = scoreRepeats([
+    ...prompts,
+    { title: 'Implicit states and unwritten rules', text: marko },
+    { title: 'Deeper, and run it', text: george },
+  ])
+  const score = (title) => scores.find((r) => r.title === title)
+  assert.equal(score('Implicit states and unwritten rules').closest, 'Find implicit state machines')
+  assert.ok(score('Implicit states and unwritten rules').score > threshold)
+  assert.equal(score('Deeper, and run it').closest, 'Deeper, not bigger')
+  assert.ok(score('Deeper, and run it').score > threshold)
+  assert.equal(score('Anti-slop design rules').closest, 'Anti-slop rules, edited')
+  assert.ok(score('Anti-slop design rules').score <= threshold)
 })
 
 test('the model table is sourced and in release order', () => {

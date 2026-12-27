@@ -1,0 +1,6 @@
+[
+  {
+    "cards": ["Add the rule to AGENTS.md", "No tautological tests"],
+    "reason": "Same rule from one note: one card is the rule, the other is the command that appends it to AGENTS.md"
+  }
+]
