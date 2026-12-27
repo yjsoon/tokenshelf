@@ -16,7 +16,12 @@ test('without JavaScript both indexes lead to the complete library text', () => 
     const { url } = index.find((item) => item.title === p.title)
     assert.ok(guide.includes(`[${p.title}](${url})`), p.title)
     assert.ok(read(url).includes(p.text), p.title)
+    if (p.edited) {
+      assert.ok(read(url).startsWith(`${p.text}\n\n---\n${p.edited} from the original: ${p.sources[0]}`))
+      assert.ok(guide.includes(`(${url}): ${p.edited} from [the original](${p.sources[0]})`))
+    }
   }
+  assert.equal(prompts.filter((p) => p.edited).length, 4)
 })
 
 test('the sweep targets edge cases and the lint prompt includes all its rules', () => {

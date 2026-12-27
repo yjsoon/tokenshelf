@@ -71,7 +71,7 @@ function card(p, id, { text, freshness, label, def }) {
   const sources = p.sources
     .map((s, i) =>
       s.startsWith('https://')
-        ? `<a href="${escape(s)}" target="_blank" rel="noopener">Source${i ? ' ' + (i + 1) : ''}${icons['arrow-up-right']}</a>`
+        ? `<a href="${escape(s)}" target="_blank" rel="noopener">${p.edited ? 'Original' : 'Source'}${i ? ' ' + (i + 1) : ''}${icons['arrow-up-right']}</a>`
         : `<a href="${p.localSource}" target="_blank" rel="noopener">${p.localSource.endsWith('.png') ? 'Screenshot' : escape(s)}${icons['arrow-up-right']}</a>`,
     )
     .join('')
@@ -81,7 +81,7 @@ function card(p, id, { text, freshness, label, def }) {
     <h3 id="title-${id}">${escape(p.title)}</h3>
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
-    <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}</span>${sources}</footer>
+    <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}${p.edited ? ` · ${escape(p.edited)}` : ''}</span>${sources}</footer>
     <div class="meta"><span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span><span aria-hidden="true">·</span>${damage(p.damage)}</div>
   </article>`
 }
@@ -142,6 +142,7 @@ const entries = (glossary ? [] : prompts).map((p, id) => {
     p.tags,
     p.publishedAt,
     p.label,
+    p.edited,
     p.reference,
     p.coder ? 'Coder’s wording' : '',
   ]

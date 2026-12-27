@@ -6,13 +6,14 @@ export const slug = (title) =>
 export function writeAgentLibrary(prompts) {
   mkdirSync('dist/prompts')
   const index = prompts.map((prompt) => {
-    const { title, category, text, reference, author, coder, sources, localSource, label } = prompt
+    const { title, category, text, reference, author, coder, sources, localSource, label, edited } = prompt
     const url = `/prompts/${slug(title)}.txt`
     const body = reference ? `${text}\n\n${reference}` : text
-    writeFileSync(`dist${url}`, `${body}\n`, { flag: 'wx' })
+    const note = edited && `${edited} from the original: ${sources[0]}`
+    writeFileSync(`dist${url}`, `${body}\n${note ? `\n---\n${note}\n` : ''}`, { flag: 'wx' })
     const line = text.replace(/\s+/g, ' ')
     const preview = line.length > 150 ? line.slice(0, 150).replace(/ \S*$/, '') + '…' : line
-    return { title, category, label, preview, url, author, coder, sources, localSource }
+    return { title, category, label, edited, preview, url, author, coder, sources, localSource }
   })
   writeFileSync('dist/prompts.json', JSON.stringify(index))
 
@@ -25,8 +26,9 @@ export function writeAgentLibrary(prompts) {
   ]
   for (const [category, entries] of Object.entries(Object.groupBy(index, (p) => p.category))) {
     lines.push('', `## ${category}`, '')
-    for (const { title, url, label } of entries) {
-      lines.push(`- [${title}](${url})${label ? `: ${label}` : ''}`)
+    for (const { title, url, label, edited, sources } of entries) {
+      const note = [label, edited && `${edited} from [the original](${sources[0]})`].filter(Boolean)
+      lines.push(`- [${title}](${url})${note.length ? `: ${note.join('. ')}` : ''}`)
     }
   }
   writeFileSync('dist/llms.txt', lines.join('\n') + '\n')

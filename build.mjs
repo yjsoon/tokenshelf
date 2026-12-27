@@ -67,7 +67,7 @@ function add(
   prefix,
   category,
   titles,
-  { author, coder = [], extract, reference, sources: declared, published, label } = {},
+  { author, coder = [], extract, reference, sources: declared, published, label, edited } = {},
 ) {
   const matches = notes.filter((n) => n.endsWith('.md') && n.startsWith(prefix))
   if (matches.length !== 1)
@@ -111,6 +111,7 @@ function add(
       approximate,
       era: era(publishedAt),
       label,
+      edited,
       reference: reference && section(reference),
     }
     if (image) {
@@ -331,16 +332,18 @@ add('Prompt stack', 'Workflow', ['Subproblems and a fresh critique'], {
   extract: ({ raw }) => [stack(raw)[2]],
 })
 
-add('Keep agent history', 'Workflow', ['Keep agent history for 6 months'])
+// These four name no specific agents, CI platforms, models or plans; the source link leads to Theo's wording.
+const edited = 'Edited to remove specific tools'
+add('Keep agent history', 'Workflow', ['Keep agent history for 6 months'], { edited })
 add('Compute bottleneck', 'Performance', ['Compute bottleneck audit'])
 add('Slow tool call', 'Performance', ['Slow tool call audit'])
-add('Hidden 10x win', 'Performance', ['Hidden 10x win hunt'])
-add('Turn history', 'Lint & guardrails', ['Turn history into evals'])
+add('Hidden 10x win', 'Performance', ['Hidden 10x win hunt'], { edited })
+add('Turn history', 'Lint & guardrails', ['Turn history into evals'], { edited })
 add('Slop audit', 'Simplification', ['Slop audit'])
 add('Cost and wait', 'Performance', ['Cost and wait audit'])
 add('Clean up useless', 'Workflow', ['Clean up useless PRs and issues'])
 add('Purge useless', 'Testing', ['Purge useless unit tests'])
-add('Make CI way', 'Performance', ['Make CI way faster'])
+add('Make CI way', 'Performance', ['Make CI way faster'], { edited })
 add('Running list', 'Workflow', ['Running list of taste and design decisions'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
