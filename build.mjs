@@ -362,6 +362,8 @@ add('Half-finished', 'Review', ['Half-finished work'])
 add('Deploy safety', 'Lint & guardrails', ['Deploy safety'])
 add('Silent', 'Testing', ['Silent failures'])
 add('Multiple', 'Review', ['Multiple sources of truth'])
+add('Derive types', 'Simplification', ['Derive types instead of redefining'])
+add('Fix this and shift', 'Lint & guardrails', ['Fix this and shift left'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

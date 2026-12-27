@@ -119,5 +119,7 @@
   "database constraint": "A rule the database itself enforces on the data it stores. It rejects any write that would break the rule.",
   "payload": "The data that a request, message or queued job carries.",
   "staging": "A copy of the live system where changes are tried before real users see them.",
-  "source of truth": "The one place that holds the official version of a piece of data. Every other copy should follow it."
+  "source of truth": "The one place that holds the official version of a piece of data. Every other copy should follow it.",
+  "shift left": "Catch a mistake earlier in the work, for example with a type check or lint rule that fails as you write code, instead of in review or after release.",
+  "coupling": "How much one piece of code depends on another. With tight coupling, changing one piece forces changes in the other."
 }

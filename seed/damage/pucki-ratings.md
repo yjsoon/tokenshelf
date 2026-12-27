@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (126 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (128 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -130,10 +130,12 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (12
 | 124 | deploy-safety | Deploy safety | Lint & guardrails | 3 Solid | Reviews the last 20 migrations and API changes for rollback breaks and lists CI patterns |
 | 125 | silent-failures | Silent failures | Testing | 3 Solid | Checks the 10 most important flows for unnoticed failures and proposes one alert each |
 | 126 | multiple-sources-of-truth | Multiple sources of truth | Review | 3 Solid | Repo-wide search for facts stored twice, reporting owners, sync and disagreements |
+| 127 | derive-types-instead-of-redefining | Derive types instead of redefining | Simplification | 1 Light | Only finds places and touches nothing, though it could lead to refactors |
+| 128 | fix-this-and-shift-left | Fix this and shift left | Lint & guardrails | 1 Light | Adds a check and a fix only for the error at hand |
 
 ## Distribution
 
-- 1 Light: 20
+- 1 Light: 22
 - 2 Modest: 19
 - 3 Solid: 34
 - 4 Heavy: 36

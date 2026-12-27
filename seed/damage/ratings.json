@@ -1033,5 +1033,23 @@
     "pucki": 3,
     "model": 3,
     "reason": "Maps every duplicated fact and checks real data for disagreements"
+  },
+  {
+    "id": "derive-types-instead-of-redefining",
+    "title": "Derive types instead of redefining",
+    "damage": 3,
+    "pucki": 1,
+    "model": 3,
+    "astra": 4,
+    "reason": "Repo-wide sweep for redefined types, separating shared ones from lookalikes"
+  },
+  {
+    "id": "fix-this-and-shift-left",
+    "title": "Fix this and shift left",
+    "damage": 2,
+    "pucki": 1,
+    "model": 2,
+    "astra": 3,
+    "reason": "One caught error: fix it, add a check, prove it fails"
   }
 ]

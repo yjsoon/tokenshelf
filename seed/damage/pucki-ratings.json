@@ -879,5 +879,19 @@
     "category": "Review",
     "damage": 3,
     "reason": "Repo-wide search for facts stored twice, reporting owners, sync and disagreements"
+  },
+  {
+    "id": "derive-types-instead-of-redefining",
+    "title": "Derive types instead of redefining",
+    "category": "Simplification",
+    "damage": 1,
+    "reason": "Only finds places and touches nothing, though it could lead to refactors"
+  },
+  {
+    "id": "fix-this-and-shift-left",
+    "title": "Fix this and shift left",
+    "category": "Lint & guardrails",
+    "damage": 1,
+    "reason": "Adds a check and a fix only for the error at hand"
   }
 ]
