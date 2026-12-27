@@ -299,7 +299,7 @@ aside summary small {
 .peek .eye {
   transform-box: fill-box;
   transform-origin: center;
-  scale: 1 0.22;
+  scale: 1 0.1;
 }
 .peek {
   display: block;
