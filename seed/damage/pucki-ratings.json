@@ -837,5 +837,12 @@
     "category": "Lint & guardrails",
     "damage": 4,
     "reason": "Mines every past bug and regression, adds CI checks, and iterates toward preventing 90%"
+  },
+  {
+    "id": "better-explainer-videos",
+    "title": "Better explainer videos",
+    "category": "Writing",
+    "damage": 1,
+    "reason": "Three style rules for one explainer video, no task of its own"
   }
 ]

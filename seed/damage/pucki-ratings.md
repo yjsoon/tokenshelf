@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (120 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (121 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -124,10 +124,11 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (120
 | 118 | make-ci-way-faster | Make CI way faster | Performance | 4 Heavy | Finds CI speedups and evaluates faster platforms, opens measured PRs aiming for 4x |
 | 119 | running-list-of-taste-and-design-decisions | Running list of taste and design decisions | Workflow | 1 Light | An add-on that logs design decisions and alternatives at the end, no task of its own |
 | 120 | ci-guardrails-from-past-regressions | CI guardrails from past regressions | Lint & guardrails | 4 Heavy | Mines every past bug and regression, adds CI checks, and iterates toward preventing 90% |
+| 121 | better-explainer-videos | Better explainer videos | Writing | 1 Light | Three style rules for one explainer video, no task of its own |
 
 ## Distribution
 
-- 1 Light: 19
+- 1 Light: 20
 - 2 Modest: 19
 - 3 Solid: 30
 - 4 Heavy: 35

@@ -983,5 +983,13 @@
     "model": 5,
     "astra": 5,
     "reason": "Mines all past regressions, then hill-climbs CI checks toward 90% coverage"
+  },
+  {
+    "id": "better-explainer-videos",
+    "title": "Better explainer videos",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "Three style rules for an explainer script, no task of its own"
   }
 ]

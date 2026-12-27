@@ -346,6 +346,7 @@ add('Purge useless', 'Testing', ['Purge useless unit tests'])
 add('Make CI way', 'Performance', ['Make CI way faster'], { edited })
 add('Running list', 'Workflow', ['Running list of taste and design decisions'])
 add('CI guardrails', 'Lint & guardrails', ['CI guardrails from past regressions'])
+add('Better explainer', 'Writing', ['Better explainer videos'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.
