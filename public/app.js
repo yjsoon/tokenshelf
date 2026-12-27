@@ -84,6 +84,13 @@ function damage({ level, pucki, model, astra, reason }) {
   return `<span tabindex="0" class="damage d${level}" role="img" aria-label="${label}" data-def="${escape(def)}"><span class="meter">${'<i></i>'.repeat(5)}</span>${word}</span>`
 }
 
+const bySlug = Object.fromEntries(prompts.map((p) => [p.slug, p]))
+function repeat({ score, closest, signal, kept }) {
+  const by = signal === 'subject' ? 'its title’s subject phrase' : 'wording'
+  const def = `How much this card repeats its closest card, from 0 to 1, by ${by}. Tests flag scores over 0.75.${kept ? ` Kept: ${kept}.` : ''}`
+  return `<span tabindex="0" class="repeat" data-def="${escape(def)}">Repeat ${score.toFixed(2)}</span><span aria-hidden="true">·</span><span>closest: <a href="#${closest}">${escape(bySlug[closest].title)}</a></span>`
+}
+
 function card(p, id, { text, freshness, label, def }) {
   const sources = p.sources
     .map((s, i) =>
@@ -92,14 +99,14 @@ function card(p, id, { text, freshness, label, def }) {
         : `<a href="${p.localSource}" target="_blank" rel="noopener">${p.localSource.endsWith('.png') ? 'Screenshot' : escape(s)}${icons['arrow-up-right']}</a>`,
     )
     .join('')
-  return `<article ${tag(p.category)}>
+  return `<article id="${p.slug}" tabindex="-1" ${tag(p.category)}>
     <button class="copy" id="copy-${id}" aria-labelledby="copy-${id} title-${id}" aria-live="polite">${icons.copy}${p.reference ? 'Copy with rules' : 'Copy'}</button>
     <div class="category"><span class="chip">${icons[categories[p.category]]}${p.category}</span>${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
     <h2 id="title-${id}">${escape(p.title)}</h2>
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
     <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}${p.edited ? ` · ${escape(p.edited)}` : ''}</span>${sources}</footer>
-    <div class="meta"><span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span><span aria-hidden="true">·</span>${damage(p.damage)}</div>
+    <div class="meta"><span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span><span aria-hidden="true">·</span>${damage(p.damage)}<span aria-hidden="true">·</span>${repeat(p.repeat)}</div>
   </article>`
 }
 
@@ -335,7 +342,7 @@ function hideTerm() {
   tip.hidden = true
 }
 function showTerm(e) {
-  if (!e.target.matches('.term, .age, .damage')) return
+  if (!e.target.matches('.term, .age, .damage, .repeat')) return
   if (e.type === 'mouseover' && activeTerm === document.activeElement) return
   hideTerm()
   activeTerm = e.target
@@ -372,3 +379,31 @@ function repositionTerm() {
 document.addEventListener('scroll', repositionTerm)
 window.addEventListener('resize', repositionTerm)
 render()
+
+// A card link clears only the search or filters that hide its card, then scrolls to and highlights it.
+function reveal(id) {
+  const entry = entries.find((e) => e.article.id === id)
+  if (!entry) return
+  if (!entry.index.includes(search.value.trim().toLowerCase())) search.value = ''
+  if (category !== all && category !== entry.category) category = all
+  if (entry.old) view.hideOld = false
+  if (entry.damage > 2) view.light = false
+  render()
+  const { article } = entry
+  article.classList.remove('flash')
+  void article.offsetWidth
+  article.classList.add('flash')
+  article.focus({ preventScroll: true })
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  article.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' })
+}
+results.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#"]')
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return
+  e.preventDefault()
+  history.pushState(null, '', link.hash)
+  reveal(link.hash.slice(1))
+})
+window.addEventListener('hashchange', () => reveal(location.hash.slice(1)))
+// The web font changes card heights, so a shared link waits for it before scrolling.
+if (location.hash) document.fonts.ready.then(() => reveal(location.hash.slice(1)))

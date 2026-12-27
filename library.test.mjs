@@ -89,6 +89,30 @@ test('no card repeats another unless seed/repeats.json keeps the pair, with a re
   )
 })
 
+test('every card shows its repeat score and links to its closest card, kept pairs included', () => {
+  const ids = new Set(prompts.map((p) => p.slug))
+  assert.equal(ids.size, prompts.length)
+  // Card anchors share the page with these element ids.
+  const page = [...readFileSync('dist/index.html', 'utf8').matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+  for (const id of ['results', 'tip', ...page]) assert.ok(!ids.has(id), id)
+  const app = readFileSync('dist/app.js', 'utf8')
+  assert.match(app, /<article id="\$\{p\.slug\}"/)
+  assert.match(app, /<a href="#\$\{closest\}">/)
+  const bySlug = Object.fromEntries(prompts.map((p) => [p.slug, p]))
+  // The displayed score ignores seed/repeats.json, so a kept pair shows how much it really repeats.
+  const expected = scoreRepeats(prompts.map(({ title, text }) => ({ title, text })))
+  prompts.forEach((p, i) => {
+    assert.match(p.slug, /^[a-z0-9][a-z0-9-]*$/, p.title)
+    assert.ok(p.repeat.score > 0 && p.repeat.score <= 1, p.title)
+    assert.equal(p.repeat.score, expected[i].score, p.title)
+    assert.equal(bySlug[p.repeat.closest]?.title, expected[i].closest, p.title)
+    assert.notEqual(p.repeat.closest, p.slug, p.title)
+  })
+  const rule = prompts.find((p) => p.title === 'Add the rule to AGENTS.md')
+  assert.equal(bySlug[rule.repeat.closest].title, 'No tautological tests')
+  assert.ok(rule.repeat.score > threshold && rule.repeat.kept)
+})
+
 test('the repeat check flags a repost and the same task in new words, but not an edit', () => {
   // Marko Marinovic's first prompt asks for Find implicit state machines in other words.
   const marko = `Find every implicit state machine in this codebase: status spread across booleans, nullable fields, timestamps and strings. Then list the rules we assume are always true, like "an order has one successful payment".

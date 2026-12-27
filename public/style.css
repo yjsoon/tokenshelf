@@ -316,15 +316,47 @@ aside summary small {
 }
 .meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0 8px;
   margin-top: 6px;
   color: var(--muted);
   font-size: 0.8125rem;
 }
 .age,
-.damage {
+.damage,
+.repeat {
   cursor: help;
+}
+.repeat {
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+}
+.meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #dbcac4;
+  text-underline-offset: 3px;
+}
+.meta a:hover {
+  color: var(--c, var(--ink));
+  text-decoration-color: currentColor;
+}
+article {
+  scroll-margin-top: 24px;
+}
+/* A card reached from a closest link glows in its family colour, then settles. */
+.flash {
+  animation: flash 2.4s ease-out;
+}
+@keyframes flash {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px var(--s, var(--accent));
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
 }
 .age {
   font-variant-numeric: tabular-nums;
