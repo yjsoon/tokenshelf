@@ -830,5 +830,12 @@
     "category": "Workflow",
     "damage": 1,
     "reason": "An add-on that logs design decisions and alternatives at the end, no task of its own"
+  },
+  {
+    "id": "ci-guardrails-from-past-regressions",
+    "title": "CI guardrails from past regressions",
+    "category": "Lint & guardrails",
+    "damage": 4,
+    "reason": "Mines every past bug and regression, adds CI checks, and iterates toward preventing 90%"
   }
 ]

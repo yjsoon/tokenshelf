@@ -974,5 +974,14 @@
     "pucki": 1,
     "model": 1,
     "reason": "Logs design choices and alternatives while working, no task of its own"
+  },
+  {
+    "id": "ci-guardrails-from-past-regressions",
+    "title": "CI guardrails from past regressions",
+    "damage": 5,
+    "pucki": 4,
+    "model": 5,
+    "astra": 5,
+    "reason": "Mines all past regressions, then hill-climbs CI checks toward 90% coverage"
   }
 ]

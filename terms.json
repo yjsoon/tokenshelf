@@ -113,5 +113,6 @@
   "system prompt": "The standing instructions an AI model receives before any conversation, setting its role, rules and tools.",
   "tool call": "A request from an AI model to run an outside tool and give it the result.",
   "wall time": "The real time a task takes from start to finish, including any waiting.",
-  "rate limit": "A cap a service puts on how many requests a client can make in a given period. Requests over the cap are slowed or refused."
+  "rate limit": "A cap a service puts on how many requests a client can make in a given period. Requests over the cap are slowed or refused.",
+  "hill climb": "Improve a result one small change at a time: measure each change, keep it if the score goes up, and repeat until it stops improving or reaches the goal."
 }
