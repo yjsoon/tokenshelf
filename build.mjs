@@ -364,7 +364,7 @@ rmSync('dist', { recursive: true, force: true })
 cpSync('public', 'dist', { recursive: true })
 writeFileSync(
   'dist/glossary.html',
-  readFileSync('public/index.html', 'utf8').replace('/point-left.webp', '/handraise.webp'),
+  readFileSync('public/index.html', 'utf8').replace('/shelf-cat.svg', '/reading-cat.svg'),
 )
 for (const [path, content] of localFiles) writeFileSync(`dist${path}`, content)
 const font = 'node_modules/@fontsource-variable/dm-sans'

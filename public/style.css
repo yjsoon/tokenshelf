@@ -23,11 +23,14 @@
 body,
 h1,
 h2,
-h3,
 p,
 dd,
 dl {
   margin: 0;
+}
+[hidden],
+dl:empty {
+  display: none !important;
 }
 main,
 nav {
@@ -36,6 +39,7 @@ nav {
 }
 header {
   background: white;
+  border-bottom: 1px solid #eee3de;
 }
 nav,
 a,
@@ -63,15 +67,18 @@ nav a {
   margin-right: auto;
   color: var(--ink);
   gap: 10px;
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
 }
 nav [aria-current] {
   box-shadow: inset 0 -3px var(--accent);
 }
 a:hover,
 [aria-current],
-.category,
+.category svg,
 .term,
-summary,
+article summary,
 dt {
   color: var(--accent-dark);
 }
@@ -82,53 +89,56 @@ svg {
   stroke-width: 1.85;
 }
 .hero {
-  position: relative;
-  padding: 46px 0 26px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 24px;
+  padding: 36px 0 24px;
 }
 h1,
-h2,
-h3 {
-  font-weight: 500;
+h2 {
+  font-weight: 600;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(1.75rem, 8vw, 2.875rem);
-  line-height: 1.15;
+  font-size: clamp(1.75rem, 8.5vw, 3rem);
+  line-height: 1.1;
   letter-spacing: -0.045em;
+  align-self: end;
 }
-h2,
-.brand {
-  font-size: 1.5rem;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-}
-h3 {
+h2 {
+  clear: both;
   font-size: 1.375rem;
   line-height: 1.25;
   letter-spacing: -0.025em;
-  margin: 10px 0 13px;
+  margin: 8px 0 9px;
 }
 p {
-  margin-top: 9px;
+  margin-top: 10px;
   color: var(--muted);
-  text-wrap: balance;
+  align-self: start;
+  text-wrap: pretty;
 }
-.hero a {
+main a {
   display: inline;
   color: var(--accent-dark);
 }
+.hero a {
+  white-space: nowrap;
+}
 .hero img {
-  height: 118px;
-  position: absolute;
-  right: 36px;
-  bottom: 15px;
+  height: 112px;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin-right: 32px;
 }
 article,
 dl {
   background: white;
+  border: 1px solid #efe5e0;
   border-radius: 14px;
-  padding: 25px 28px;
-  margin-bottom: 24px;
+  padding: 18px 26px 20px;
+  margin-bottom: 18px;
 }
 label {
   height: 54px;
@@ -156,6 +166,7 @@ button {
 }
 input {
   width: 100%;
+  min-width: 0;
   outline: none;
   padding: 0;
   text-overflow: ellipsis;
@@ -165,74 +176,105 @@ input::placeholder {
   opacity: 1;
 }
 kbd {
-  background: var(--paper);
-  padding: 1px 8px;
+  border: 1px solid #e6dad5;
+  padding: 1px 9px;
   border-radius: 5px;
   font: inherit;
+  font-size: 0.875rem;
 }
 .layout {
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
-  gap: 40px;
-  margin: 32px 0 80px;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 36px;
+  margin: 24px 0 80px;
 }
 aside {
   position: sticky;
-  top: 24px;
+  top: 20px;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
   align-self: start;
-}
-h2 {
-  margin: 4px 12px 14px;
 }
 button,
 summary {
   cursor: pointer;
 }
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+aside :focus-visible {
+  outline-offset: -2px;
+}
 aside summary,
 #filters button,
 #view button {
   width: 100%;
-  padding: 10px 12px;
+  padding: 8px 12px;
+  min-height: 44px;
   margin: 2px 0;
-  gap: 12px;
+  text-align: left;
+  gap: 10px;
   border-radius: 8px;
 }
 small {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
-  font-size: inherit;
+  font-size: 0.875rem;
+  font-weight: 450;
   color: var(--muted);
 }
 aside summary:hover,
 #filters button:hover,
 #view button:hover,
-.copy:hover,
 .term:hover,
 .term:focus {
   background: #ffefea;
 }
-#filters button[aria-pressed='true'] {
-  background: #d5392f;
-  color: white;
-  font-weight: 500;
-}
+#filters button[aria-pressed='true'],
 #view button[aria-pressed='true'] {
-  background: #ffefea;
+  background: #ffe7df;
   color: var(--accent-dark);
-  font-weight: 680;
+  font-weight: 600;
 }
 aside summary {
-  font-size: 1.25rem;
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding-block: 4px;
+  font-weight: 600;
 }
-#selection:not(:empty) {
-  display: block;
-  margin-left: 22px;
-  font-size: 1rem;
-  font-weight: 680;
+aside summary::-webkit-details-marker {
+  display: none;
 }
-aside h2 {
-  margin-top: 20px;
+aside summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: 0 5px 0 3px;
+  border: solid var(--accent-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  flex: none;
+}
+aside details[open] summary::before {
+  transform: rotate(45deg);
+}
+aside summary small {
+  line-height: 1.25;
+  text-align: right;
+  text-wrap: balance;
+}
+#view {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eadfdb;
+}
+#view button[data-name='hideOld'] {
+  margin-top: 16px;
 }
 [aria-pressed='true'] small {
   color: inherit;
@@ -241,17 +283,34 @@ aside h2 {
   scroll-margin-top: 24px;
   overflow-wrap: anywhere;
 }
+.empty,
+#results:has(#loading) {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px 0;
+}
+.empty button,
+#fallback a {
+  display: block;
+  width: fit-content;
+  margin: 8px auto;
+  padding: 10px;
+  color: var(--accent-dark);
+}
 .category {
-  min-height: calc(1lh + 14px);
+  min-height: 44px;
   flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
 }
 .age,
 .label {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 20px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 24px;
   padding: 0 8px;
   border-radius: 99px;
 }
@@ -259,9 +318,9 @@ aside h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
 .age,
 .damage {
@@ -274,8 +333,8 @@ aside h2 {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-weight: 650;
-  line-height: 20px;
+  font-weight: 600;
+  line-height: 24px;
   border-radius: 4px;
 }
 .damage * {
@@ -305,11 +364,6 @@ aside h2 {
 .d5 i {
   background: var(--accent);
 }
-.age:focus-visible,
-.damage:focus-visible {
-  outline: 2px solid var(--accent-dark);
-  outline-offset: 1px;
-}
 .fresh {
   color: #1d6b3c;
   background: #e8f5ec;
@@ -335,22 +389,40 @@ aside h2 {
 }
 .copy {
   float: right;
-  background: var(--paper);
+  color: var(--accent-dark);
+  background: #fff0eb;
   border-radius: 8px;
-  font-weight: 500;
-  padding: 7px 13px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  min-height: 44px;
+  min-width: 100px;
+  justify-content: center;
+  padding: 7px 12px;
   margin-left: 12px;
+}
+.copy:hover {
+  background: #ffe1d7;
+}
+.copy:active {
+  color: white;
+  background: var(--accent-dark);
 }
 article textarea {
   width: 100%;
   height: 8em;
   font: inherit;
 }
-.text {
-  white-space: pre-wrap;
-  line-height: 1.65;
+article textarea ~ .text,
+article textarea ~ details {
+  display: none;
 }
-.hero a,
+.text {
+  max-width: 72ch;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+main a,
+.empty button,
 .term {
   text-decoration: underline var(--accent);
   text-underline-offset: 4px;
@@ -361,23 +433,26 @@ article textarea {
 }
 #tip {
   position: fixed;
+  z-index: 1;
   background: var(--ink);
   color: white;
   padding: 11px 15px;
   width: min(290px, 90vw);
   border-radius: 9px;
-  pointer-events: none;
   box-shadow: 0 4px 20px #38121926;
 }
 footer {
-  margin-top: 24px;
+  margin-top: 18px;
   color: var(--muted);
+  font-size: 0.9rem;
   flex-wrap: wrap;
 }
 footer span:first-child {
   margin-right: auto;
 }
 footer a {
+  display: flex;
+  min-height: 26px;
   gap: 3px;
   font-weight: 500;
 }
@@ -396,24 +471,26 @@ dl {
 }
 dl div {
   display: grid;
-  grid-template-columns: 26% auto;
-  gap: 20px;
-  padding: 18px 0;
+  grid-template-columns: 23% 1fr;
+  gap: 24px;
+  padding: 16px 0;
+}
+dl div + div {
+  border-top: 1px solid #f1e9e5;
 }
 dt {
-  font-weight: 500;
+  font-weight: 600;
+}
+dd {
+  max-width: 72ch;
 }
 @media (max-width: 850px) {
   .layout {
     gap: 20px;
   }
   .hero img {
-    height: 104px;
-    right: 10px;
-  }
-  .hero h1,
-  .hero p {
-    max-width: 70%;
+    height: 98px;
+    margin-right: 8px;
   }
 }
 @media (max-width: 700px) {
@@ -423,59 +500,104 @@ dt {
     font-size: min(1rem, 4.25vw);
   }
   .brand {
-    font-size: inherit;
-    letter-spacing: normal;
+    font-size: 1.1em;
     gap: 6px;
   }
   .brand img {
     width: 26px;
+    height: 26px;
+  }
+  #github {
+    min-width: 24px;
+    justify-content: center;
   }
   #github span,
   nav svg,
-  kbd,
-  h2 {
+  kbd {
     display: none;
   }
   .hero {
-    padding: 30px 0 20px;
+    column-gap: 12px;
+    padding: 22px 0 18px;
   }
   .hero img {
-    height: min(24vw, 88px);
-    bottom: 18px;
+    height: min(20vw, 90px);
+  }
+  .hero:has(.term) img {
+    grid-row: 1;
+  }
+  .hero:has(.term) p {
+    grid-column: 1 / -1;
+  }
+  .hero br {
+    display: none;
+  }
+  .hero p {
+    font-size: 0.9375rem;
+  }
+  label {
+    height: 50px;
+    gap: 9px;
+    padding: 0 12px;
   }
   .layout {
     display: block;
-    margin-top: 14px;
+    margin-top: 10px;
   }
   aside {
     position: static;
+    max-height: none;
+    overflow: visible;
+    font-size: 0.9375rem;
+    margin-bottom: 14px;
   }
   #filters,
   #view {
-    display: flex;
-    overflow: auto;
-    gap: 6px;
-    padding-bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 8px;
+    margin-top: 0;
+    padding-top: 0;
+    border: none;
   }
+  #filters {
+    margin-bottom: 8px;
+  }
+  #view button[data-name='hideOld'],
   #filters button,
   #view button {
-    width: auto;
-    white-space: nowrap;
+    margin: 0;
     gap: 7px;
-    padding: 9px;
+    padding: 7px 10px;
   }
-  #results {
-    scroll-margin-top: 78px;
+  #filters button svg {
+    display: none;
+  }
+  h2 {
+    font-size: 1.25rem;
   }
   article,
   dl {
-    padding: 18px;
+    padding: 12px 17px 16px;
+    margin-bottom: 14px;
   }
   dl div {
     display: block;
     padding: 12px 0;
   }
   dt {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 355px) {
+  input::placeholder {
+    font-size: 0.875rem;
+  }
+  #view button svg {
+    display: none;
+  }
+  #filters button,
+  #view button {
+    padding-inline: 6px;
   }
 }

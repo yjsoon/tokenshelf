@@ -3,16 +3,36 @@ const glossary = location.pathname.startsWith('/glossary')
 const search = $('input')
 const results = $('#results')
 const tip = $('#tip')
+const status = $(glossary ? '.hero p' : 'aside small')
+$(glossary ? '#glossary' : '#library').ariaCurrent = 'page'
+if (glossary) {
+  document.title = 'Glossary · Token Sink'
+  $('h1').textContent = 'Glossary'
+  status.textContent = 'Terms from the prompt library.'
+  status.role = 'status'
+  search.ariaLabel = 'Search glossary'
+  search.placeholder = 'Search terms and definitions'
+  $('#loading').textContent = 'Loading terms…'
+  $('aside').remove()
+  $('.layout').classList.add('dictionary')
+}
 const { prompts, terms, categories, icons } = await fetch('/library.json')
-  .then((r) => r.json())
+  .then(async (response) => {
+    if (!response.ok) throw Error(response.statusText)
+    const data = await response.json()
+    if (!Array.isArray(data.prompts) || !data.terms || !data.categories || !data.icons)
+      throw Error('Invalid library data')
+    return data
+  })
   .catch((error) => {
-    results.textContent = 'Couldn’t load the library. Reload to try again.'
+    $('#loading').innerHTML = `Couldn’t load the ${glossary ? 'glossary' : 'library'}. <a href="">Reload</a>`
+    $('label').hidden = true
     throw error
   })
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 const words = Object.keys(terms).sort((a, b) => b.length - a.length)
 const pattern = new RegExp(
-  `(?<![\\w])(${words.map((w) => w.replaceAll('+', '\\+')).join('|')})s?(?![\\w])`,
+  `(?<![\\w])(${words.map((w) => w.replace(/[+.]/g, '\\$&')).join('|')})s?(?![\\w])`,
   'gi',
 )
 function annotate(text) {
@@ -24,17 +44,8 @@ function annotate(text) {
 
 $('#library').insertAdjacentHTML('afterbegin', icons.library)
 $('#glossary').insertAdjacentHTML('afterbegin', icons['book-open'])
-$(glossary ? '#glossary' : '#library').ariaCurrent = 'page'
 $('label').insertAdjacentHTML('afterbegin', icons.search)
-if (glossary) {
-  document.title = 'Glossary · Token Sink'
-  $('h1').textContent = 'Glossary'
-  $('.hero p').textContent = `${words.length} terms from the prompt library.`
-  search.ariaLabel = 'Search glossary'
-  search.placeholder = 'Search terms and definitions…'
-  $('aside').remove()
-  $('.layout').classList.add('dictionary')
-}
+search.disabled = false
 
 const day = 864e5
 const long = (iso) => new Date(iso).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
@@ -63,8 +74,9 @@ function age(p) {
 const levels = ['Light', 'Modest', 'Solid', 'Heavy', 'Wrecking']
 function damage({ level, pucki, model, astra, reason }) {
   const word = levels[level - 1]
-  const def = `${word}, ${level} of 5. ${reason}.${pucki === model ? '' : ` Pucki ${pucki} · Opus ${model} · Astra ${astra}`}`
-  return `<span tabindex="0" class="damage d${level}" role="img" aria-label="Damage: ${word}, ${level} of 5" data-def="${escape(def)}"><span class="meter">${'<i></i>'.repeat(5)}</span>${word}</span>`
+  const label = `Estimated token use: ${word}, ${level} of 5`
+  const def = `${label}. ${reason}.${pucki === model ? '' : ` Pucki ${pucki} · Opus ${model} · Astra ${astra}`}`
+  return `<span tabindex="0" class="damage d${level}" role="img" aria-label="${label}" data-def="${escape(def)}"><span class="meter">${'<i></i>'.repeat(5)}</span>${word}</span>`
 }
 
 function card(p, id, { text, freshness, label, def }) {
@@ -76,9 +88,9 @@ function card(p, id, { text, freshness, label, def }) {
     )
     .join('')
   return `<article>
-    <button class="copy" id="copy-${id}" aria-labelledby="copy-${id} title-${id}" aria-live="polite">${icons.copy}Copy</button>
+    <button class="copy" id="copy-${id}" aria-labelledby="copy-${id} title-${id}" aria-live="polite">${icons.copy}${p.reference ? 'Copy with rules' : 'Copy'}</button>
     <div class="category">${icons[categories[p.category]]}${p.category}${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
-    <h3 id="title-${id}">${escape(p.title)}</h3>
+    <h2 id="title-${id}">${escape(p.title)}</h2>
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
     <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}${p.edited ? ` · ${escape(p.edited)}` : ''}</span>${sources}</footer>
@@ -90,26 +102,29 @@ let copyAttempt
 function resetCopy() {
   if (!copyAttempt) return
   clearTimeout(copyAttempt.timer)
-  copyAttempt.button.innerHTML = icons.copy + 'Copy'
+  copyAttempt.button.innerHTML = copyAttempt.original
   copyAttempt = null
 }
 async function copy(button, text) {
   resetCopy()
-  const attempt = { button, focus: document.activeElement }
+  const attempt = { button, original: button.innerHTML, focus: document.activeElement }
   copyAttempt = attempt
   try {
     await navigator.clipboard.writeText(text)
     if (attempt !== copyAttempt) return
     button.innerHTML = icons.check + 'Copied'
+    attempt.timer = setTimeout(resetCopy, 1800)
   } catch {
-    if (attempt !== copyAttempt || document.activeElement !== attempt.focus) return
+    if (attempt !== copyAttempt) return
+    button.textContent = 'Copy manually'
+    if (document.activeElement !== attempt.focus) return
     const article = button.closest('article')
     if (article.querySelector('details')) {
       const field = document.createElement('textarea')
       field.ariaLabel = 'Prompt and rules to copy'
       field.readOnly = true
       field.value = text
-      article.querySelector('h3').after(field)
+      article.querySelector('h2').after(field)
       field.onblur = () => field.remove()
       field.focus()
       field.select()
@@ -117,9 +132,7 @@ async function copy(button, text) {
     } else {
       getSelection().selectAllChildren(article.querySelector('.text'))
     }
-    button.textContent = 'Copy manually'
   }
-  attempt.timer = setTimeout(resetCopy, 1800)
 }
 
 const all = 'All prompts'
@@ -159,18 +172,20 @@ const entries = (glossary ? [] : prompts).map((p, id) => {
     damage: p.damage.level,
   }
 })
-const list = document.createElement('dl')
+const leadingTerms = document.createElement('dl')
+const relatedTerms = document.createElement('dl')
 const definitions = words.toSorted((a, b) => a.localeCompare(b)).map((word) => {
   const row = document.createElement('div')
   row.innerHTML = `<dt>${escape(word)}</dt><dd>${escape(terms[word])}</dd>`
-  list.append(row)
-  return { row, index: `${word} ${terms[word]}`.toLowerCase() }
+  return { row, term: word.toLowerCase(), index: `${word} ${terms[word]}`.toLowerCase() }
 })
-results.append(list)
 const empty = document.createElement('p')
-results.append(empty)
+const clear = document.createElement('button')
+empty.className = 'empty'
+results.append(leadingTerms, empty, relatedTerms)
 const filters = $('#filters')
 if (filters) {
+  $('aside').hidden = false
   filters.innerHTML = Object.entries(categories)
     .map(([name, icon]) => `<button data-name="${name}">${icons[icon]}${name}<small></small></button>`)
     .join('')
@@ -178,23 +193,26 @@ if (filters) {
     const button = e.target.closest('button')
     if (!button) return
     category = button.dataset.name
-    $('#selection').textContent = category === all ? '' : category
-    render()
-    button.focus({ preventScroll: true })
-    if (results.getBoundingClientRect().top < 0) results.scrollIntoView({ block: 'start' })
+    if (matchMedia('(max-width: 700px)').matches) {
+      $('aside details').open = false
+      const summary = $('aside summary')
+      summary.focus({ preventScroll: true })
+      summary.scrollIntoView({ block: 'nearest' })
+    }
+    showResults()
   }
   $('#view').innerHTML =
     `<button aria-pressed="false" data-sort="newest">${icons['arrow-down-wide-narrow']}Newest first</button>
-    <button aria-pressed="false" data-sort="damage">${icons.flame}Sort by damage</button>
-    <button aria-pressed="false" data-name="hideOld">${icons['eye-off']}Hide old</button>
-    <button aria-pressed="false" data-name="light">${icons.feather}Light only</button>`
+    <button aria-pressed="false" data-sort="damage" title="Highest estimated token use first">${icons.flame}Sort by damage</button>
+    <button data-name="hideOld" title="Hide prompts aged 274 days or more">${icons['eye-off']}Hide 9+ months</button>
+    <button data-name="light">${icons.feather}Light &amp; Modest</button>`
   // Approximate cards sort by their saved date, after exact cards from the same day.
   const newest = (a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.approximate - b.approximate
   const sorts = { newest, damage: (a, b) => b.damage - a.damage || newest(a, b) }
   const sort = () => {
     for (const other of $('#view').querySelectorAll('[data-sort]'))
       other.ariaPressed = String(other.dataset.sort === view.sort)
-    results.prepend(...entries.toSorted(sorts[view.sort]).map((entry) => entry.article))
+    leadingTerms.after(...entries.toSorted(sorts[view.sort]).map((entry) => entry.article))
   }
   sort()
   $('#view').onclick = (e) => {
@@ -207,20 +225,27 @@ if (filters) {
       sort()
     } else {
       view[name] = !view[name]
-      button.ariaPressed = String(view[name])
     }
-    render()
+    showResults()
   }
 }
 
+function showResults() {
+  render()
+  if (results.getBoundingClientRect().top < 0) results.scrollIntoView({ block: 'start' })
+}
+
+const countLabel = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`
 function render() {
   hideTerm()
   resetCopy()
   const query = search.value.trim().toLowerCase()
   const counts = Object.fromEntries(Object.keys(categories).map((name) => [name, 0]))
+  let hasMatches = false
   for (const entry of entries) {
-    const match =
-      entry.index.includes(query) && !(view.hideOld && entry.old) && !(view.light && entry.damage > 2)
+    const found = entry.index.includes(query)
+    hasMatches ||= found
+    const match = found && !(view.hideOld && entry.old) && !(view.light && entry.damage > 2)
     if (match) {
       counts[all]++
       counts[entry.category]++
@@ -235,24 +260,47 @@ function render() {
     const count = button.querySelector('small')
     if (count.textContent !== String(counts[name])) count.textContent = counts[name]
   }
-  let total = 0
-  if (glossary || (query && category === all)) {
-    for (const { row, index } of definitions) {
-      const match = index.includes(query)
-      row.style.display = match ? '' : 'none'
-      if (match) total++
+  // A broad search puts definitions below the prompts, except for an exact term or its plural.
+  const matches = glossary || query
+    ? definitions.filter(({ term, index }) => index.includes(query) || term + 's' === query)
+    : []
+  const total = category === all ? matches.length : 0
+  leadingTerms.replaceChildren()
+  relatedTerms.replaceChildren()
+  if (total) {
+    const list = glossary || total <= 3 ? leadingTerms : relatedTerms
+    for (const { term, row } of matches) {
+      if (term === query || term + 's' === query) leadingTerms.prepend(row)
+      else list.append(row)
     }
   }
-  list.hidden = !total
-  if (total && total <= 3 && results.firstElementChild !== list) results.prepend(list)
-  if (!glossary && total > 3 && results.firstElementChild === list) empty.before(list)
-  empty.hidden = !!(total || counts[category])
+  const termCount = countLabel(total, 'term')
+  const promptCount = counts[category]
+  if (glossary) {
+    status.textContent = query ? `${termCount} found` : `${termCount} from the prompt library.`
+  } else {
+    $('#selection').textContent = category === all ? 'Categories' : category
+    for (const button of $('#view').querySelectorAll('[data-name]'))
+      button.ariaPressed = String(view[button.dataset.name])
+    status.textContent = countLabel(promptCount, 'prompt') + (total ? `, ${termCount}` : '')
+  }
+  const filtered = hasMatches || (category !== all && matches.length > 0)
+  empty.hidden = promptCount > 0 || (total > 0 && !filtered)
   if (!empty.hidden) {
-    empty.textContent = glossary
-      ? 'No matching terms. Try another search.'
-      : counts[all]
-        ? 'No prompts in this category match. Try All prompts.'
-        : 'No matches. Try another search.'
+    empty.textContent = filtered
+      ? 'Filters are hiding matches.'
+      : glossary ? 'No matching terms.' : 'No matches.'
+    clear.textContent = filtered ? 'Clear filters' : 'Clear search'
+    empty.append(clear)
+    clear.onclick = () => {
+      if (filtered) {
+        category = all
+        view.hideOld = false
+        view.light = false
+      } else search.value = ''
+      search.focus()
+      render()
+    }
   }
 }
 search.oninput = render
@@ -263,8 +311,9 @@ document.onkeydown = (e) => {
   }
   if (e.key === 'Escape') hideTerm()
 }
-let activeTerm
+let activeTerm, hideTimer
 function hideTerm() {
+  clearTimeout(hideTimer)
   activeTerm?.removeAttribute('aria-describedby')
   activeTerm = null
   tip.hidden = true
@@ -288,13 +337,16 @@ function positionTerm() {
   tip.style.top = Math.max(4, Math.min(top, innerHeight - tip.offsetHeight - 4)) + 'px'
 }
 for (const event of ['mouseover', 'focusin', 'click']) document.addEventListener(event, showTerm)
+tip.onmouseenter = () => clearTimeout(hideTimer)
 for (const event of ['mouseout', 'focusout'])
   document.addEventListener(event, (e) => {
+    if (e.target !== activeTerm && e.target !== tip) return
     if (event === 'mouseout' && activeTerm === document.activeElement) return
-    if (e.target === activeTerm) hideTerm()
+    if (event === 'mouseout') hideTimer = setTimeout(hideTerm, 160)
+    else hideTerm()
   })
 document.addEventListener('pointerdown', (e) => {
-  if (e.target !== activeTerm) hideTerm()
+  if (e.target !== activeTerm && e.target !== tip) hideTerm()
 })
 function repositionTerm() {
   if (!activeTerm) return
