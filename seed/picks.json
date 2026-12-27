@@ -1,0 +1,87 @@
+[
+  {
+    "name": "find bugs",
+    "picks": [
+      "fix-this-and-shift-left",
+      "narrow-the-causes-then-log",
+      "retries-and-races",
+      "half-finished-work",
+      "multiple-sources-of-truth",
+      "find-implicit-state-machines",
+      "timezone-and-date-bug-audit",
+      "adversarial-bug-review-in-three-steps",
+      "five-parallel-breakers"
+    ]
+  },
+  {
+    "name": "tidy up code",
+    "picks": [
+      "simplify-a-diff",
+      "small-targeted-refactor",
+      "refactor-pass-skill",
+      "frontend-simplification-audit",
+      "derive-types-instead-of-redefining",
+      "slop-audit",
+      "approval-first-repo-debloat",
+      "read-only-simplification-audit",
+      "deep-test-audit-for-dead-code"
+    ]
+  },
+  {
+    "name": "speed things up",
+    "picks": [
+      "avoid-repeated-url-parsing",
+      "reuse-regular-expressions",
+      "parallelize-hot-paths",
+      "fetch-fewer-fields",
+      "make-it-100x-faster",
+      "benchmark-each-speedup",
+      "make-ci-way-faster",
+      "parallel-perf-swarm-goal"
+    ]
+  },
+  {
+    "name": "write tests",
+    "picks": [
+      "fix-this-and-shift-left",
+      "no-tautological-tests",
+      "silent-failures",
+      "deploy-safety",
+      "turn-bugs-into-property-tests",
+      "prove-it-end-to-end",
+      "adversarial-unit-test-sweep",
+      "ci-guardrails-from-past-regressions",
+      "lock-golden-user-paths"
+    ]
+  },
+  {
+    "name": "improve the UI",
+    "picks": [
+      "fix-folksy-ui-copy",
+      "describe-a-design-you-like",
+      "running-list-of-taste-and-design-decisions",
+      "combined-design-rules",
+      "unslop-design-rules",
+      "human-copy-rules",
+      "ui-audit-for-computer-use-agents",
+      "restyle-the-app",
+      "agent-friendly-command-palette",
+      "five-first-time-users",
+      "macos-accessibility-tree-audit"
+    ]
+  },
+  {
+    "name": "tune my agent",
+    "picks": [
+      "restate-my-goals",
+      "agent-handoff",
+      "deeper-not-bigger",
+      "get-my-repo-ready-for-agents",
+      "mine-review-comments-into-rules",
+      "subproblems-and-a-fresh-critique",
+      "59-lint-rules-for-coding-agents",
+      "agent-text-audit-and-ablation-eval",
+      "turn-history-into-evals"
+    ]
+  }
+]

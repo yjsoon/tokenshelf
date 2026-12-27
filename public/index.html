@@ -6,7 +6,7 @@
   <meta property="og:title" content="Prompts for coding agents · Token Shelf" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tokenshelf.tk.sg/" />
-  <meta property="og:description" content="Find a prompt to copy or look up a term from the library." />
+  <meta property="og:description" content="What should you ask your coding agent to do before your tokens reset? JRR Token picks a prompt and explains why." />
   <meta property="og:image" content="https://tokenshelf.tk.sg/og.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
@@ -17,51 +17,94 @@
   />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="alternate" type="application/json" href="/prompts.json" />
+  <link rel="preload" as="font" type="font/woff2" href="/dm.woff2" crossorigin />
+  <link rel="preload" as="fetch" href="/library.json" crossorigin />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/advisor.css" />
+  <link rel="stylesheet" href="/intro.css" />
   <link rel="icon" href="/logo.svg?v=jrr" />
   <header>
     <nav>
-      <a class="brand" href="/"><img alt="" width="31" height="31" src="/logo.svg" />Token Shelf</a>
-      <a href="/" id="library">Library</a><a id="glossary" href="/glossary">Glossary</a>
+      <a class="brand" href="/"><img alt="" width="31" height="31" src="/logo.svg" /><span>Token Shelf<small>Prompts for coding agents</small></span></a>
+      <a href="/" id="library" hidden>Library</a>
+      <a id="glossary" href="/glossary">Glossary</a>
+      <a id="suggest" href="https://github.com/yjsoon/tokenshelf/issues/new">Suggest a prompt</a>
       <a id="github" href="https://github.com/yjsoon/tokenshelf" aria-label="GitHub">
-        <img src="/mark-github-16.svg" width="18" height="18" alt="" /><span>GitHub</span>
+        <img src="/mark-github-16.svg" width="20" height="20" alt="" />
       </a>
     </nav>
   </header>
   <main>
-    <section class="hero">
-      <h1>Prompts for coding agents.</h1>
-      <p>
-        Learn from top prompters, or copy a prompt before your next reset.<br />
-        Hover, tap or tab to a dotted
-        <span class="term" tabindex="0" data-def="Definition: term.">term</span>
-        for its definition.
-        <a href="https://github.com/yjsoon/tokenshelf/issues/new">Suggest a prompt</a>.
-      </p>
-      <img src="/shelf-cat.svg" alt="" />
+    <!-- Library start -->
+    <section class="welcome" aria-label="JRR Token’s prompt picker">
+      <h1 class="visually-hidden">Pick a prompt for your coding agent</h1>
+      <div class="librarian">
+        <div class="stage">
+          <img src="/shelf-cat.svg" alt="" />
+          <img src="/reading-cat.svg" alt="" />
+        </div>
+        <div class="intro-controls" role="group" aria-label="Intro">
+          <button class="play-intro" disabled><!-- icon circle-play -->Meet JRR Token</button>
+          <div class="playing" hidden>
+            <button class="pause"><!-- icon pause --><!-- icon play --></button>
+            <button class="next">Next</button>
+            <button class="skip">Skip intro</button>
+          </div>
+        </div>
+      </div>
+      <div class="narration">
+        <form>
+          <div class="sentence">My tokens <span class="choice"><span aria-hidden="true">reset tomorrow</span><select id="budget" aria-label="My tokens" disabled></select></span></div>
+          <div class="sentence">I want to <span class="choice"><span aria-hidden="true">write tests</span><select id="goal" aria-label="I want to" disabled></select></span></div>
+          <div class="actions">
+            <button id="ask" class="primary" aria-haspopup="dialog" disabled>Pick a prompt</button>
+            <button id="surprise" type="button" aria-haspopup="dialog" disabled><!-- icon shuffle -->Surprise me</button>
+          </div>
+        </form>
+        <div class="opening" aria-hidden="true">
+          <div class="sentence">I’m JRR Token.</div>
+          <p>I save coding prompts from X. If your tokens reset tomorrow, try this one.</p>
+        </div>
+        <div class="example" aria-hidden="true">
+          <q><!-- Example prompt --></q>
+          <a href="#turn-bugs-into-property-tests">@poteto</a>
+          <p aria-hidden="true">In a game, a property test could try a thousand moves and check I never have more than nine lives.</p>
+        </div>
+      </div>
     </section>
-    <label>
-      <input
-        disabled
-        aria-label="Search library"
-        type="search"
-        placeholder="Search prompts, authors or terms"
-      />
-      <kbd>/</kbd>
-    </label>
+    <!-- Library end -->
+    <div class="browse">
+      <label>
+        <!-- icon search -->
+        <input
+          disabled
+          aria-label="Search library"
+          type="search"
+          placeholder="Search {{count}} prompts or authors"
+        />
+        <kbd>/</kbd>
+      </label>
+      <div class="authors">
+        <span>Browse by author</span>
+        <button disabled>@poteto</button>
+        <button disabled>@bcherny</button>
+        <button disabled>@theo</button>
+      </div>
+    </div>
     <div class="layout">
       <aside hidden>
         <details aria-label="Categories">
           <summary><span id="selection">Categories</span><small role="status"></small></summary>
           <div id="filters"></div>
+          <a class="suggest-mobile" href="https://github.com/yjsoon/tokenshelf/issues/new">Suggest a prompt</a>
         </details>
         <div id="view" role="group" aria-label="Sort and filter prompts"></div>
       </aside>
       <section id="results" aria-label="Results">
         <p id="loading" role="status">Loading prompts…</p>
         <noscript>
-          <style>.hero, label, #loading { display: none }</style>
-          <p>Search, copy buttons and glossary definitions need JavaScript. You can still browse the prompts:</p>
+          <style>.hero, .welcome, .browse, #loading { display: none }</style>
+          <p>You can read the prompts without JavaScript. Turn it on to search, copy or look up terms.</p>
         </noscript>
         <div id="fallback">
           <a href="/llms.txt">Browse prompts by task in plain text</a>
@@ -70,6 +113,7 @@
       </section>
     </div>
   </main>
+  <dialog id="advisor" aria-labelledby="question"></dialog>
   <div id="tip" role="tooltip" hidden></div>
   <script type="module" src="/app.js"></script>
 </html>

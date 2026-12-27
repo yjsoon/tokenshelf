@@ -1,21 +1,24 @@
+import { setupAdvisor } from './advisor.js'
+import { setupIntro } from './intro.js'
+
 const $ = (selector) => document.querySelector(selector)
 const glossary = location.pathname.startsWith('/glossary')
 const search = $('input')
 const results = $('#results')
 const tip = $('#tip')
 const status = $(glossary ? '.hero p' : 'aside small')
-$(glossary ? '#glossary' : '#library').ariaCurrent = 'page'
+let activeTerm, hideTimer
+$(glossary ? '#glossary' : '.brand').ariaCurrent = 'page'
+$('#fallback').hidden = true
 if (glossary) {
-  $('h1').textContent = 'Glossary'
-  status.textContent = 'Terms from the prompt library.'
-  status.role = 'status'
   search.ariaLabel = 'Search glossary'
-  search.placeholder = 'Search terms and definitions'
   $('#loading').textContent = 'Loading terms…'
   $('aside').remove()
   $('.layout').classList.add('dictionary')
+} else {
+  setupIntro(hideTerm)
 }
-const { prompts, terms, categories, families, icons } = await fetch('/library.json')
+const { prompts, terms, categories, families, goals, guidance, icons } = await fetch('/library.json')
   .then(async (response) => {
     if (!response.ok) throw Error(response.statusText)
     const data = await response.json()
@@ -25,7 +28,9 @@ const { prompts, terms, categories, families, icons } = await fetch('/library.js
   })
   .catch((error) => {
     $('#loading').innerHTML = `Couldn’t load the ${glossary ? 'glossary' : 'library'}. <a href="">Reload</a>`
-    $('label').hidden = true
+    $('#fallback').hidden = false
+    $('.browse').hidden = true
+    if (!glossary) $('.welcome').hidden = true
     throw error
   })
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
@@ -47,9 +52,6 @@ function annotate(text) {
   })
 }
 
-$('#library').insertAdjacentHTML('afterbegin', icons.library)
-$('#glossary').insertAdjacentHTML('afterbegin', icons['book-open'])
-$('label').insertAdjacentHTML('afterbegin', icons.search)
 search.disabled = false
 
 const day = 864e5
@@ -91,25 +93,77 @@ function repeat({ score, closest, signal, kept }) {
   const near = score > 0.75
   const why = signal === 'subject' ? 'Both cards cover the same subject in different words.' : `Much of the wording ${near ? 'is the same' : 'matches'}.`
   const def = `${why}${kept ? ` Kept on purpose. ${kept}.` : ''}`
-  return `<span aria-hidden="true">·</span><span><span tabindex="0" class="repeat" data-def="${escape(def)}">${near ? 'Near copy of' : 'Similar to'}</span> <a href="#${closest}">${escape(bySlug[closest].title)}</a></span>`
+  return `<div class="meta"><span><span tabindex="0" class="repeat" data-def="${escape(def)}">${near ? 'Near copy of' : 'Similar to'}</span> <a href="#${closest}">${escape(bySlug[closest].title)}</a></span></div>`
+}
+
+function credits(p) {
+  const link = (url, text) =>
+    `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(text)}${icons['arrow-up-right']}</a>`
+  if (p.sources.length === 1 && !p.edited && !p.coder && p.sources[0].startsWith('https://'))
+    return link(p.sources[0], p.author)
+  const sources = p.sources.map((s, i) => s.startsWith('https://')
+    ? link(s, (p.edited ? 'Original' : 'Source') + (i ? ' ' + (i + 1) : ''))
+    : link(p.localSource, p.localSource.endsWith('.png') ? 'Screenshot' : s)
+  ).join('')
+  return `<span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}${p.edited ? ` · ${escape(p.edited)}` : ''}</span>${sources}`
+}
+
+function promptBody(p) {
+  return `<div class="text">${annotate(p.text)}</div>
+    ${p.reference ? `<details class="rules"><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}`
+}
+
+function libraryBody(p) {
+  const lines = p.text.split('\n')
+  if (p.text.length < 720 && lines.length < 13) return promptBody(p)
+
+  // Favour complete paragraphs and sentences over cutting the last line in half.
+  const firstLines = lines.slice(0, 4).join('\n').trim()
+  const paragraph = firstLines.split('\n\n', 1)[0]
+  let preview = paragraph.length >= 80 ? paragraph : firstLines
+  if (preview.length > 240) {
+    const lead = preview.slice(0, 240)
+    const end = [...lead.matchAll(/[.!?](?=\s|$)/g)].at(-1)?.index
+    preview = end >= 64 ? lead.slice(0, end + 1) : lead.replace(/\s+\S*$/, '') + '…'
+  }
+  const count = p.text.split(/\s+/).length.toLocaleString('en')
+  return `<div class="preview">${annotate(preview)}</div>
+    <details class="full">
+      <summary><span>Read full prompt (${count} words)</span><span>Show less</span></summary>
+      ${promptBody(p)}
+    </details>`
+}
+
+function advice(p) {
+  return `<div class="advice">
+    <img src="/reading-cat.svg" width="64" height="51" alt="JRR Token" />
+    <p>${annotate(guidance[p.slug])}</p>
+  </div>`
+}
+
+function renderPick(p) {
+  const short = !p.reference && !p.text.includes('\n') && p.text.length <= 140
+  const title = short ? `<q class="text">${annotate(p.text)}</q>` : escape(p.title)
+  return `<h2 id="question" tabindex="-1">${title}</h2>
+    <footer>${credits(p)}${damage(p.damage)}</footer>
+    ${advice(p)}
+    ${short ? '' : `<div class="excerpt">${promptBody(p)}</div>`}`
 }
 
 function card(p, id, { text, freshness, label, def }) {
-  const sources = p.sources
-    .map((s, i) =>
-      s.startsWith('https://')
-        ? `<a href="${escape(s)}" target="_blank" rel="noopener">${p.edited ? 'Original' : 'Source'}${i ? ' ' + (i + 1) : ''}${icons['arrow-up-right']}</a>`
-        : `<a href="${p.localSource}" target="_blank" rel="noopener">${p.localSource.endsWith('.png') ? 'Screenshot' : escape(s)}${icons['arrow-up-right']}</a>`,
-    )
-    .join('')
   return `<article id="${p.slug}" tabindex="-1" ${tag(p.category)}>
     <button class="copy" id="copy-${id}" aria-labelledby="copy-${id} title-${id}" aria-live="polite">${icons.copy}${p.reference ? 'Copy with rules' : 'Copy'}</button>
     <div class="category"><span class="chip">${icons[categories[p.category]]}${p.category}</span>${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
     <h2 id="title-${id}">${escape(p.title)}</h2>
-    <div class="text">${annotate(p.text)}</div>
-    ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
-    <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}${p.edited ? ` · ${escape(p.edited)}` : ''}</span>${sources}</footer>
-    <div class="meta"><span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span><span aria-hidden="true">·</span>${damage(p.damage)}${repeat(p.repeat)}</div>
+    ${libraryBody(p)}
+    <footer>
+      <div class="byline">${credits(p)}</div>
+      <span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span>
+      ${damage(p.damage)}
+      ${guidance?.[p.slug] ? `<button class="why" id="why-${id}" aria-labelledby="why-${id} title-${id}" aria-expanded="false" aria-controls="note-${id}">${icons['paw-print']}Why run this?</button>` : ''}
+    </footer>
+    ${guidance?.[p.slug] ? `<div id="note-${id}" hidden></div>` : ''}
+    ${repeat(p.repeat)}
   </article>`
 }
 
@@ -120,7 +174,8 @@ function resetCopy() {
   copyAttempt.button.innerHTML = copyAttempt.original
   copyAttempt = null
 }
-async function copy(button, text) {
+async function copy(button, p) {
+  const text = p.reference ? `${p.text}\n\n${p.reference}` : p.text
   resetCopy()
   const attempt = { button, original: button.innerHTML, focus: document.activeElement }
   copyAttempt = attempt
@@ -138,12 +193,15 @@ async function copy(button, text) {
     }
     button.textContent = 'Copy manually'
     const article = button.closest('article')
-    if (article.querySelector('details')) {
+    if (p.reference) {
       const field = document.createElement('textarea')
       field.ariaLabel = 'Prompt and rules to copy'
       field.readOnly = true
       field.value = text
-      article.querySelector('h2').after(field)
+      const excerpt = article.querySelector('.excerpt')
+      // Keep the dialog actions under the pointer when leaving the manual selection.
+      if (excerpt) excerpt.append(field)
+      else article.querySelector('h2').after(field)
       field.onblur = () => {
         field.remove()
         if (attempt === copyAttempt) resetCopy()
@@ -151,7 +209,10 @@ async function copy(button, text) {
       field.focus()
       field.select()
       field.scrollTop = 0
+      if (excerpt) excerpt.scrollIntoView({ block: 'start' })
     } else {
+      const full = article.querySelector('.full')
+      if (full) full.open = true
       getSelection().selectAllChildren(article.querySelector('.text'))
     }
   }
@@ -166,7 +227,18 @@ const entries = (glossary ? [] : prompts).map((p, id) => {
   results.insertAdjacentHTML('beforeend', card(p, id, stamp))
   const article = results.lastElementChild
   const button = article.querySelector('.copy')
-  button.onclick = () => copy(button, p.reference ? `${p.text}\n\n${p.reference}` : p.text)
+  button.onclick = () => copy(button, p)
+  const why = article.querySelector('.why')
+  if (why) {
+    const note = article.querySelector(`#note-${id}`)
+    why.onclick = () => {
+      if (!note.hasChildNodes()) note.innerHTML = advice(p)
+      note.hidden = !note.hidden
+      why.ariaExpanded = String(!note.hidden)
+      if (!note.hidden) note.scrollIntoView({ block: 'nearest' })
+    }
+  }
+  const full = article.querySelector('.full')
   const index = [
     p.title,
     p.text,
@@ -187,6 +259,8 @@ const entries = (glossary ? [] : prompts).map((p, id) => {
     article,
     index,
     category: p.category,
+    full,
+    body: full ? p.text.toLowerCase() : null,
     reference: p.reference?.toLowerCase(),
     publishedAt: p.publishedAt,
     approximate: p.approximate,
@@ -209,6 +283,7 @@ empty.className = 'empty'
 empty.innerHTML = `<span class="peek" aria-hidden="true"><svg viewBox="0 1 32 21">${$('.brand .face').outerHTML}</svg></span>`
 empty.append(message, clear)
 results.append(leadingTerms, empty, relatedTerms)
+const authors = document.querySelectorAll('.authors button')
 const filters = $('#filters')
 if (filters) {
   $('aside').hidden = false
@@ -233,9 +308,9 @@ if (filters) {
   }
   $('#view').innerHTML =
     `<button aria-pressed="false" data-sort="newest">${icons['arrow-down-wide-narrow']}Newest first</button>
-    <button aria-pressed="false" data-sort="damage" title="Highest estimated token use first">${icons.flame}Sort by damage</button>
-    <button data-name="hideOld" title="Hide prompts aged 274 days or more">${icons['eye-off']}Hide 9+ months</button>
-    <button data-name="light">${icons.feather}Light &amp; Modest</button>`
+    <button aria-pressed="false" data-sort="damage" title="Highest estimated token use first">${icons.flame}Most tokens first</button>
+    <button data-name="hideOld" title="Hide prompts aged 274 days or more">${icons['eye-off']}Last 9 months</button>
+    <button data-name="light">${icons.feather}Low token use</button>`
   // Approximate cards sort by their saved date, after exact cards from the same day.
   const newest = (a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.approximate - b.approximate
   const sorts = { newest, damage: (a, b) => b.damage - a.damage || newest(a, b) }
@@ -266,10 +341,13 @@ function showResults() {
 }
 
 const countLabel = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`
+let previousQuery
 function render() {
   hideTerm()
   resetCopy()
   const query = search.value.trim().toLowerCase()
+  for (const author of authors)
+    author.ariaPressed = String(query === author.textContent.toLowerCase())
   const counts = Object.fromEntries(Object.keys(categories).map((name) => [name, 0]))
   let hasMatches = false
   for (const entry of entries) {
@@ -281,9 +359,13 @@ function render() {
       counts[entry.category]++
     }
     entry.article.toggleAttribute('hidden', !match || (category !== all && entry.category !== category))
-    if (entry.reference)
-      entry.article.querySelector('details').open = !!query && entry.reference.includes(query)
+    if (query !== previousQuery) {
+      const inRules = !!query && entry.reference?.includes(query)
+      if (entry.full) entry.full.open = !!query && (entry.body.includes(query) || inRules)
+      if (entry.reference) entry.article.querySelector('.rules').open = !!inRules
+    }
   }
+  previousQuery = query
   for (const button of filters?.querySelectorAll('button') ?? []) {
     const name = button.dataset.name
     button.ariaPressed = String(name === category)
@@ -334,13 +416,16 @@ function render() {
 }
 search.oninput = render
 document.onkeydown = (e) => {
-  if (e.key === '/' && e.target !== search && !e.metaKey && !e.ctrlKey) {
+  if (e.key === '/' && e.target !== search && !e.metaKey && !e.ctrlKey && !$('#advisor').open) {
     e.preventDefault()
     search.focus()
   }
-  if (e.key === 'Escape') hideTerm()
+  if (e.key === 'Escape' && !tip.hidden) {
+    // Dismiss the definition before the dialog beneath it.
+    e.preventDefault()
+    hideTerm()
+  }
 }
-let activeTerm, hideTimer
 function hideTerm() {
   clearTimeout(hideTimer)
   activeTerm?.removeAttribute('aria-describedby')
@@ -358,15 +443,19 @@ function showTerm(e) {
 }
 function positionTerm() {
   const r = activeTerm.getBoundingClientRect()
-  tip.hidden = r.bottom <= 0 || r.top >= innerHeight
+  const bounds = activeTerm.closest('.pick-content')?.getBoundingClientRect()
+  tip.hidden = r.bottom <= (bounds?.top ?? 0) || r.top >= (bounds?.bottom ?? innerHeight)
   if (tip.hidden) return
   tip.style.left =
     Math.max(10, Math.min(innerWidth - tip.offsetWidth - 10, r.left + (r.width - tip.offsetWidth) / 2)) + 'px'
-  const top = r.top > tip.offsetHeight + 12 ? r.top - tip.offsetHeight - 8 : r.bottom + 8
+  // A rating sits immediately below the quoted prompt. Keep its terms tappable.
+  const below = activeTerm.closest('footer') && innerHeight - r.bottom > tip.offsetHeight + 12
+  const top = !below && r.top > tip.offsetHeight + 12 ? r.top - tip.offsetHeight - 8 : r.bottom + 8
   tip.style.top = Math.max(4, Math.min(top, innerHeight - tip.offsetHeight - 4)) + 'px'
 }
 for (const event of ['mouseover', 'focusin', 'click']) document.addEventListener(event, showTerm)
 tip.onmouseenter = () => clearTimeout(hideTimer)
+tip.onclick = hideTerm
 for (const event of ['mouseout', 'focusout'])
   document.addEventListener(event, (e) => {
     if (e.target !== activeTerm && e.target !== tip) return
@@ -382,7 +471,7 @@ function repositionTerm() {
   if (activeTerm === document.activeElement) positionTerm()
   else hideTerm()
 }
-document.addEventListener('scroll', repositionTerm)
+document.addEventListener('scroll', repositionTerm, true)
 window.addEventListener('resize', repositionTerm)
 render()
 
@@ -396,6 +485,7 @@ function reveal(id) {
   if (entry.damage > 2) view.light = false
   render()
   const { article } = entry
+  if (entry.full) entry.full.open = true
   article.classList.remove('flash')
   void article.offsetWidth
   article.classList.add('flash')
@@ -403,13 +493,38 @@ function reveal(id) {
   const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
   article.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' })
 }
-results.addEventListener('click', (e) => {
+function followCardLink(e) {
   const link = e.target.closest('a[href^="#"]')
   if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return
   e.preventDefault()
+  $('#advisor').close()
   history.pushState(null, '', link.hash)
   reveal(link.hash.slice(1))
-})
+}
+results.addEventListener('click', followCardLink)
 window.addEventListener('hashchange', () => reveal(location.hash.slice(1)))
 // The web font changes card heights, so a shared link waits for it before scrolling.
 if (location.hash) document.fonts.ready.then(() => reveal(location.hash.slice(1)))
+
+if (!glossary) {
+  for (const author of authors) {
+    author.disabled = false
+    author.onclick = (event) => {
+      category = all
+      view.hideOld = view.light = false
+      search.value = author.ariaPressed === 'true' ? '' : author.textContent
+      render()
+      // A tap should leave room for the results instead of opening the soft keyboard.
+      if (event.detail === 0) search.focus({ preventScroll: true })
+      else search.blur()
+      search.closest('label').scrollIntoView({ block: 'start' })
+    }
+  }
+  const quote = $('.example q')
+  quote.innerHTML = annotate(quote.textContent)
+  $('.narration').addEventListener('click', followCardLink)
+  if (goals?.length && guidance) {
+    setupAdvisor({ goals, bySlug, icons, renderPick, copy, resetCopy, hideTerm })
+    $('#advisor').addEventListener('click', followCardLink)
+  }
+}

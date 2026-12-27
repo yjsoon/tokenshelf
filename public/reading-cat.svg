@@ -2,7 +2,7 @@
   <g fill="none" stroke="#171617" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
     <path class="tail" fill="#171617" stroke="none" d="M128 78C157 62 154 18 135 24C125 27 122 16 132 11C165-5 185 68 143 91Z"/>
     <ellipse cx="98" cy="76" rx="50" ry="37" fill="#171617"/>
-    <g transform="translate(17 -6)">
+    <g class="reader" transform="translate(17 -6)">
       <path fill="#171617" d="M16 60 19 12q1-6 7-1l21 17q12-3 24 0L92 10q6-5 6 4l3 42c4 42-91 44-85 4Z"/>
       <path fill="#ef4035" stroke="none" d="m24 20 12 12-14 6Zm69 0-12 12 14 6Z"/>
       <path stroke-width="2.6" d="m23 63-19-5m20 11L6 73m88-11 19-6m-19 12 18 3"/>
@@ -18,22 +18,25 @@
       </g>
       <path fill="#ef4035" stroke="none" d="M53 63q4-2 10 0l-5 5Z"/>
       <path stroke="white" stroke-width="2" d="M50 70q3 4 8-1 4 5 8 1"/>
-      <g stroke="#ef4035">
+      <g class="glasses" stroke="#ef4035">
         <circle cx="40" cy="52" r="15"/>
         <circle cx="76" cy="52" r="15"/>
         <path d="M55 52h6"/>
       </g>
     </g>
-    <path fill="white" d="M21 71l4-10q30-2 55 18 26-20 55-18l5 10-59 17Z"/>
-    <path fill="#ef4035" d="M16 69l58 13q6 2 13 0l58-13-6 51-52 12q-6 2-12 0l-53-12Z"/>
-    <path d="M74 82l1 50m12-50v50M74 91q6 2 13 0m-12 32q6 2 12 0" stroke-width="2.6"/>
-    <g transform="translate(109 100) skewY(-13) skewX(-4) scale(1.4) translate(-16 -16)">
-      <g stroke="none" transform="translate(2.5 5) scale(.22)">
-        <path fill="#fff" d="M16 60 19 12q1-6 7-1l21 17q12-3 24 0L92 10q6-5 6 4l3 42c4 42-91 44-85 4Z"/>
-        <path fill="none" stroke="#ef4035" stroke-width="9" stroke-linecap="round" d="M31 55q9-10 18 0"/>
-        <ellipse cx="76" cy="51" rx="12" ry="14" fill="#ef4035"/>
+    <g class="book">
+      <path fill="white" d="M21 71l4-10q30-2 55 18 26-20 55-18l5 10-59 17Z"/>
+      <path class="leaf" opacity="0" fill="white" stroke-width="2.6" d="M80 80Q110 55 135 62L140 74Q116 88 80 107Z"/>
+      <path fill="#ef4035" d="M16 69l58 13q6 2 13 0l58-13-6 51-52 12q-6 2-12 0l-53-12Z"/>
+      <path d="M74 82l1 50m12-50v50M74 91q6 2 13 0m-12 32q6 2 12 0" stroke-width="2.6"/>
+      <g transform="translate(109 100) skewY(-13) skewX(-4) scale(1.4) translate(-16 -16)">
+        <g stroke="none" transform="translate(2.5 5) scale(.22)">
+          <path fill="#fff" d="M16 60 19 12q1-6 7-1l21 17q12-3 24 0L92 10q6-5 6 4l3 42c4 42-91 44-85 4Z"/>
+          <path fill="none" stroke="#ef4035" stroke-width="9" stroke-linecap="round" d="M31 55q9-10 18 0"/>
+          <ellipse cx="76" cy="51" rx="12" ry="14" fill="#ef4035"/>
+        </g>
       </g>
+      <path d="M14 96c-8-16 19-18 20-5q1 12-17 10Zm131-13c16 3 11 23-10 18q-15-12 10-18Z" fill="#171617"/>
     </g>
-    <path d="M14 96c-8-16 19-18 20-5q1 12-17 10Zm131-13c16 3 11 23-10 18q-15-12 10-18Z" fill="#171617"/>
   </g>
 </svg>

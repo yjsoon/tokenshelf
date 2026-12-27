@@ -1,0 +1,160 @@
+/* Reserve the full spread before scripts choose the opening or the picker. */
+.welcome:not([data-scene]) > * {
+  visibility: hidden;
+}
+.welcome:not([data-paused]) .pause .lucide-play,
+.welcome[data-paused] .pause .lucide-pause {
+  display: none;
+}
+.intro-controls button {
+  color: var(--muted);
+  font-size: .9375rem;
+  min-height: 44px;
+  padding: 6px 9px;
+}
+.intro-controls {
+  margin-top: 8px;
+}
+.intro-controls button:hover {
+  color: var(--accent-dark);
+}
+.playing {
+  display: flex;
+  align-items: center;
+}
+.playing .pause {
+  justify-content: center;
+  width: 38px;
+}
+.playing .next {
+  font-weight: 500;
+  color: var(--ink);
+}
+.narration p {
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.75vw, 1.25rem);
+  line-height: 1.45;
+  margin-top: 14px;
+}
+.example q {
+  display: block;
+  line-height: 1.1;
+  font-size: clamp(1.5rem, 3.65vw, 2.75rem);
+}
+.example .term {
+  text-underline-offset: .14em;
+  text-decoration-thickness: 2px;
+}
+.example a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.example a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+.stage .shelf-cat,
+[data-scene="1"] .stage .reading-cat {
+  display: none;
+}
+[data-scene="1"] .stage .shelf-cat {
+  display: block;
+}
+@media (max-width: 700px) {
+  .intro-controls {
+    margin-top: 3px;
+  }
+  .example q {
+    font-size: min(6.4vw, 1.85rem);
+  }
+  .narration p {
+    margin: 10px auto 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="1"] .lounger {
+    clip-path: inset(-16px -16px 46px) view-box;
+  }
+  [data-scene="1"] .head {
+    animation: hello 1.5s both;
+  }
+  [data-scene="1"] .paws {
+    transform-origin: 82px 86px;
+    animation: paws .55s .12s both;
+  }
+  [data-scene="2"] .reader {
+    transform-origin: 59px 60px;
+    animation: sit .48s both;
+  }
+  [data-scene="2"] .glasses {
+    transform-origin: 59px 51px;
+    animation: glasses .46s .16s both;
+  }
+  [data-scene="2"] .book {
+    transform-origin: 80px 130px;
+    animation: open-book .46s both;
+  }
+  [data-scene="2"] .leaf {
+    animation: turn-page .64s .85s;
+  }
+  [data-scene="3"] .pupils {
+    animation: look-up 3.7s;
+  }
+  .turning .leaf {
+    animation: turn-page .58s;
+  }
+  .welcome[data-paused] .stage * {
+    animation-play-state: paused;
+  }
+  .welcome[data-still] .stage * {
+    animation: none;
+  }
+  .take .lucide-paw-print {
+    animation: stamp .42s;
+  }
+}
+@keyframes hello {
+  0% { translate: 9px 46px; rotate: 6deg }
+  13% { translate: 9px 37px; rotate: 6deg }
+  32% { translate: -2px -5px; rotate: -2deg }
+  42% { translate: 0 2px; rotate: -2deg }
+  68% { translate: 0 -2px; rotate: 9deg }
+  86% { rotate: -2deg }
+}
+@keyframes paws {
+  0% { scale: 1 0 }
+  62% { scale: 1 1.12 }
+}
+@keyframes sit {
+  0% { translate: -16px 6px; rotate: -7deg }
+  35% { translate: -10px 12px; rotate: -4deg }
+  72% { translate: 0 -3px; rotate: 1deg }
+}
+@keyframes glasses {
+  0% { translate: 0 28px; rotate: -14deg; opacity: 0 }
+  24% { opacity: 1 }
+  58% { translate: 0 -4px; rotate: 4deg }
+  82% { translate: 0 1px; rotate: -1deg }
+}
+@keyframes open-book {
+  0% { scale: 1 .55; rotate: -3deg }
+  68% { scale: 1 1.07; rotate: 1deg }
+}
+/* The inside edge stays on the binding as the free corner curls over. */
+@keyframes turn-page {
+  0%   { opacity: 0; d: path("M80 80Q110 55 135 62L140 74Q116 88 80 107Z") }
+  8%   { opacity: 1 }
+  34%  { d: path("M80 80Q99 47 118 38L125 74Q102 83 80 107Z") }
+  52%  { d: path("M80 80Q77 53 77 27L76 78Q78 90 80 107Z") }
+  78%  { d: path("M80 80Q62 48 40 43L37 76Q58 91 80 107Z") }
+  94%  { opacity: 1 }
+  100% { opacity: 0; d: path("M80 80Q53 56 25 62L21 72Q50 88 80 107Z") }
+}
+@keyframes look-up {
+  0%, 100% { translate: 0 0 }
+  12%, 68% { translate: 3px -5px }
+  76% { translate: 3px -4px }
+}

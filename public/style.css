@@ -10,12 +10,12 @@
 :root {
   /* https://logos.tk.sg/styles.css :root --accent. Darken for text on light surfaces. */
   --accent: #ef4035;
-  --accent-dark: #b33128;
-  --muted: #685955;
-  --paper: #fff8f5;
-  --ink: #141414;
+  --accent-dark: #be3329;
+  --muted: #645e59;
+  --paper: #faf7f0;
+  --ink: #1d1917;
   color: var(--ink);
-  background: var(--paper);
+  background: white;
   font:
     16px/1.55 DM,
     sans-serif;
@@ -34,12 +34,11 @@ dl:empty {
 }
 main,
 nav {
-  width: min(1060px, 92%);
+  width: min(1056px, 91%);
   margin: auto;
 }
 header {
-  background: white;
-  border-bottom: 1px solid #eee3de;
+  background: var(--paper);
 }
 nav,
 a,
@@ -52,15 +51,16 @@ footer {
   gap: 8px;
 }
 nav {
-  height: 72px;
-  gap: 32px;
+  height: 78px;
+  gap: 28px;
 }
 a {
   color: var(--muted);
   text-decoration: none;
 }
 nav a {
-  height: 100%;
+  color: var(--ink);
+  min-height: 44px;
   font-weight: 500;
 }
 .brand svg {
@@ -69,18 +69,23 @@ nav a {
 }
 .brand {
   margin-right: auto;
-  color: var(--ink);
   gap: 10px;
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   font-weight: 650;
   letter-spacing: -0.04em;
 }
-nav [aria-current] {
-  box-shadow: inset 0 -3px var(--accent);
+.brand small {
+  margin-left: 16px;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  vertical-align: .12em;
+}
+.suggest-mobile {
+  display: none;
 }
 a:hover,
-[aria-current],
-.category svg,
+#glossary[aria-current],
 .term,
 article summary,
 dt {
@@ -101,7 +106,7 @@ svg {
 }
 h1,
 h2 {
-  font-weight: 600;
+  font-weight: 550;
   text-wrap: balance;
 }
 h1 {
@@ -112,10 +117,10 @@ h1 {
 }
 h2 {
   clear: both;
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   line-height: 1.25;
   letter-spacing: -0.025em;
-  margin: 8px 0 9px;
+  margin: 0 0 9px;
 }
 p {
   margin-top: 10px;
@@ -138,30 +143,51 @@ main a {
   grid-row: 1 / 3;
   margin-right: 32px;
 }
-article,
-dl {
-  background: white;
-  border: 1px solid #efe5e0;
-  border-radius: 14px;
-  padding: 18px 26px 20px;
-  margin-bottom: 18px;
+article {
+  margin-bottom: 36px;
+  padding-bottom: 12px;
+}
+.browse {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-top: 32px;
+}
+.authors {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.authors span {
+  color: var(--muted);
+}
+.authors button {
+  min-height: 44px;
+  padding: 0;
+  font-weight: 500;
+}
+.authors button:hover,
+.authors [aria-pressed='true'] {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 label {
-  height: 54px;
+  flex: auto;
+  height: 50px;
   padding: 0 16px;
   gap: 12px;
   color: var(--muted);
-  background: white;
-  border: 1px solid #dbcac4;
-  border-radius: 11px;
+  background: #f6f5f3;
+  border-radius: 8px;
+  scroll-margin-top: 20px;
 }
 label svg {
   width: 21px;
   height: 21px;
 }
 label:focus-within {
-  border-color: var(--accent-dark);
-  box-shadow: 0 0 0 3px #ef403526;
+  outline: 2px solid var(--accent-dark);
 }
 input,
 button {
@@ -182,7 +208,7 @@ input::placeholder {
   opacity: 1;
 }
 kbd {
-  border: 1px solid #e6dad5;
+  border: 1px solid #dedad6;
   padding: 1px 9px;
   border-radius: 5px;
   font: inherit;
@@ -192,7 +218,7 @@ kbd {
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr);
   gap: 36px;
-  margin: 24px 0 80px;
+  margin: 28px 0 80px;
 }
 aside {
   position: sticky;
@@ -219,12 +245,11 @@ aside summary,
 #filters button,
 #view button {
   width: 100%;
-  padding: 8px 12px;
+  padding: 8px 0;
   min-height: 44px;
   margin: 2px 0;
   text-align: left;
   gap: 10px;
-  border-radius: 8px;
 }
 small {
   margin-left: auto;
@@ -238,11 +263,10 @@ aside summary:hover,
 #view button:hover,
 .term:hover,
 .term:focus {
-  background: #ffefea;
+  color: var(--accent-dark);
 }
 #filters button[aria-pressed='true'],
 #view button[aria-pressed='true'] {
-  background: #ffe7df;
   color: var(--accent-dark);
   font-weight: 600;
 }
@@ -276,8 +300,6 @@ aside summary small {
 }
 #view {
   margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid #eadfdb;
 }
 #view button[data-name='hideOld'] {
   margin-top: 16px;
@@ -326,7 +348,7 @@ aside summary small {
 .category {
   min-height: 44px;
   flex-wrap: wrap;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--muted);
   font-weight: 500;
 }
@@ -337,8 +359,7 @@ aside summary small {
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 24px;
-  padding: 0 8px;
-  border-radius: 99px;
+  padding: 0;
 }
 .meta {
   display: flex;
@@ -422,21 +443,14 @@ article {
   background: var(--accent);
 }
 .fresh {
-  color: #1d6b3c;
-  background: #e8f5ec;
+  color: #1e6842;
 }
 .ageing {
   color: #8a4600;
-  background: #fcf0dc;
 }
 .old,
 .label {
   color: var(--muted);
-  background: #f4ecea;
-}
-.label {
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px #eadfdb;
 }
 .category svg,
 .copy svg {
@@ -446,23 +460,16 @@ article {
 }
 .copy {
   float: right;
-  color: var(--accent-dark);
-  background: #fff0eb;
-  border-radius: 8px;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   min-height: 44px;
-  min-width: 100px;
-  justify-content: center;
-  padding: 7px 12px;
+  min-width: 78px;
+  padding: 7px 0 7px 12px;
   margin-left: 12px;
+  justify-content: end;
 }
-.copy:hover {
-  background: #ffe1d7;
-}
+.copy:hover,
 .copy:active {
-  color: white;
-  background: var(--accent-dark);
+  color: var(--accent-dark);
 }
 article textarea {
   width: 100%;
@@ -470,9 +477,14 @@ article textarea {
   font: inherit;
 }
 article textarea ~ .text,
-article textarea ~ details {
+article textarea ~ .preview,
+article textarea ~ details,
+.preview:has(+ .full[open]),
+.full[open] > summary span:first-child,
+.full:not([open]) > summary span:last-child {
   display: none;
 }
+.preview,
 .text {
   max-width: 72ch;
   white-space: pre-wrap;
@@ -481,12 +493,13 @@ article textarea ~ details {
 main a,
 .empty button,
 .term {
-  text-decoration: underline var(--accent);
+  text-decoration: underline currentColor;
   text-underline-offset: 4px;
 }
 .term {
   cursor: help;
   text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
 }
 #tip {
   position: fixed;
@@ -499,26 +512,47 @@ main a,
   box-shadow: 0 4px 20px #38121926;
 }
 footer {
-  margin-top: 18px;
+  margin-top: 12px;
+  gap: 4px 16px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   flex-wrap: wrap;
 }
-footer span:first-child {
-  margin-right: auto;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+footer .damage {
+  font-weight: 500;
+}
+footer .age {
+  font-size: inherit;
+  font-weight: 400;
 }
 footer a {
   display: flex;
   min-height: 26px;
   gap: 3px;
   font-weight: 500;
+  text-decoration: none;
+  color: var(--muted);
 }
 footer svg {
   width: 15px;
   height: 15px;
 }
 article summary {
-  margin: 14px 0;
+  width: fit-content;
+  margin: 8px 0;
+  padding: 4px 0;
+  font-size: .9375rem;
+  font-weight: 500;
+}
+article summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .dictionary {
   display: block;
@@ -541,6 +575,32 @@ dt {
 dd {
   max-width: 72ch;
 }
+@media (max-width: 960px) {
+  .brand {
+    line-height: 1.25;
+  }
+  .brand small {
+    display: block;
+    margin: 2px 0 0;
+    font-size: .875rem;
+  }
+  .browse {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding-top: 20px;
+  }
+  .authors {
+    justify-content: center;
+    gap: min(20px, 4vw);
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 450px) {
+  .authors span {
+    display: none;
+  }
+}
 @media (max-width: 850px) {
   .layout {
     gap: 20px;
@@ -552,8 +612,8 @@ dd {
 }
 @media (max-width: 700px) {
   nav {
-    height: 60px;
-    gap: 12px;
+    height: 66px;
+    gap: min(14px, 3.5vw);
     font-size: min(1rem, 4.25vw);
   }
   .brand {
@@ -561,17 +621,31 @@ dd {
     gap: 6px;
   }
   .brand svg {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
   }
   #github {
     min-width: 24px;
     justify-content: center;
   }
-  #github span,
-  nav a:not(.brand) svg,
+  #suggest,
   kbd {
     display: none;
+  }
+  .brand small {
+    font-size: min(.8125rem, 3.5vw);
+  }
+  #results footer {
+    gap: 0 12px;
+  }
+  .byline {
+    width: 100%;
+    gap: 2px 10px;
+  }
+  .suggest-mobile {
+    display: flex;
+    padding: 10px 0;
+    min-height: 44px;
   }
   .hero {
     column-gap: 12px;
@@ -579,15 +653,6 @@ dd {
   }
   .hero > svg {
     height: min(20vw, 90px);
-  }
-  .hero:has(.term) > svg {
-    grid-row: 1;
-  }
-  .hero:has(.term) p {
-    grid-column: 1 / -1;
-  }
-  .hero br {
-    display: none;
   }
   .hero p {
     font-size: 0.9375rem;
@@ -625,7 +690,7 @@ dd {
   #view button {
     margin: 0;
     gap: 7px;
-    padding: 7px 10px;
+    padding: 7px 0;
   }
   #filters button svg {
     display: none;
@@ -633,10 +698,8 @@ dd {
   h2 {
     font-size: 1.25rem;
   }
-  article,
-  dl {
-    padding: 12px 17px 16px;
-    margin-bottom: 14px;
+  article {
+    margin-bottom: 20px;
   }
   dl div {
     display: block;
@@ -650,7 +713,8 @@ dd {
   input::placeholder {
     font-size: 0.875rem;
   }
-  #view button svg {
+  #view button svg,
+  .why svg {
     display: none;
   }
   #filters button,
@@ -688,7 +752,7 @@ article .chip svg,
   color: var(--c);
 }
 #filters h3 {
-  margin: 14px 12px 2px;
+  margin: 14px 0 2px;
   font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.06em;
@@ -706,7 +770,7 @@ article .chip svg,
   }
   #filters h3 {
     grid-column: 1 / -1;
-    margin: 10px 10px 0;
+    margin: 10px 0 0;
   }
 }
 /* JRR Token's idle life and small reactions. Transforms only, so nothing around them moves. */

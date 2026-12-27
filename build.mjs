@@ -4,6 +4,8 @@ import { slug, writeAgentLibrary } from './agent-library.mjs'
 import { scoreRepeats } from './repeats.mjs'
 import models from './models.json' with { type: 'json' }
 import terms from './terms.json' with { type: 'json' }
+import goals from './seed/picks.json' with { type: 'json' }
+import guidance from './seed/notes.json' with { type: 'json' }
 
 const categories = {
   'All prompts': 'layout-grid',
@@ -394,14 +396,32 @@ cpSync('public', 'dist', { recursive: true })
 // The logo and JRR Token are inlined so CSS can animate their parts without another request.
 const svg = (file, attributes) =>
   readFileSync(`public/${file}`, 'utf8').trim().replace('<svg ', `<svg aria-hidden="true" ${attributes} `)
-const page = (cat) =>
-  readFileSync('public/index.html', 'utf8')
-    .replace('<img alt="" width="31" height="31" src="/logo.svg" />', svg('logo.svg', 'width="31" height="31"'))
-    .replace('<img src="/shelf-cat.svg" alt="" />', svg(cat, `class="${cat.slice(0, -4)}"`))
-writeFileSync('dist/index.html', page('shelf-cat.svg'))
+const icon = (key) => readFileSync(`node_modules/lucide-static/icons/${key}.svg`, 'utf8')
+const page = readFileSync('public/index.html', 'utf8')
+  .replace('<img alt="" width="31" height="31" src="/logo.svg" />', svg('logo.svg', 'width="31" height="31"'))
+  .replace(/<!-- icon ([-a-z]+) -->/g, (_, key) => icon(key))
+const example = prompts.find((p) => p.slug === 'turn-bugs-into-property-tests')
+writeFileSync(
+  'dist/index.html',
+  page
+    .replace('<img src="/shelf-cat.svg" alt="" />', svg('shelf-cat.svg', 'class="shelf-cat"'))
+    .replace('<img src="/reading-cat.svg" alt="" />', svg('reading-cat.svg', 'class="reading-cat"'))
+    .replace('<!-- Example prompt -->', () => example.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))
+    .replace('{{count}}', prompts.length),
+)
 writeFileSync(
   'dist/glossary.html',
-  page('reading-cat.svg')
+  page
+    .replace(/<!-- Library start -->.*?<!-- Library end -->/s, `<section class="hero">
+      <h1>Glossary</h1>
+      <p role="status">Terms from the prompt library.</p>
+      ${svg('reading-cat.svg', 'class="reading-cat"')}
+    </section>`)
+    .replace(/<div class="authors">.*?<\/div>/s, '')
+    .replace('Search {{count}} prompts or authors', 'Search terms and definitions')
+    .replace('id="library" hidden', 'id="library"')
+    .replace('<small>Prompts for coding agents</small>', '')
+    .replace(/<meta property="og:description".*?\/>/, '<meta property="og:description" content="Look up terms from the prompt library." />')
     .replaceAll('Prompts for coding agents · Token Shelf', 'Glossary · Token Shelf')
     .replace('content="https://tokenshelf.tk.sg/"', 'content="https://tokenshelf.tk.sg/glossary"'),
 )
@@ -413,18 +433,17 @@ cpSync('node_modules/lucide-static/LICENSE', 'dist/icons-license.txt')
 const icons = {}
 for (const key of [
   ...Object.values(categories),
+  'shuffle',
+  'x',
   'arrow-up-right',
   'copy',
   'paw-print',
-  'search',
-  'book-open',
-  'library',
   'arrow-down-wide-narrow',
   'eye-off',
   'flame',
   'feather',
 ]) {
-  icons[key] = readFileSync(`node_modules/lucide-static/icons/${key}.svg`, 'utf8')
+  icons[key] = icon(key)
 }
-writeFileSync('dist/library.json', JSON.stringify({ prompts, terms, categories, families, icons }))
+writeFileSync('dist/library.json', JSON.stringify({ prompts, terms, categories, families, goals, guidance, icons }))
 writeAgentLibrary(prompts)
