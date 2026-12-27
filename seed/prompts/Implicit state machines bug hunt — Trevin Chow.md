@@ -1,8 +1,8 @@
 ---
 source:
-  - https://x.com/trevin/status/2118690987153186845
   - https://x.com/steveruizok/status/2116552016218710389
-author: Trevin Chow (@trevin), riffing on Steve Ruiz (@steveruizok)
+  - https://x.com/trevin/status/2118690987153186845
+author: Steve Ruiz (@steveruizok), expanded by Trevin Chow (@trevin)
 date: 2026-11-06
 tags: [coding-agents, prompt, bugs, state-machines]
 ---
