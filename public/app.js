@@ -16,11 +16,11 @@ if (glossary) {
   $('aside').remove()
   $('.layout').classList.add('dictionary')
 }
-const { prompts, terms, categories, icons } = await fetch('/library.json')
+const { prompts, terms, categories, families, icons } = await fetch('/library.json')
   .then(async (response) => {
     if (!response.ok) throw Error(response.statusText)
     const data = await response.json()
-    if (!Array.isArray(data.prompts) || !data.terms || !data.categories || !data.icons)
+    if (!Array.isArray(data.prompts) || !data.terms || !data.categories || !data.families || !data.icons)
       throw Error('Invalid library data')
     return data
   })
@@ -30,6 +30,12 @@ const { prompts, terms, categories, icons } = await fetch('/library.json')
     throw error
   })
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+const familyOf = Object.fromEntries(
+  Object.entries(families).flatMap(([family, names]) =>
+    names.map((name) => [name, family.toLowerCase().replaceAll(' ', '-')]),
+  ),
+)
+const tag = (name) => (familyOf[name] ? `data-family="${familyOf[name]}"` : '')
 const words = Object.keys(terms).sort((a, b) => b.length - a.length)
 const pattern = new RegExp(
   `(?<![\\w])(${words.map((w) => w.replace(/[+.]/g, '\\$&')).join('|')})s?(?![\\w])`,
@@ -87,9 +93,9 @@ function card(p, id, { text, freshness, label, def }) {
         : `<a href="${p.localSource}" target="_blank" rel="noopener">${p.localSource.endsWith('.png') ? 'Screenshot' : escape(s)}${icons['arrow-up-right']}</a>`,
     )
     .join('')
-  return `<article>
+  return `<article ${tag(p.category)}>
     <button class="copy" id="copy-${id}" aria-labelledby="copy-${id} title-${id}" aria-live="polite">${icons.copy}${p.reference ? 'Copy with rules' : 'Copy'}</button>
-    <div class="category">${icons[categories[p.category]]}${p.category}${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
+    <div class="category"><span class="chip">${icons[categories[p.category]]}${p.category}</span>${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
     <h2 id="title-${id}">${escape(p.title)}</h2>
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
@@ -193,9 +199,13 @@ results.append(leadingTerms, empty, relatedTerms)
 const filters = $('#filters')
 if (filters) {
   $('aside').hidden = false
-  filters.innerHTML = Object.entries(categories)
-    .map(([name, icon]) => `<button data-name="${name}">${icons[icon]}${name}<small></small></button>`)
-    .join('')
+  const filter = (name) =>
+    `<button data-name="${name}" ${tag(name)}>${icons[categories[name]]}${name}<small></small></button>`
+  filters.innerHTML =
+    filter(all) +
+    Object.entries(families)
+      .map(([family, names]) => `<h3 ${tag(names[0])}>${family}</h3>${names.map(filter).join('')}`)
+      .join('')
   filters.onclick = (e) => {
     const button = e.target.closest('button')
     if (!button) return
@@ -261,7 +271,7 @@ function render() {
     if (entry.reference)
       entry.article.querySelector('details').open = !!query && entry.reference.includes(query)
   }
-  for (const button of filters?.children ?? []) {
+  for (const button of filters?.querySelectorAll('button') ?? []) {
     const name = button.dataset.name
     button.ariaPressed = String(name === category)
     const count = button.querySelector('small')

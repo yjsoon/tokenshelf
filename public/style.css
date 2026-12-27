@@ -601,3 +601,54 @@ dd {
     padding-inline: 6px;
   }
 }
+
+/* Category families. Text colours keep 4.5:1 on white and the paper; the mobile dots keep 3:1. */
+[data-family='agent-setup'] {
+  --c: #1d5c9e;
+  --s: #4a8bd0;
+}
+[data-family='code-health'] {
+  --c: #0d6862;
+  --s: #2a9d92;
+}
+[data-family='making-things'] {
+  --c: #6b3fa0;
+  --s: #9466cc;
+}
+[data-family='beyond-code'] {
+  --c: #6b5800;
+  --s: #9a7d00;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c);
+  font-weight: 600;
+}
+article .chip svg,
+#filters [data-family] svg {
+  color: var(--c);
+}
+#filters h3 {
+  margin: 14px 12px 2px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+@media (max-width: 700px) {
+  #filters button[data-family]::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--s);
+    flex: none;
+  }
+  #filters h3 {
+    grid-column: 1 / -1;
+    margin: 10px 10px 0;
+  }
+}

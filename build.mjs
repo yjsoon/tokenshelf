@@ -19,6 +19,15 @@ const categories = {
   'AGENTS.md': 'file-text',
   'Life admin': 'clipboard-list',
 }
+// The sidebar groups categories under these families; cards and filters share each family's colour.
+const families = {
+  'Agent setup': ['Parallel agents', 'Workflow', 'AGENTS.md'],
+  'Code health': ['Review', 'Simplification', 'Testing', 'Performance', 'Lint & guardrails'],
+  'Making things': ['Design', 'Writing', 'Game dev'],
+  'Beyond code': ['Life admin'],
+}
+if (Object.values(families).flat().sort().join() !== Object.keys(categories).slice(1).sort().join())
+  throw Error('Put each category except All prompts in exactly one family')
 const prompts = []
 const localFiles = new Map()
 const notes = readdirSync('seed/prompts')
@@ -389,5 +398,5 @@ for (const key of [
 ]) {
   icons[key] = readFileSync(`node_modules/lucide-static/icons/${key}.svg`, 'utf8')
 }
-writeFileSync('dist/library.json', JSON.stringify({ prompts, terms, categories, icons }))
+writeFileSync('dist/library.json', JSON.stringify({ prompts, terms, categories, families, icons }))
 writeAgentLibrary(prompts)
