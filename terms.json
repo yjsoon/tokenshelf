@@ -121,6 +121,7 @@
     "metadata": "Information that describes something else. A photo’s metadata might include the date and place you took it.",
     "migration": "A scripted, one-time change that moves a database or system from its old structure to a new one.",
     "n+1": "A program asks a database for a list, then asks separately for details about each item. For 100 items, that adds up to 101 requests.",
+    "ontological": "About how a system models what things are and how they relate. An ontological issue is a wrong or missing concept in that model, which other code then has to work around.",
     "payload": "The data that a request, message or queued job carries.",
     "query": "A request for information. A shop might send a database a query for all the orders that haven’t shipped.",
     "queue": "A list of jobs waiting for a worker to take them. A shop can queue a receipt for email and let you finish checkout straight away.",

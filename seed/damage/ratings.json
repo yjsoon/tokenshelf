@@ -1051,5 +1051,21 @@
     "model": 2,
     "astra": 3,
     "reason": "One caught error: fix it, add a check, prove it fails"
+  },
+  {
+    "id": "most-stupid-thing-in-this-repo",
+    "title": "Most stupid thing in this repo",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Subagents audit the whole repo on libraries, speed, errors, size; list only"
+  },
+  {
+    "id": "ontological-audit",
+    "title": "Ontological audit",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Orchestrated repo-wide hunt for workarounds of one root problem; report only"
   }
 ]

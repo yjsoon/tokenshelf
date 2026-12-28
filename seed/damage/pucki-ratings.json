@@ -893,5 +893,19 @@
     "category": "Lint & guardrails",
     "damage": 1,
     "reason": "Adds a check and a fix only for the error at hand"
+  },
+  {
+    "id": "most-stupid-thing-in-this-repo",
+    "title": "Most stupid thing in this repo",
+    "category": "Review",
+    "damage": 4,
+    "reason": "Repo-wide subagent audit listing every library, compiler, performance, error-handling and code-reduction improvement"
+  },
+  {
+    "id": "ontological-audit",
+    "title": "Ontological audit",
+    "category": "Review",
+    "damage": 3,
+    "reason": "Repo-wide audit that enumerates workarounds for underlying design issues, without fixing them"
   }
 ]
