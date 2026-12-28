@@ -1,6 +1,6 @@
 ---
 source: https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/
-author: Thariq Shihipar and Sid Bidasaria (Anthropic)
+author: Thariq Shihipar (@trq212) and Sid Bidasaria (Anthropic)
 date: 2026-06-02
 tags: [prompt, claude-code, workflows, subagents, flaky-tests, claude-md]
 ---
