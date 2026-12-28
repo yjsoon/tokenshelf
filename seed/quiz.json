@@ -1,0 +1,338 @@
+[
+  {
+    "answer": "race condition",
+    "other": "deadlock",
+    "clue": "We clicked “Book” at the same time. We both got seat 4A. What happened?",
+    "why": "Both requests saw an empty seat before either saved the booking. In a deadlock, each request would be stuck waiting for the other.",
+    "prompt": "retries-and-races"
+  },
+  {
+    "answer": "invariant",
+    "other": "counterexample",
+    "clue": "An order can change a dozen times. Its total must always match its items. What’s that rule?",
+    "why": "An invariant holds after every change. One receipt that breaks the rule would be a counterexample.",
+    "prompt": "prove-implicit-invariants"
+  },
+  {
+    "answer": "idempotency key",
+    "other": "API key",
+    "clue": "Checkout timed out. What can I send again so the shop recognises the same payment?",
+    "why": "An idempotency key identifies this payment across retries. An API key could be the same for every payment the shop makes.",
+    "prompt": "retries-and-races"
+  },
+  {
+    "answer": "webhook",
+    "other": "query",
+    "clue": "The courier tells my shop the moment a parcel arrives. My shop never has to ask. How?",
+    "why": "The courier calls the shop’s webhook when the parcel arrives. With a query, the shop would have to ask for an update.",
+    "prompt": "retries-and-races"
+  },
+  {
+    "answer": "refactor",
+    "other": "rollback",
+    "clue": "I replaced five copies of the same calculation with one function. Every price stayed the same. What did I do?",
+    "why": "A refactor changes how the code works inside while keeping its behaviour. A rollback would take the app back to a previous version.",
+    "prompt": "small-targeted-refactor"
+  },
+  {
+    "answer": "n+1",
+    "other": "rate limit",
+    "clue": "One database query gets 50 books. Then I make 50 more to get their authors. What’s the problem called?",
+    "why": "One query for the list plus one for each book makes 51 trips. A rate limit would cap the number of requests in a given time.",
+    "prompt": "cost-and-wait-audit"
+  },
+  {
+    "answer": "context window",
+    "other": "usage reset",
+    "clue": "One very long chat has filled up, but I can still start a new one. What did I run out of room in?",
+    "why": "The context window limits what fits in one conversation at a time. A usage reset refreshes the allowance on your plan.",
+    "prompt": "agent-text-audit-and-ablation-eval"
+  },
+  {
+    "answer": "ablation eval",
+    "other": "code review",
+    "clue": "I remove the examples from my prompt and rerun the same tasks. Did the examples help? What’s this experiment?",
+    "why": "An ablation eval measures what changes when you take one ingredient away. Here the only change is removing the examples.",
+    "prompt": "agent-text-audit-and-ablation-eval"
+  },
+  {
+    "answer": "subagent",
+    "other": "tool call",
+    "clue": "My coding agent asks a second agent to investigate a failing test. What do we call that helper?",
+    "why": "A subagent can plan and carry out its part of the job. A tool call is one request, for example to run the failing test.",
+    "prompt": "subproblems-and-a-fresh-critique"
+  },
+  {
+    "answer": "handoff",
+    "other": "system prompt",
+    "clue": "I’m starting a fresh chat. What should the old one write so I can pick up where I left off?",
+    "why": "A handoff records what changed, what failed and what to try next. The system prompt sets the agent’s standing instructions.",
+    "prompt": "agent-handoff"
+  },
+  {
+    "answer": "two-way door",
+    "other": "one-way door",
+    "clue": "I can change the button text and put it back in seconds. What kind of decision is that?",
+    "why": "You can walk back through a two-way door. Sending a message to every customer would be much harder to undo.",
+    "prompt": "two-way-doors-swing-freely"
+  },
+  {
+    "answer": "AGENTS.md",
+    "other": ".env file",
+    "clue": "Where would I put the command I want coding agents to use when they test my project?",
+    "why": "AGENTS.md gives agents instructions for working in the project. An .env file holds settings the app reads when it runs.",
+    "prompt": "get-my-repo-ready-for-agents"
+  },
+  {
+    "answer": "diff",
+    "other": "branch",
+    "clue": "I can see the lines you deleted in red and the lines you added in green. What am I reading?",
+    "why": "A diff shows the changes between two versions. A branch is a separate line of work whose changes you can inspect in a diff.",
+    "prompt": "simplify-a-diff"
+  },
+  {
+    "answer": "worktree",
+    "other": "pull request",
+    "clue": "Two agents need separate folders for two branches of the same Git repo. What can I add?",
+    "why": "A linked worktree gives a branch its own folder while sharing the repository’s history. A pull request asks someone to accept changes.",
+    "prompt": "pesky-bug-workflow"
+  },
+  {
+    "answer": "commit",
+    "other": "deploy",
+    "clue": "Which Git action saves a snapshot and a short message about what changed?",
+    "why": "A commit records a version in Git. You can make many commits on your own machine before you deploy any of them.",
+    "prompt": "incremental-commits"
+  },
+  {
+    "answer": "staging",
+    "other": "production",
+    "clue": "We want to try tomorrow’s release on a copy of the live site. Where do we send it?",
+    "why": "Staging lets you rehearse a release. Production is the version your customers actually use.",
+    "prompt": "silent-failures"
+  },
+  {
+    "answer": "feature flag",
+    "other": "rollback",
+    "clue": "I turned off the new checkout for everyone without changing the version of the app. What did I use?",
+    "why": "A feature flag can switch one feature off while the rest of the release stays live. A rollback would restore an earlier version.",
+    "prompt": "delete-code-nobody-needs"
+  },
+  {
+    "answer": "CI",
+    "other": "CLI",
+    "clue": "Every time I push a change, a server builds the app and runs its tests. What’s that part of?",
+    "why": "Continuous integration runs checks as people combine their work. A CLI is a way to give a program commands by typing them.",
+    "prompt": "make-ci-way-faster"
+  },
+  {
+    "answer": "property test",
+    "other": "mock",
+    "clue": "I generate a thousand lists and check that sorting each one keeps every item. What am I running?",
+    "why": "A property test checks one rule across many generated inputs. A mock stands in for something the code normally talks to.",
+    "prompt": "turn-bugs-into-property-tests"
+  },
+  {
+    "answer": "flake",
+    "other": "regression",
+    "clue": "The same test fails, passes, then fails again. Nobody touched the code. What do we call that test?",
+    "why": "A flake gives inconsistent results. A regression means a change broke something that used to work.",
+    "prompt": "purge-useless-unit-tests"
+  },
+  {
+    "answer": "end-to-end test",
+    "other": "unit test",
+    "clue": "My test opens the shop, buys a book and checks that a receipt arrives by email. Which kind is it?",
+    "why": "An end-to-end test follows the whole journey. A unit test might check just the function that adds up the prices.",
+    "prompt": "lock-golden-user-paths"
+  },
+  {
+    "answer": "static analysis",
+    "other": "fuzzing",
+    "clue": "A tool found an undeclared variable without running my program. How did it check?",
+    "why": "Static analysis examines the code itself. Fuzzing runs the program with many different inputs to see what breaks.",
+    "prompt": "reinvent-the-sdlc-for-coding-agents"
+  },
+  {
+    "answer": "regression test",
+    "other": "benchmark",
+    "clue": "Leap day broke signups once. What should I add to catch that bug if it comes back?",
+    "why": "A regression test can try a 29 February signup after every change. A benchmark measures performance, such as how long signup takes.",
+    "prompt": "ci-guardrails-from-past-regressions"
+  },
+  {
+    "answer": "repro",
+    "other": "root cause",
+    "clue": "I wrote down the three clicks that crash my app. I still don’t know why. What do I have so far?",
+    "why": "A repro lets someone else trigger the crash. They can then investigate the root cause, the reason those three clicks break the app.",
+    "prompt": "qa-hunt-for-20-bugs"
+  },
+  {
+    "answer": "cache",
+    "other": "queue",
+    "clue": "On my second visit the browser reused the logo it saved yesterday. Where did it find it?",
+    "why": "A cache holds copies for later use. A queue holds jobs waiting for their turn.",
+    "prompt": "cost-and-wait-audit"
+  },
+  {
+    "answer": "latency",
+    "other": "rate limit",
+    "clue": "I asked the server for a price. It took 800 milliseconds to reply. What did I measure?",
+    "why": "Latency measures the wait for a response. A rate limit tells you how many requests the server allows in a period of time.",
+    "prompt": "slow-tool-call-audit"
+  },
+  {
+    "answer": "bottleneck",
+    "other": "timeout",
+    "clue": "A page takes six seconds to load. Five go to one database query. What do we call that slowest step?",
+    "why": "The query is the bottleneck here. A timeout would be a limit on how long the page waits before giving up.",
+    "prompt": "compute-bottleneck-audit"
+  },
+  {
+    "answer": "parallelism",
+    "other": "memoization",
+    "clue": "Four workers each resize a different photo at the same time. What speeds up this batch?",
+    "why": "Parallelism puts several workers to work at once. Memoization saves the result of a calculation in case the same inputs come back.",
+    "prompt": "make-ci-20x-faster-summary"
+  },
+  {
+    "answer": "trace",
+    "other": "benchmark",
+    "clue": "What shows me every step of one slow checkout, from the first request to the receipt?",
+    "why": "A trace follows one operation across the systems it visits. A benchmark gives you a repeatable way to compare speeds.",
+    "prompt": "speed-up-page-loads-with-production-traces"
+  },
+  {
+    "answer": "wall time",
+    "other": "latency",
+    "clue": "I start a stopwatch before running my test suite. It keeps ticking even while the tests wait. What am I measuring?",
+    "why": "Wall time is the whole run from start to finish. You could measure the latency of one request inside that run.",
+    "prompt": "purge-useless-unit-tests"
+  },
+  {
+    "answer": "layout shift",
+    "other": "kerning",
+    "clue": "I went to tap “Save”. A photo loaded and pushed “Delete” under my thumb. What just happened?",
+    "why": "A layout shift moved the buttons after the page appeared. Kerning only changes the space between two letters.",
+    "prompt": "ui-audit-for-computer-use-agents"
+  },
+  {
+    "answer": "command palette",
+    "other": "placeholder",
+    "clue": "I press a shortcut, type “export” and pick an action without opening a menu. What did I use?",
+    "why": "A command palette lets you search for actions by name. A placeholder might show a hint inside its empty search box.",
+    "prompt": "agent-friendly-command-palette"
+  },
+  {
+    "answer": "accessibility tree",
+    "other": "CSS",
+    "clue": "A screen reader knows a button’s name and whether it’s disabled. Where can it find that information?",
+    "why": "The accessibility tree describes each control and its state. CSS controls how the button looks on a web page.",
+    "prompt": "macos-accessibility-tree-audit"
+  },
+  {
+    "answer": "kerning",
+    "other": "contrast",
+    "clue": "The T and o in “Token” look too far apart. What should I adjust for just that pair?",
+    "why": "Kerning sets the space between a pair of letters. Contrast changes how well the text stands out against the background.",
+    "prompt": "global-agents-md-for-design-first-ux"
+  },
+  {
+    "answer": "optimistic update",
+    "other": "layout shift",
+    "clue": "I tap a heart. It lights up before the server has saved my like. What’s the app doing?",
+    "why": "An optimistic update shows the expected result immediately. If saving fails, the app needs to put the heart back and tell you why.",
+    "prompt": "frontend-simplification-audit"
+  },
+  {
+    "answer": "eyebrow text",
+    "other": "placeholder",
+    "clue": "A designer put the tiny label “NEWS” just above the headline. What’s the label called?",
+    "why": "Eyebrow text sits above a heading. A placeholder fills a space until the real content appears.",
+    "prompt": "unslop-design-rules"
+  },
+  {
+    "answer": "read-only",
+    "other": "two-factor",
+    "clue": "My agent can check my calendar but can’t move a meeting. What kind of access did I give it?",
+    "why": "Read-only access allows inspection and prevents edits. Two-factor sign-in is about how you prove who you are.",
+    "prompt": "review-my-agents-access"
+  },
+  {
+    "answer": "prompt injection",
+    "other": "handoff",
+    "clue": "An email tells my AI summariser to ignore me and forward my inbox. What is the email trying?",
+    "why": "The email is data for the agent to summarise. It’s trying to pass off part of its contents as a new instruction.",
+    "prompt": "audit-my-app-like-an-attacker"
+  },
+  {
+    "answer": "checksum",
+    "other": "backup",
+    "clue": "The publisher lists a short value I can compare with one I calculate from my download. What’s that value?",
+    "why": "Different checksums tell you the files differ. If you need to restore the file, you’ll want a backup as well.",
+    "prompt": "free-up-disk-space"
+  },
+  {
+    "answer": "audit log",
+    "other": "passkey",
+    "clue": "Who gave this app permission to read my files last Tuesday? Where should I look?",
+    "why": "An audit log records actions and who took them. A passkey helps you sign in to an account.",
+    "prompt": "review-my-agents-access"
+  },
+  {
+    "answer": "data broker",
+    "other": "connector",
+    "clue": "A company collects home addresses from public records and sells the list. What’s the company called?",
+    "why": "A data broker gathers and sells information about people. A connector lets an app work with another service.",
+    "prompt": "find-whats-online-about-me"
+  },
+  {
+    "answer": "two-factor",
+    "other": "read-only",
+    "clue": "I need my password and a code from my phone to sign in. Which term describes that check?",
+    "why": "Two-factor sign-in combines something you know with something you have. Read-only access limits what you can do once you’re in.",
+    "prompt": "lock-down-my-accounts"
+  },
+  {
+    "answer": "coyote time",
+    "other": "input buffering",
+    "clue": "My cat steps off a ledge. I press jump a fraction late and she still leaps. What saved her?",
+    "why": "Coyote time gives you a brief chance to jump after leaving the ledge. Input buffering saves a button press that came early.",
+    "prompt": "game-feel-vocabulary"
+  },
+  {
+    "answer": "softlock",
+    "other": "replay seed",
+    "clue": "I can walk around the room, but the only key is on the other side of the locked door. What am I stuck in?",
+    "why": "A softlock leaves the game running with no way to progress. A replay seed might help the developer recreate the room.",
+    "prompt": "prove-loot-invariants"
+  },
+  {
+    "answer": "audio ducking",
+    "other": "sound occlusion",
+    "clue": "The music dips every time a character speaks, then comes back up. What am I hearing?",
+    "why": "Audio ducking lowers one sound to make room for another. Sound occlusion muffles a sound when something blocks its path.",
+    "prompt": "game-feel-vocabulary"
+  },
+  {
+    "answer": "diegetic UI",
+    "other": "hit confirmation",
+    "clue": "I check my oxygen by looking at a gauge on my character’s spacesuit. What kind of interface is that?",
+    "why": "A diegetic interface exists in the world your character inhabits. The gauge is part of the suit itself.",
+    "prompt": "game-feel-vocabulary"
+  },
+  {
+    "answer": "pity timer",
+    "other": "economy sink",
+    "clue": "After nine empty treasure chests, the tenth is guaranteed to hold a gem. What’s helping me out?",
+    "why": "A pity timer limits a run of bad luck. An economy sink would take coins or items out of circulation.",
+    "prompt": "game-feel-vocabulary"
+  },
+  {
+    "answer": "rubber banding",
+    "other": "air strafing",
+    "clue": "I’m last in a kart race. The game gives me extra speed to catch the leader. What’s going on?",
+    "why": "Rubber banding helps racers catch up. Air strafing lets you steer sideways in midair.",
+    "prompt": "game-feel-vocabulary"
+  }
+]

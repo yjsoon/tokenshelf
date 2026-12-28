@@ -13,7 +13,7 @@
   <meta property="og:image:height" content="630" />
   <meta
     property="og:image:alt"
-    content="Token Shelf: Prompts for coding agents. JRR Token, a black cat, winks from a stack of books with four coloured bookmarks."
+    content="Token Shelf. JRR Token, a black cat, looks up from a stack of books with four coloured bookmarks."
   />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="alternate" type="application/json" href="/prompts.json" />
@@ -23,19 +23,23 @@
   <link rel="stylesheet" href="/advisor.css" />
   <link rel="stylesheet" href="/intro.css" />
   <link rel="icon" href="/logo.svg?v=jrr" />
-  <header>
-    <nav>
-      <a class="brand" href="/"><img alt="" width="31" height="31" src="/logo.svg" /><span>Token Shelf<small>Prompts for coding agents</small></span></a>
-      <a href="/" id="library" hidden>Library</a>
+  <header id="top">
+    <nav aria-label="Main">
+      <div class="masthead">
+        <a class="brand" href="/"><img alt="" width="31" height="31" src="/logo.svg" />Token Shelf</a>
+        <a class="maker" href="https://tinkercademy.com/">by Tinkercademy</a>
+      </div>
+      <a href="/" id="library">Library</a>
       <a id="glossary" href="/glossary">Glossary</a>
-      <a id="suggest" href="https://github.com/yjsoon/tokenshelf/issues/new">Suggest a prompt</a>
+      <a class="courses" href="https://tinkercademy.com/courses-all/?domain=ai-engineering">AI courses<!-- icon arrow-up-right --></a>
+      <a id="suggest" href="#contribute">Contribute</a>
       <a id="github" href="https://github.com/yjsoon/tokenshelf" aria-label="GitHub">
         <img src="/mark-github-16.svg" width="20" height="20" alt="" />
       </a>
     </nav>
   </header>
+  <!-- Library start -->
   <main>
-    <!-- Library start -->
     <section class="welcome" aria-label="JRR Token’s prompt picker">
       <h1 class="visually-hidden">Pick a prompt for your coding agent</h1>
       <div class="librarian">
@@ -68,11 +72,10 @@
         <div class="example" aria-hidden="true">
           <q><!-- Example prompt --></q>
           <a href="#turn-bugs-into-property-tests">@poteto</a>
-          <p aria-hidden="true">In a game, a property test could try a thousand moves and check I never have more than nine lives.</p>
+          <p aria-hidden="true">A property test can shuffle the items in my basket a thousand ways. The total should stay the same.</p>
         </div>
       </div>
     </section>
-    <!-- Library end -->
     <div class="browse">
       <label>
         <!-- icon search -->
@@ -96,24 +99,40 @@
         <details aria-label="Categories">
           <summary><span id="selection">Categories</span><small role="status"></small></summary>
           <div id="filters"></div>
-          <a class="suggest-mobile" href="https://github.com/yjsoon/tokenshelf/issues/new">Suggest a prompt</a>
         </details>
         <div id="view" role="group" aria-label="Sort and filter prompts"></div>
       </aside>
-      <section id="results" aria-label="Results">
+      <div class="library-status">
         <p id="loading" role="status">Loading prompts…</p>
         <noscript>
-          <style>.hero, .welcome, .browse, #loading { display: none }</style>
+          <style>.welcome, .browse, #loading { display: none }</style>
           <p>You can read the prompts without JavaScript. Turn it on to search, copy or look up terms.</p>
         </noscript>
         <div id="fallback">
           <a href="/llms.txt">Browse prompts by task in plain text</a>
           <a href="/prompts.json">View previews and sources (JSON)</a>
         </div>
-      </section>
+      </div>
+      <section id="results" aria-label="Results" hidden></section>
     </div>
   </main>
   <dialog id="advisor" aria-labelledby="question"></dialog>
   <div id="tip" role="tooltip" hidden></div>
+  <!-- Library end -->
+  <footer class="credits" id="contribute" tabindex="-1">
+    <div>
+      <section>
+        <h2>Token Shelf</h2>
+        <p><a href="https://x.com/yjsoon">@yjsoon</a> collects prompts for coding agents at <a href="https://tinkercademy.com/">Tinkercademy</a>. JRR Token looks after the books.</p>
+        <a class="courses" href="https://tinkercademy.com/courses-all/?domain=ai-engineering">Explore our AI courses<!-- icon arrow-up-right --></a>
+      </section>
+      <section>
+        <h2>How to contribute</h2>
+        <p><a href="https://github.com/yjsoon/tokenshelf/issues/new?title=Prompt%20suggestion&amp;body=Original%20post%20or%20source%3A%20%0A%0AWhat%20it%20helped%20me%20do%3A%20">Suggest a prompt</a> with a link to the original and a note on what it helped you do.</p>
+        <p>Found a puzzling word? <a href="https://github.com/yjsoon/tokenshelf/issues/new?title=Glossary%20suggestion&amp;body=Term%3A%20%0A%0AWhere%20I%20saw%20it%3A%20%0A%0ASuggested%20definition%20%28optional%29%3A%20">Suggest a term</a> or <a href="https://github.com/yjsoon/tokenshelf">send a pull request on GitHub</a>.</p>
+      </section>
+      <a href="#top">Back to top<!-- icon arrow-up --></a>
+    </div>
+  </footer>
   <script type="module" src="/app.js"></script>
 </html>

@@ -1,0 +1,371 @@
+.quiz {
+  min-height: 360px;
+  padding-block: 36px 48px;
+}
+.quiz-tools,
+.filter-terms,
+.options {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.quiz-tools {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+.quiz-tools .choice,
+.filter-terms .choice {
+  font-weight: 500;
+  text-underline-offset: .25em;
+  text-decoration-thickness: 1.5px;
+}
+.quiz-tools .choice select,
+.filter-terms .choice select {
+  top: 50%;
+  translate: 0 -50%;
+  min-height: 44px;
+}
+#verdict {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  color: var(--ink);
+}
+#verdict svg {
+  color: var(--accent-dark);
+  rotate: -12deg;
+}
+.quiz:has([data-reaction="nod"]) #verdict svg {
+  color: #1e6842;
+}
+#progress {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+#round {
+  padding-top: 18px;
+  scroll-margin-block: 18px;
+}
+#round h2 {
+  font-size: clamp(1.625rem, 3.35vw, 2.625rem);
+  letter-spacing: -.045em;
+  line-height: 1.16;
+  margin: 0;
+  font-weight: 500;
+  outline: none;
+}
+#round p {
+  font-size: clamp(1rem, 1.6vw, 1.1875rem);
+  max-width: 58ch;
+  color: var(--ink);
+}
+#round h2 a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: .12em;
+}
+#round .actions,
+.options {
+  margin-top: 26px;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+#round .actions a {
+  display: flex;
+  align-items: center;
+  max-width: 56%;
+  text-wrap: balance;
+  text-align: left;
+  line-height: 1.35;
+}
+.options button {
+  min-height: 48px;
+  justify-content: center;
+  padding: 9px 20px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: white;
+  font-weight: 500;
+  font-size: 1.0625rem;
+}
+.options button:hover,
+.options button:focus-visible {
+  background: var(--accent-dark);
+}
+.options button:active {
+  translate: 0 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #verdict svg {
+    animation: stamp .34s;
+  }
+  .stage[data-reaction] .head {
+    transform-origin: 60px 90px;
+    animation: nod .62s ease-out;
+  }
+  .stage[data-reaction="tilt"] .head {
+    animation: tilt .75s ease-out;
+  }
+  @keyframes nod {
+    22%, 72% { translate: 0 6px; rotate: 4deg }
+    50% { translate: 0 -3px; rotate: -2deg }
+  }
+  @keyframes tilt {
+    40%, 66% { rotate: -10deg; translate: 1px -2px }
+  }
+}
+
+/* The dictionary can be read and its original quotes opened without a script. */
+.dictionary-search {
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 36px;
+}
+.dictionary-search label {
+  min-width: 0;
+}
+.filter-terms {
+  flex: none;
+  gap: 32px;
+}
+.filter-terms small {
+  font-size: 1rem;
+  text-align: right;
+  min-width: 5em;
+}
+.dictionary {
+  margin: 20px 0 76px;
+}
+.dictionary > h2 {
+  margin-top: 28px;
+}
+.dictionary dl > div {
+  padding-block: 22px 14px;
+  scroll-margin-top: 16px;
+}
+.dictionary dl > div:target {
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+.dictionary dt {
+  font-size: 1.125rem;
+  letter-spacing: -.015em;
+  font-weight: 500;
+}
+.dictionary dt a {
+  text-decoration: none;
+}
+.dictionary dt .back-to-quiz {
+  display: block;
+  width: fit-content;
+  font-size: .9375rem;
+  color: var(--ink);
+  text-decoration: underline;
+  padding: 4px 0;
+}
+.dictionary dt a:hover {
+  text-decoration: underline;
+}
+.dictionary dd {
+  font-size: 1.0625rem;
+  max-width: 68ch;
+}
+.dictionary summary {
+  font-size: .9375rem;
+  width: fit-content;
+  padding-block: 6px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.dictionary summary:hover,
+.dictionary [open] summary {
+  color: var(--accent-dark);
+}
+.dictionary blockquote {
+  margin: 6px 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.dictionary mark {
+  background: #ffe6da;
+  color: inherit;
+}
+.dictionary details p {
+  margin: 8px 0 12px;
+}
+.dictionary blockquote + p {
+  font-size: .9375rem;
+  padding-left: 18px;
+}
+@media (max-width: 900px) {
+  .quiz {
+    min-height: 316px;
+    padding-block: 28px 36px;
+  }
+  #round .actions,
+  .options {
+    gap: 8px 14px;
+  }
+  .dictionary-search,
+  .filter-terms {
+    gap: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .quiz {
+    padding-block: 18px 32px;
+    gap: 24px;
+  }
+  .quiz .stage {
+    width: min(38vw, 154px);
+  }
+  .quiz-tools {
+    justify-content: space-between;
+    font-size: 1rem;
+    gap: 8px;
+  }
+  #progress {
+    font-size: .9375rem;
+  }
+  #round {
+    padding-top: 14px;
+  }
+  #round h2 {
+    font-size: clamp(1.45rem, 6.6vw, 2rem);
+    line-height: 1.22;
+  }
+  #round .actions,
+  .options {
+    justify-content: center;
+    gap: 4px 12px;
+    margin-top: 20px;
+  }
+  .options {
+    row-gap: 8px;
+  }
+  .options button {
+    padding: 8px 14px;
+    min-height: 46px;
+    font-size: 1rem;
+  }
+  #round .actions a {
+    max-width: 100%;
+    text-align: center;
+  }
+  .dictionary-search {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .filter-terms {
+    justify-content: space-between;
+    min-height: 44px;
+    gap: 12px;
+  }
+  .dictionary {
+    margin-top: 0;
+  }
+  .dictionary dl > div {
+    padding-block: 14px 8px;
+  }
+  .dictionary dd {
+    font-size: 1rem;
+  }
+  .dictionary summary {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .quiz-tools,
+  #progress {
+    font-size: .875rem;
+  }
+  .options button {
+    font-size: .9375rem;
+    padding-inline: 12px;
+  }
+}
+
+#study {
+  min-height: 44px;
+  padding: 0;
+  gap: .25em;
+  color: var(--ink);
+  font-weight: 500;
+}
+#study small {
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+#study svg {
+  margin-right: 3px;
+}
+#study:hover {
+  color: var(--accent-dark);
+}
+#study:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+html:has(#flashcards[open]) {
+  overflow: hidden;
+}
+#flashcards {
+  color: var(--ink);
+  width: min(495px, 92vw);
+  max-width: none;
+  max-height: 92dvh;
+  border: none;
+  border-radius: 14px;
+  text-align: center;
+  padding: 32px 24px;
+}
+#flashcards::backdrop {
+  background: #1d191782;
+}
+#flashcards small {
+  display: block;
+  font-size: 1rem;
+  margin: 6px 0 10px;
+}
+#flashcards h2 {
+  font-size: clamp(1.65rem, 6vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#flashcards p {
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+#flashcards :is(h2, p):focus {
+  outline: none;
+}
+#flashcards .actions {
+  margin-top: 24px;
+  justify-content: center;
+}
+@media (max-width: 700px) {
+  .filter-terms {
+    font-size: .9375rem;
+  }
+}
+@media (max-width: 365px) {
+  .filter-terms {
+    font-size: .875rem;
+  }
+  #study svg {
+    display: none;
+  }
+  #flashcards {
+    padding-inline: 18px;
+  }
+}

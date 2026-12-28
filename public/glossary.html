@@ -1,0 +1,57 @@
+  <main>
+    <h1 class="visually-hidden">Glossary</h1>
+    <noscript><style>.quiz, .dictionary-search { display: none }</style></noscript>
+    <section class="quiz" aria-label="JRR Token’s vocabulary quiz" inert>
+      <div class="librarian">
+        <div class="stage">
+          <img src="/shelf-cat.svg" alt="" />
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="quiz-tools">
+          <span id="choose-topic">Quiz me on <span class="choice"><span aria-hidden="true">mixed topics</span><select id="quiz-topic" aria-label="Quiz me on">
+            <option value="">mixed topics</option>
+            <!-- Topics -->
+          </select></span></span>
+          <span id="verdict" hidden><!-- icon paw-print --><span></span></span>
+          <span id="progress">1 of {{roundSize}}</span>
+        </div>
+        <div id="round"><!-- Opening question --></div>
+      </div>
+    </section>
+    <div class="browse dictionary-search" inert>
+      <label>
+        <!-- icon search -->
+        <input aria-label="Search glossary" type="search" placeholder="Search the glossary" />
+        <kbd>/</kbd>
+      </label>
+      <div class="filter-terms">
+        <span class="choice"><span aria-hidden="true">All topics</span><select aria-label="Filter glossary by topic" id="topic">
+          <option value="">All topics</option>
+          <!-- Topics -->
+        </select></span>
+        <button id="study" aria-haspopup="dialog"><!-- icon layers -->Study <small role="status">{{count}} terms</small></button>
+      </div>
+    </div>
+    <section id="results" class="dictionary" aria-label="Glossary entries">
+      <noscript><h2>Glossary</h2></noscript>
+      <p class="empty" hidden>
+        <span class="peek" aria-hidden="true"><svg viewBox="0 1 32 21"></svg></span>
+        <span class="message"></span>
+        <button></button>
+      </p>
+      <dl><!-- Dictionary --></dl>
+    </section>
+    <dialog id="flashcards" aria-labelledby="flash-word" closedby="any">
+      <button class="close" aria-label="Close flashcards"><!-- icon x --></button>
+      <img src="/reading-cat.svg" alt="" width="80" height="64" />
+      <small id="flash-progress"></small>
+      <h2 id="flash-word" tabindex="-1" aria-describedby="flash-progress"></h2>
+      <p tabindex="-1" hidden></p>
+      <div class="actions">
+        <button class="primary"></button>
+        <button class="again">Ask again</button>
+      </div>
+    </dialog>
+    <script type="application/json" id="questions"><!-- Questions --></script>
+  </main>

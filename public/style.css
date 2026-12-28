@@ -33,7 +33,8 @@ dl:empty {
   display: none !important;
 }
 main,
-nav {
+nav,
+.credits > div {
   width: min(1056px, 91%);
   margin: auto;
 }
@@ -67,25 +68,32 @@ nav a {
   width: 31px;
   height: 31px;
 }
-.brand {
+.masthead {
   margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.maker {
+  font-size: .9375rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.courses {
+  gap: 4px;
+}
+.courses svg {
+  width: 16px;
+  height: 16px;
+}
+.brand {
   gap: 10px;
   font-size: 1.5rem;
   font-weight: 650;
   letter-spacing: -0.04em;
 }
-.brand small {
-  margin-left: 16px;
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  vertical-align: .12em;
-}
-.suggest-mobile {
-  display: none;
-}
 a:hover,
-#glossary[aria-current],
+nav a[aria-current],
 .term,
 article summary,
 dt {
@@ -96,13 +104,6 @@ svg {
   height: 18px;
   flex: none;
   stroke-width: 1.85;
-}
-.hero {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: 24px;
-  padding: 36px 0 24px;
 }
 h1,
 h2 {
@@ -131,17 +132,6 @@ p {
 main a {
   display: inline;
   color: var(--accent-dark);
-}
-.hero a {
-  white-space: nowrap;
-}
-.hero > svg {
-  width: auto;
-  height: 112px;
-  aspect-ratio: 170 / 136;
-  grid-column: 2;
-  grid-row: 1 / 3;
-  margin-right: 32px;
 }
 article {
   margin-bottom: 36px;
@@ -311,8 +301,12 @@ aside summary small {
   scroll-margin-top: 24px;
   overflow-wrap: anywhere;
 }
+/* Keep the credits below the fold while the library is loading. */
+main:has(#loading) {
+  min-height: 100svh;
+}
 .empty,
-#results:has(#loading) {
+.library-status {
   grid-column: 1 / -1;
   text-align: center;
   padding: 28px 0;
@@ -554,19 +548,16 @@ article summary:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.dictionary {
-  display: block;
-}
 dl {
   padding-block: 4px;
 }
-dl div {
+dl > div {
   display: grid;
   grid-template-columns: 23% 1fr;
   gap: 24px;
   padding: 16px 0;
 }
-dl div + div {
+dl > div + div {
   border-top: 1px solid #f1e9e5;
 }
 dt {
@@ -575,14 +566,61 @@ dt {
 dd {
   max-width: 72ch;
 }
+.credits {
+  display: block;
+  padding: 40px 0 48px;
+  background: var(--paper);
+  font-size: 1rem;
+}
+.credits:focus {
+  outline: none;
+}
+.credits > div {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr 1.1fr auto;
+  gap: 6%;
+}
+.credits h2 {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.credits a {
+  color: var(--ink);
+}
+.credits p a {
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: #b8ada7;
+  text-underline-offset: 3px;
+}
+.credits a:hover {
+  color: var(--accent-dark);
+  text-decoration-color: currentColor;
+}
+.credits .courses {
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 6px;
+  color: var(--accent-dark);
+}
 @media (max-width: 960px) {
-  .brand {
-    line-height: 1.25;
+  .masthead {
+    align-items: start;
+    flex-direction: column;
+    gap: 0;
   }
-  .brand small {
-    display: block;
-    margin: 2px 0 0;
+  .masthead a {
+    min-height: 0;
+    line-height: 1.2;
+  }
+  .maker {
     font-size: .875rem;
+    margin: 0 0 0 41px;
+  }
+  nav {
+    gap: 20px;
   }
   .browse {
     flex-direction: column;
@@ -605,35 +643,50 @@ dd {
   .layout {
     gap: 20px;
   }
-  .hero > svg {
-    height: 98px;
-    margin-right: 8px;
+  .credits > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 6%;
+  }
+  .credits > div > a {
+    width: fit-content;
+    min-height: 44px;
   }
 }
 @media (max-width: 700px) {
   nav {
-    height: 66px;
-    gap: min(14px, 3.5vw);
+    height: 72px;
+    gap: min(20px, 4vw);
     font-size: min(1rem, 4.25vw);
   }
   .brand {
-    font-size: 1.1em;
+    font-size: 1.15em;
+    position: relative;
     gap: 6px;
   }
   .brand svg {
-    width: 30px;
-    height: 30px;
+    position: absolute;
+    left: -38px;
+    width: 31px;
+    height: 31px;
+    top: 3px;
   }
-  #github {
-    min-width: 24px;
-    justify-content: center;
+  .masthead {
+    padding-left: 38px;
   }
-  #suggest,
+  .maker {
+    margin: 2px 0 0;
+    font-size: min(.8125rem, 3.5vw);
+  }
+  nav [aria-current],
   kbd {
     display: none;
   }
-  .brand small {
-    font-size: min(.8125rem, 3.5vw);
+  .credits {
+    padding: 26px 0 20px;
+  }
+  .credits > div {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
   #results footer {
     gap: 0 12px;
@@ -641,21 +694,6 @@ dd {
   .byline {
     width: 100%;
     gap: 2px 10px;
-  }
-  .suggest-mobile {
-    display: flex;
-    padding: 10px 0;
-    min-height: 44px;
-  }
-  .hero {
-    column-gap: 12px;
-    padding: 22px 0 18px;
-  }
-  .hero > svg {
-    height: min(20vw, 90px);
-  }
-  .hero p {
-    font-size: 0.9375rem;
   }
   label {
     height: 50px;
@@ -701,12 +739,22 @@ dd {
   article {
     margin-bottom: 20px;
   }
-  dl div {
+  dl > div {
     display: block;
     padding: 12px 0;
   }
   dt {
     margin-bottom: 4px;
+  }
+}
+@media (max-width: 550px) {
+  nav .courses {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  #github {
+    display: none;
   }
 }
 @media (max-width: 355px) {

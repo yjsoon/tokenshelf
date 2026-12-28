@@ -1,23 +1,15 @@
 import { setupAdvisor } from './advisor.js'
 import { setupIntro } from './intro.js'
+import { escape, termId, termMatcher } from './terms.mjs'
 
 const $ = (selector) => document.querySelector(selector)
-const glossary = location.pathname.startsWith('/glossary')
 const search = $('input')
 const results = $('#results')
 const tip = $('#tip')
-const status = $(glossary ? '.hero p' : 'aside small')
+const status = $('aside small')
 let activeTerm, hideTimer
-$(glossary ? '#glossary' : '.brand').ariaCurrent = 'page'
 $('#fallback').hidden = true
-if (glossary) {
-  search.ariaLabel = 'Search glossary'
-  $('#loading').textContent = 'Loading terms…'
-  $('aside').remove()
-  $('.layout').classList.add('dictionary')
-} else {
-  setupIntro(hideTerm)
-}
+setupIntro(hideTerm)
 const { prompts, terms, categories, families, goals, guidance, icons } = await fetch('/library.json')
   .then(async (response) => {
     if (!response.ok) throw Error(response.statusText)
@@ -27,29 +19,31 @@ const { prompts, terms, categories, families, goals, guidance, icons } = await f
     return data
   })
   .catch((error) => {
-    $('#loading').innerHTML = `Couldn’t load the ${glossary ? 'glossary' : 'library'}. <a href="">Reload</a>`
+    $('#loading').innerHTML = `Couldn’t load the library. <a href="">Reload</a>`
     $('#fallback').hidden = false
     $('.browse').hidden = true
-    if (!glossary) $('.welcome').hidden = true
+    $('.welcome').hidden = true
     throw error
   })
-const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 const familyOf = Object.fromEntries(
   Object.entries(families).flatMap(([family, names]) =>
     names.map((name) => [name, family.toLowerCase().replaceAll(' ', '-')]),
   ),
 )
 const tag = (name) => (familyOf[name] ? `data-family="${familyOf[name]}"` : '')
-const words = Object.keys(terms).sort((a, b) => b.length - a.length)
-const pattern = new RegExp(
-  `(?<![\\w])(${words.map((w) => w.replace(/[+.]/g, '\\$&')).join('|')})s?(?![\\w])`,
-  'gi',
-)
+const matcher = termMatcher(Object.keys(terms))
 function annotate(text) {
-  return escape(text).replace(pattern, (match, base) => {
-    const word = words.find((w) => w.toLowerCase() === base.toLowerCase())
-    return `<span tabindex="0" class="term" data-def="${escape(terms[word])}">${match}</span>`
-  })
+  let html = '', end = 0
+  const seen = new Set()
+  for (const match of matcher.matches(text)) {
+    // Explain each term once in a passage. Repeated links get in the way of reading.
+    if (seen.has(match.word)) continue
+    seen.add(match.word)
+    html += escape(text.slice(end, match.index))
+    html += `<span tabindex="0" class="term" data-def="${escape(terms[match.word])}">${escape(match.text)}</span>`
+    end = match.index + match.text.length
+  }
+  return html + escape(text.slice(end))
 }
 
 search.disabled = false
@@ -221,8 +215,9 @@ async function copy(button, p) {
 const all = 'All prompts'
 let category = all
 const view = { sort: 'newest', hideOld: false, light: false }
-results.textContent = ''
-const entries = (glossary ? [] : prompts).map((p, id) => {
+$('.library-status').remove()
+results.hidden = false
+const entries = prompts.map((p, id) => {
   const stamp = age(p)
   results.insertAdjacentHTML('beforeend', card(p, id, stamp))
   const article = results.lastElementChild
@@ -270,9 +265,9 @@ const entries = (glossary ? [] : prompts).map((p, id) => {
 })
 const leadingTerms = document.createElement('dl')
 const relatedTerms = document.createElement('dl')
-const definitions = words.toSorted((a, b) => a.localeCompare(b)).map((word) => {
+const definitions = Object.keys(terms).sort((a, b) => a.localeCompare(b)).map((word) => {
   const row = document.createElement('div')
-  row.innerHTML = `<dt>${escape(word)}</dt><dd>${escape(terms[word])}</dd>`
+  row.innerHTML = `<dt><a href="/glossary#${termId(word)}">${escape(word)}</a></dt><dd>${escape(terms[word])}</dd>`
   return { row, term: word.toLowerCase(), index: `${word} ${terms[word]}`.toLowerCase() }
 })
 const empty = document.createElement('p')
@@ -285,7 +280,7 @@ empty.append(message, clear)
 results.append(leadingTerms, empty, relatedTerms)
 const authors = document.querySelectorAll('.authors button')
 const filters = $('#filters')
-if (filters) {
+function setupFilters() {
   $('aside').hidden = false
   const filter = (name) =>
     `<button data-name="${name}" ${tag(name)}>${icons[categories[name]]}${name}<small></small></button>`
@@ -334,6 +329,7 @@ if (filters) {
     showResults()
   }
 }
+setupFilters()
 
 function showResults() {
   render()
@@ -366,42 +362,39 @@ function render() {
     }
   }
   previousQuery = query
-  for (const button of filters?.querySelectorAll('button') ?? []) {
+  for (const button of filters.querySelectorAll('button')) {
     const name = button.dataset.name
     button.ariaPressed = String(name === category)
     const count = button.querySelector('small')
     if (count.textContent !== String(counts[name])) count.textContent = counts[name]
   }
   // A broad search puts definitions below the prompts, except for an exact term or its plural.
-  const matches = glossary || query
-    ? definitions.filter(({ term, index }) => index.includes(query) || term + 's' === query)
+  const exact = matcher.lookup(query)?.toLowerCase()
+  const matches = query
+    ? definitions.filter(({ term, index }) => index.includes(query) || term === exact)
     : []
   const total = category === all ? matches.length : 0
   leadingTerms.replaceChildren()
   relatedTerms.replaceChildren()
   if (total) {
-    const list = glossary || total <= 3 ? leadingTerms : relatedTerms
+    const list = total <= 3 ? leadingTerms : relatedTerms
     for (const { term, row } of matches) {
-      if (term === query || term + 's' === query) leadingTerms.prepend(row)
+      if (term === exact) leadingTerms.prepend(row)
       else list.append(row)
     }
   }
   const termCount = countLabel(total, 'term')
   const promptCount = counts[category]
-  if (glossary) {
-    status.textContent = query ? `${termCount} found` : `${termCount} from the prompt library.`
-  } else {
-    $('#selection').textContent = category === all ? 'Categories' : category
-    for (const button of $('#view').querySelectorAll('[data-name]'))
-      button.ariaPressed = String(view[button.dataset.name])
-    status.textContent = countLabel(promptCount, 'prompt') + (total ? `, ${termCount}` : '')
-  }
+  $('#selection').textContent = category === all ? 'Categories' : category
+  for (const button of $('#view').querySelectorAll('[data-name]'))
+    button.ariaPressed = String(view[button.dataset.name])
+  status.textContent = countLabel(promptCount, 'prompt') + (total ? `, ${termCount}` : '')
   const filtered = hasMatches || (category !== all && matches.length > 0)
   empty.hidden = promptCount > 0 || (total > 0 && !filtered)
   if (!empty.hidden) {
     message.data = filtered
       ? 'Filters are hiding matches.'
-      : glossary ? 'No matching terms.' : 'No matches.'
+      : 'No matches.'
     clear.textContent = filtered ? 'Clear filters' : 'Clear search'
     clear.onclick = () => {
       if (filtered) {
@@ -478,7 +471,11 @@ render()
 // A card link clears only the search or filters that hide its card, then scrolls to and highlights it.
 function reveal(id) {
   const entry = entries.find((e) => e.article.id === id)
-  if (!entry) return
+  if (!entry) {
+    // The library can finish loading after the browser first follows this link.
+    if (id === 'contribute') $('#contribute').scrollIntoView()
+    return
+  }
   if (!entry.index.includes(search.value.trim().toLowerCase())) search.value = ''
   if (category !== all && category !== entry.category) category = all
   if (entry.old) view.hideOld = false
@@ -506,25 +503,23 @@ window.addEventListener('hashchange', () => reveal(location.hash.slice(1)))
 // The web font changes card heights, so a shared link waits for it before scrolling.
 if (location.hash) document.fonts.ready.then(() => reveal(location.hash.slice(1)))
 
-if (!glossary) {
-  for (const author of authors) {
-    author.disabled = false
-    author.onclick = (event) => {
-      category = all
-      view.hideOld = view.light = false
-      search.value = author.ariaPressed === 'true' ? '' : author.textContent
-      render()
-      // A tap should leave room for the results instead of opening the soft keyboard.
-      if (event.detail === 0) search.focus({ preventScroll: true })
-      else search.blur()
-      search.closest('label').scrollIntoView({ block: 'start' })
-    }
+for (const author of authors) {
+  author.disabled = false
+  author.onclick = (event) => {
+    category = all
+    view.hideOld = view.light = false
+    search.value = author.ariaPressed === 'true' ? '' : author.textContent
+    render()
+    // A tap should leave room for the results instead of opening the soft keyboard.
+    if (event.detail === 0) search.focus({ preventScroll: true })
+    else search.blur()
+    search.closest('label').scrollIntoView({ block: 'start' })
   }
-  const quote = $('.example q')
-  quote.innerHTML = annotate(quote.textContent)
-  $('.narration').addEventListener('click', followCardLink)
-  if (goals?.length && guidance) {
-    setupAdvisor({ goals, bySlug, icons, renderPick, copy, resetCopy, hideTerm })
-    $('#advisor').addEventListener('click', followCardLink)
-  }
+}
+const quote = $('.example q')
+quote.innerHTML = annotate(quote.textContent)
+$('.narration').addEventListener('click', followCardLink)
+if (goals?.length && guidance) {
+  setupAdvisor({ goals, bySlug, icons, renderPick, copy, resetCopy, hideTerm })
+  $('#advisor').addEventListener('click', followCardLink)
 }

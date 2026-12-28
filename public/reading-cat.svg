@@ -32,7 +32,7 @@
       <g transform="translate(109 100) skewY(-13) skewX(-4) scale(1.4) translate(-16 -16)">
         <g stroke="none" transform="translate(2.5 5) scale(.22)">
           <path fill="#fff" d="M16 60 19 12q1-6 7-1l21 17q12-3 24 0L92 10q6-5 6 4l3 42c4 42-91 44-85 4Z"/>
-          <path fill="none" stroke="#ef4035" stroke-width="9" stroke-linecap="round" d="M31 55q9-10 18 0"/>
+          <ellipse cx="40" cy="51" rx="12" ry="14" fill="#ef4035"/>
           <ellipse cx="76" cy="51" rx="12" ry="14" fill="#ef4035"/>
         </g>
       </g>

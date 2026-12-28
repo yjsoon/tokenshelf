@@ -7,10 +7,11 @@
         <path fill="#171617" d="M16 60 19 12q1-6 7-1l21 17q12-3 24 0L92 10q6-5 6 4l3 42c4 42-91 44-85 4Z"/>
         <path fill="#ef4035" stroke="none" d="m24 20 12 12-14 6Zm69 0-12 12 14 6Z"/>
         <path stroke-width="2.6" d="m23 63-19-5m20 11L6 73m88-11 19-6m-19 12 18 3"/>
-        <path stroke="#fff" stroke-width="4.4" d="M31 55q9-10 18 0"/>
         <g class="eye" stroke="none">
+          <ellipse cx="40" cy="51" rx="12" ry="14" fill="white"/>
           <ellipse cx="76" cy="51" rx="12" ry="14" fill="white"/>
-          <ellipse cx="71" cy="52" rx="5.2" ry="8" fill="#171617"/>
+          <ellipse cx="44" cy="52" rx="5.2" ry="8" fill="#171617"/>
+          <ellipse cx="80" cy="52" rx="5.2" ry="8" fill="#171617"/>
         </g>
         <path fill="#ef4035" stroke="none" d="M53 63q4-2 10 0l-5 5Z"/>
         <path fill="#fff" stroke="none" d="M50 70h16a8 8 0 0 1-16 0Z"/>

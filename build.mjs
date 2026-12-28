@@ -3,10 +3,13 @@ import { parse } from 'yaml'
 import { slug, writeAgentLibrary } from './agent-library.mjs'
 import { scoreRepeats } from './repeats.mjs'
 import models from './models.json' with { type: 'json' }
-import terms from './terms.json' with { type: 'json' }
+import topics from './terms.json' with { type: 'json' }
+import questions from './seed/quiz.json' with { type: 'json' }
+import { glossaryHTML } from './glossary.mjs'
 import goals from './seed/picks.json' with { type: 'json' }
 import guidance from './seed/notes.json' with { type: 'json' }
 
+const terms = Object.assign({}, ...Object.values(topics))
 const categories = {
   'All prompts': 'layout-grid',
   Review: 'scan-search',
@@ -391,40 +394,36 @@ scoreRepeats(prompts).forEach(({ score, closest, signal }, i) => {
   p.repeat = { score, closest: slug(closest), signal, kept: reason }
 })
 
-rmSync('dist', { recursive: true, force: true })
-cpSync('public', 'dist', { recursive: true })
 // The logo and JRR Token are inlined so CSS can animate their parts without another request.
 const svg = (file, attributes) =>
   readFileSync(`public/${file}`, 'utf8').trim().replace('<svg ', `<svg aria-hidden="true" ${attributes} `)
 const icon = (key) => readFileSync(`node_modules/lucide-static/icons/${key}.svg`, 'utf8')
-const page = readFileSync('public/index.html', 'utf8')
-  .replace('<img alt="" width="31" height="31" src="/logo.svg" />', svg('logo.svg', 'width="31" height="31"'))
+const logo = svg('logo.svg', 'width="31" height="31"')
+const inlineArt = (html) => html
+  .replace('<img alt="" width="31" height="31" src="/logo.svg" />', logo)
+  .replace('<img src="/shelf-cat.svg" alt="" />', svg('shelf-cat.svg', 'class="shelf-cat"'))
+  .replace('<img src="/reading-cat.svg" alt="" />', svg('reading-cat.svg', 'class="reading-cat"'))
   .replace(/<!-- icon ([-a-z]+) -->/g, (_, key) => icon(key))
+const page = readFileSync('public/index.html', 'utf8')
 const example = prompts.find((p) => p.slug === 'turn-bugs-into-property-tests')
-writeFileSync(
-  'dist/index.html',
-  page
-    .replace('<img src="/shelf-cat.svg" alt="" />', svg('shelf-cat.svg', 'class="shelf-cat"'))
-    .replace('<img src="/reading-cat.svg" alt="" />', svg('reading-cat.svg', 'class="reading-cat"'))
-    .replace('<!-- Example prompt -->', () => example.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))
-    .replace('{{count}}', prompts.length),
-)
-writeFileSync(
-  'dist/glossary.html',
-  page
-    .replace(/<!-- Library start -->.*?<!-- Library end -->/s, `<section class="hero">
-      <h1>Glossary</h1>
-      <p role="status">Terms from the prompt library.</p>
-      ${svg('reading-cat.svg', 'class="reading-cat"')}
-    </section>`)
-    .replace(/<div class="authors">.*?<\/div>/s, '')
-    .replace('Search {{count}} prompts or authors', 'Search terms and definitions')
-    .replace('id="library" hidden', 'id="library"')
-    .replace('<small>Prompts for coding agents</small>', '')
-    .replace(/<meta property="og:description".*?\/>/, '<meta property="og:description" content="Look up terms from the prompt library." />')
-    .replaceAll('Prompts for coding agents · Token Shelf', 'Glossary · Token Shelf')
-    .replace('content="https://tokenshelf.tk.sg/"', 'content="https://tokenshelf.tk.sg/glossary"'),
-)
+const library = inlineArt(page)
+  .replace('id="library"', 'id="library" aria-current="page"')
+  .replace('<!-- Example prompt -->', () => example.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))
+  .replace('{{count}}', prompts.length)
+const glossary = glossaryHTML(inlineArt(page
+  .replace(/  <!-- Library start -->.*?<!-- Library end -->\n/s, () => readFileSync('public/glossary.html', 'utf8'))
+  .replace('id="glossary"', 'id="glossary" aria-current="page"')
+  .replace('  <link rel="preload" as="fetch" href="/library.json" crossorigin />\n', '')
+  .replace('/intro.css', '/glossary.css')
+  .replace('/app.js', '/glossary.js')
+  .replace(/<meta property="og:description".*?\/>/, '<meta property="og:description" content="Try a five-question quiz with JRR Token and see how developers use these words in real prompts." />')
+  .replaceAll('Prompts for coding agents · Token Shelf', 'Glossary · Token Shelf')
+  .replace('content="https://tokenshelf.tk.sg/"', 'content="https://tokenshelf.tk.sg/glossary"')),
+  { topics, terms, prompts, questions })
+rmSync('dist', { recursive: true, force: true })
+cpSync('public', 'dist', { recursive: true })
+writeFileSync('dist/index.html', library)
+writeFileSync('dist/glossary.html', glossary)
 for (const [path, content] of localFiles) writeFileSync(`dist${path}`, content)
 const font = 'node_modules/@fontsource-variable/dm-sans'
 cpSync(`${font}/files/dm-sans-latin-wght-normal.woff2`, 'dist/dm.woff2')

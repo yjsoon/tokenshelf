@@ -4,9 +4,21 @@ A library of agent prompts. `seed/prompts/` holds the raw source notes (verbatim
 
 JRR Token is the black cat. His colours come from the [logo library](https://logos.tk.sg/styles.css). On a first visit he introduces a real prompt, then helps pick one based on what you want to do and how many tokens you have left. You can skip or replay the intro. Shared prompt links go straight to the prompt. With reduced motion on, the intro waits for you to start it and advances by click.
 
-The picker runs in the browser. It never reads an account balance, calls a model or runs a prompt. The ratings estimate relative effort. Actual usage depends on the model, the project and the work the agent does. The only preference stored between visits is whether the intro has played.
+The picker runs in the browser. It never reads an account balance, calls a model or runs a prompt. The ratings estimate relative effort. Actual usage depends on the model, the project and the work the agent does.
 
-Use Node 22.12+ and `npm ci`. Run `npm test` to build and check the library, then `npx wrangler dev --local` to preview it. Rebuild after edits.
+In the [glossary](https://tokenshelf.tk.sg/glossary), try five questions on a topic or mix them up. Each answer explains the choice and links to a prompt. Search for a term, definition, prompt title or author, then select **Study** to turn the results into flashcards. **Ask again** sets a card aside for another pass. The browser’s Back button restores your place in the quiz after reading a prompt. The only preference stored between visits is whether the intro has played.
+
+Collected by [@yjsoon](https://x.com/yjsoon) at [Tinkercademy](https://tinkercademy.com/). [Explore our AI courses](https://tinkercademy.com/courses-all/?domain=ai-engineering).
+
+## How to contribute
+
+[Suggest a prompt or a glossary term on GitHub](https://github.com/yjsoon/tokenshelf/issues/new). For prompts, link to the original post, credit the author and tell us what the prompt helped you do. For terms, include the sentence where you saw the word and a proposed definition if you have one.
+
+Pull requests are welcome. For a new prompt, keep the original wording and source in `seed/prompts/`, then add the selection and title in `build.mjs`. For a new word, choose a topic in `terms.json` and explain it in plain English. The build finds an example in the prompts. Check the quote in the glossary and, if needed, choose a better source in `glossary.mjs` or add a separate example there when the term has no match.
+
+Quiz questions live in `seed/quiz.json`. Write a short scenario (`clue`), two terms from the glossary (`answer` and `other`), an explanation (`why`) and a related prompt slug (`prompt`). The answer sets the topic. Keep at least five questions per topic and open with a familiar example from everyday software.
+
+Use Node 22.12+ and `npm ci`. Run `npm test` to build and check the library, then `npx wrangler dev --local` to preview it. Rebuild after edits with `npm run build`.
 
 ## Adding recommendations
 
