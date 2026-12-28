@@ -907,5 +907,12 @@
     "category": "Review",
     "damage": 3,
     "reason": "Repo-wide audit that enumerates workarounds for underlying design issues, without fixing them"
+  },
+  {
+    "id": "design-system-consistency-audit",
+    "title": "Design system consistency audit",
+    "category": "Design",
+    "damage": 3,
+    "reason": "App-wide consistency audit; enhances design system, consults on typography and icons"
   }
 ]

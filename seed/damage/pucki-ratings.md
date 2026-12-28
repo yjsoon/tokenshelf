@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (130 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (131 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -134,11 +134,12 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (13
 | 128 | fix-this-and-shift-left | Fix this and shift left | Lint & guardrails | 1 Light | Adds a check and a fix only for the error at hand |
 | 129 | most-stupid-thing-in-this-repo | Most stupid thing in this repo | Review | 4 Heavy | Repo-wide subagent audit listing every library, compiler, performance, error-handling and code-reduction improvement |
 | 130 | ontological-audit | Ontological audit | Review | 3 Solid | Repo-wide audit that enumerates workarounds for underlying design issues, without fixing them |
+| 131 | design-system-consistency-audit | Design system consistency audit | Design | 3 Solid | App-wide consistency audit; enhances design system, consults on typography and icons |
 
 ## Distribution
 
 - 1 Light: 22
 - 2 Modest: 19
-- 3 Solid: 35
+- 3 Solid: 36
 - 4 Heavy: 37
 - 5 Wrecking ball: 17

@@ -1067,5 +1067,13 @@
     "pucki": 3,
     "model": 3,
     "reason": "Orchestrated repo-wide hunt for workarounds of one root problem; report only"
+  },
+  {
+    "id": "design-system-consistency-audit",
+    "title": "Design system consistency audit",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "App-wide spacing and border fixes into the design system; type, icons consulted"
   }
 ]
