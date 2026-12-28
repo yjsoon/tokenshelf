@@ -747,6 +747,11 @@ dd {
     margin-bottom: 4px;
   }
 }
+@media (min-width: 551px) and (max-width: 600px) {
+  nav {
+    gap: 11px;
+  }
+}
 @media (max-width: 550px) {
   nav .courses {
     display: none;

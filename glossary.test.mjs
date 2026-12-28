@@ -172,12 +172,15 @@ test('flashcards start at the first match and repeat just the terms marked for r
 
 test('the header and credits offer courses, attribution and distinct ways to contribute', () => {
   for (const page of [home, html]) {
-    for (const region of [page.match(/<header.*?<\/header>/s)[0], page.match(/<footer class="credits".*?<\/footer>/s)[0]]) {
-      assert.match(region, /href="https:\/\/tinkercademy.com\/"/)
-      assert.ok(region.includes('https://tinkercademy.com/courses-all/?domain=ai-engineering'))
-    }
-    assert.match(page, /href="https:\/\/x.com\/yjsoon">@yjsoon/)
-    assert.match(page, /href="#contribute">Contribute/)
+    const header = page.match(/<header.*?<\/header>/s)[0]
+    const credits = page.match(/<footer class="credits".*?<\/footer>/s)[0]
+    const courses = 'https://tinkercademy.com/courses-all/?domain=ai-engineering'
+    for (const region of [header, credits])
+      assert.ok(region.includes('href="https://x.com/yjsoon">@yjsoon</a>'))
+    assert.ok(header.includes(`href="${courses}">By Tinkercademy`))
+    assert.ok(credits.includes(`href="${courses}">Explore our AI courses`))
+    assert.ok(credits.includes('href="https://tinkercademy.com/">Tinkercademy</a>'))
+    assert.match(header, /href="#contribute">Contribute/)
     const suggestions = [...page.matchAll(/href="(https:\/\/github.com\/yjsoon\/tokenshelf\/issues\/new\?[^"]+)"/g)]
     assert.equal(suggestions.length, 2)
     assert.ok(suggestions[0][1].includes('Prompt'))
