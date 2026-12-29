@@ -372,6 +372,7 @@ add('Fix this and shift', 'Lint & guardrails', ['Fix this and shift left'])
 add('Most stupid', 'Review', ['Most stupid thing in this repo'])
 add('Ontological', 'Review', ['Ontological audit'])
 add('Design system', 'Design', ['Design system consistency audit'])
+add('Design words', 'Design', ['Focus ring', 'Skeleton', 'Inline validation', 'Optimistic UI', 'Scroll reveal'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

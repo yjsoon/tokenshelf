@@ -1075,5 +1075,48 @@
     "pucki": 3,
     "model": 3,
     "reason": "App-wide spacing and border fixes into the design system; type, icons consulted"
+  },
+  {
+    "id": "focus-ring",
+    "title": "Focus ring",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Adds one focus style across every button, link and input"
+  },
+  {
+    "id": "skeleton",
+    "title": "Skeleton",
+    "damage": 2,
+    "pucki": 2,
+    "model": 1,
+    "astra": 2,
+    "reason": "Swaps one list’s spinner for a matching placeholder"
+  },
+  {
+    "id": "inline-validation",
+    "title": "Inline validation",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Adds per-field validation on blur and error messages to one form"
+  },
+  {
+    "id": "optimistic-ui",
+    "title": "Optimistic UI",
+    "damage": 2,
+    "pucki": 2,
+    "model": 1,
+    "astra": 3,
+    "reason": "Makes one like button update at once and roll back on failure"
+  },
+  {
+    "id": "scroll-reveal",
+    "title": "Scroll reveal",
+    "damage": 2,
+    "pucki": 2,
+    "model": 1,
+    "astra": 2,
+    "reason": "Adds a one-time fade-in to page sections, off for reduced motion"
   }
 ]

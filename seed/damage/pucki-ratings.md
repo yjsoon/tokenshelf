@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (131 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (136 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -135,11 +135,16 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (13
 | 129 | most-stupid-thing-in-this-repo | Most stupid thing in this repo | Review | 4 Heavy | Repo-wide subagent audit listing every library, compiler, performance, error-handling and code-reduction improvement |
 | 130 | ontological-audit | Ontological audit | Review | 3 Solid | Repo-wide audit that enumerates workarounds for underlying design issues, without fixing them |
 | 131 | design-system-consistency-audit | Design system consistency audit | Design | 3 Solid | App-wide consistency audit; enhances design system, consults on typography and icons |
+| 132 | focus-ring | Focus ring | Design | 2 Modest | Adds consistent focus styles to interactive elements |
+| 133 | skeleton | Skeleton | Design | 2 Modest | Builds loading placeholder matching list layout |
+| 134 | inline-validation | Inline validation | Design | 2 Modest | Adds field-level validation and errors to form |
+| 135 | optimistic-ui | Optimistic UI | Design | 2 Modest | Adds optimistic like update with failure rollback |
+| 136 | scroll-reveal | Scroll reveal | Design | 2 Modest | Animates sections once and respects reduced motion |
 
 ## Distribution
 
 - 1 Light: 22
-- 2 Modest: 19
+- 2 Modest: 24
 - 3 Solid: 36
 - 4 Heavy: 37
 - 5 Wrecking ball: 17

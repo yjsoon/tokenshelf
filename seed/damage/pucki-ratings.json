@@ -914,5 +914,40 @@
     "category": "Design",
     "damage": 3,
     "reason": "App-wide consistency audit; enhances design system, consults on typography and icons"
+  },
+  {
+    "id": "focus-ring",
+    "title": "Focus ring",
+    "category": "Design",
+    "damage": 2,
+    "reason": "Adds consistent focus styles to interactive elements"
+  },
+  {
+    "id": "skeleton",
+    "title": "Skeleton",
+    "category": "Design",
+    "damage": 2,
+    "reason": "Builds loading placeholder matching list layout"
+  },
+  {
+    "id": "inline-validation",
+    "title": "Inline validation",
+    "category": "Design",
+    "damage": 2,
+    "reason": "Adds field-level validation and errors to form"
+  },
+  {
+    "id": "optimistic-ui",
+    "title": "Optimistic UI",
+    "category": "Design",
+    "damage": 2,
+    "reason": "Adds optimistic like update with failure rollback"
+  },
+  {
+    "id": "scroll-reveal",
+    "title": "Scroll reveal",
+    "category": "Design",
+    "damage": 2,
+    "reason": "Animates sections once and respects reduced motion"
   }
 ]

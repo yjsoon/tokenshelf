@@ -23,7 +23,6 @@ const preferred = {
   'property test': 'turn-bugs-into-property-tests',
   UI: 'ui-audit-for-computer-use-agents',
   log: 'silent-failures',
-  prompt: 'agent-handoff',
 }
 
 // One short extract, never an invented quote. A rule in the attached list
@@ -83,6 +82,33 @@ const examples = {
   vocab: '“Check for race conditions” tells an agent which kind of bug to look for when two customers order at once.',
   deadlock: 'One task locks the order and waits for the invoice. Another locks the invoice and waits for the order. Neither can finish.',
   fuzzing: 'A browser tries clicking, going back and reloading in different orders. One sequence leaves a checkout page permanently blank.',
+  'bento grid': 'A features section with one large card for the main feature and three smaller cards around it.',
+  'empty state': 'A new user opens the invoices page and sees “No invoices yet” with a Create invoice button, instead of a blank table.',
+  'progressive disclosure': 'A sign-up form asks only for a name, email and password. Company size and team name wait behind “More options”.',
+  'backdrop blur': 'A menu bar over a photo stays readable because the photo behind it turns into a soft blur.',
+  'balanced text': 'A two-line headline breaks after “Ship your” instead of leaving “faster” alone on the second line.',
+  breadcrumbs: 'Home / Projects / Settings above a page title. Clicking Projects takes you back to the list of projects.',
+  combobox: 'You type “sing” in the country field and the list narrows to Singapore, then you press Enter.',
+  crossfade: 'You switch from the Week tab to the Month tab and the chart fades from one to the other without sliding.',
+  'ease-out': 'A dropdown opens in 200 milliseconds, moving quickly at first and settling gently into place.',
+  'edge fade': 'A row of customer logos scrolls sideways and each logo fades away near the edge instead of being sliced in half.',
+  'floating nav': 'A rounded bar of links sits 16 pixels below the top of the screen and stays there while the page scrolls under it.',
+  'full-bleed': 'A hero photo runs right to both edges of the browser window, while the headline on it still lines up with the text below.',
+  glassmorphism: 'A sidebar over a colourful background looks like frosted glass, with the colours softly blurred behind it.',
+  hairline: 'Cards separated by a 1-pixel border in black at 8% opacity instead of a drop shadow.',
+  'kebab menu': 'The ⋮ at the end of each row in a file list opens Rename, Duplicate and Delete.',
+  'line clamp': 'Card titles stop after two lines with “…”, so a long title doesn’t make its card taller than its neighbours.',
+  masonry: 'A photo gallery in three columns where tall and wide photos keep their shapes and fit together without gaps.',
+  'mesh gradient': 'A hero background where light blue, white and a little peach melt into each other in soft clouds.',
+  parallax: 'As you scroll, a mountain photo behind the headline moves slower than the text, so the text seems to sit in front of it.',
+  popover: 'You click Filters and a small panel opens just under the button with a few checkboxes. Clicking anywhere else closes it.',
+  'progress stepper': 'Checkout shows Details, Shipping and Payment across the top, with Details ticked off and Shipping highlighted.',
+  scrim: 'White text on a bright beach photo is easy to read because the bottom of the photo darkens from 60% black to clear.',
+  'segmented control': 'Day, Week and Month buttons joined in one rounded box above a sales chart. Only one can be selected at a time.',
+  'shared element transition': 'You tap a project’s thumbnail in a grid and it grows smoothly into the large image at the top of that project’s page.',
+  'split button': 'A Publish button with a small arrow beside it. Click Publish to post now, or the arrow to choose Schedule or Save as draft.',
+  'sticky header': 'The menu bar stays at the top of the screen while you scroll a long article, and gains a thin line underneath once the page moves.',
+  'bottom sheet': 'On a phone, tapping Filters slides a panel up from the bottom. You swipe it down to close it.',
 }
 
 function exampleFor(word, excerpt) {
