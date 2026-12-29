@@ -970,5 +970,12 @@
     "category": "Workflow",
     "damage": 3,
     "reason": "Audits repo and dev environment for ten speedups"
+  },
+  {
+    "id": "fire-every-write-twice",
+    "title": "Fire every write twice",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "Tests every write path for concurrent duplicates, then fixes them"
   }
 ]

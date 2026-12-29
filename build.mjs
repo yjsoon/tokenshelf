@@ -376,6 +376,7 @@ add('Design words', 'Design', ['Focus ring', 'Skeleton', 'Inline validation', 'O
 add('Overnight game', 'Game dev', ['Overnight game hyperrealism hill climb'])
 add('100 safe', 'Workflow', ['100 safe improvements'])
 add('10 dev speed', 'Workflow', ['10 dev speed improvements'])
+add('Fire every write', 'Testing', ['Fire every write twice'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

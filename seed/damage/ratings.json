@@ -1144,5 +1144,13 @@
     "model": 4,
     "astra": 3,
     "reason": "Audits the repo and dev setup for ten ways to speed iteration"
+  },
+  {
+    "id": "fire-every-write-twice",
+    "title": "Fire every write twice",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Double-fires every write, webhook and job, then fixes each break"
   }
 ]

@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (139 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (140 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -143,11 +143,12 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (13
 | 137 | overnight-game-hyperrealism-hill-climb | Overnight game hyperrealism hill climb | Game dev | 5 Wrecking ball | Overnight parallel agents repeatedly rebuild and review whole game |
 | 138 | 100-safe-improvements | 100 safe improvements | Workflow | 4 Heavy | Finds, implements and lands 100 repo-wide changes autonomously |
 | 139 | 10-dev-speed-improvements | 10 dev speed improvements | Workflow | 3 Solid | Audits repo and dev environment for ten speedups |
+| 140 | fire-every-write-twice | Fire every write twice | Testing | 4 Heavy | Tests every write path for concurrent duplicates, then fixes them |
 
 ## Distribution
 
 - 1 Light: 22
 - 2 Modest: 24
 - 3 Solid: 37
-- 4 Heavy: 38
+- 4 Heavy: 39
 - 5 Wrecking ball: 18
