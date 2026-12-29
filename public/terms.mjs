@@ -20,7 +20,7 @@ export function termMatcher(words) {
   const variants = {
     regex: 'regular expression', regexes: 'regular expression', 'roll back': 'rollback',
     'ralph-loop': 'Ralph loop', 'sub-agent': 'subagent', 'sub-agents': 'subagent',
-    refactoring: 'refactor', "astra'd": 'Astra’d',
+    refactoring: 'refactor', "astra'd": 'Astra’d', 'hill climbing': 'hill climb',
   }
   for (const [form, word] of Object.entries(variants)) if (words.includes(word)) forms.set(form, word)
   const keys = [...forms.keys()].sort((a, b) => b.length - a.length)

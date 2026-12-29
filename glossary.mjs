@@ -23,6 +23,7 @@ const preferred = {
   'property test': 'turn-bugs-into-property-tests',
   UI: 'ui-audit-for-computer-use-agents',
   log: 'silent-failures',
+  'hill climb': 'ci-guardrails-from-past-regressions',
 }
 
 // One short extract, never an invented quote. A rule in the attached list

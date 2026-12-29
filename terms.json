@@ -21,6 +21,7 @@
     "handoff": "A note that helps a new person or agent pick up the work. It says what changed, what still fails and where to start.",
     "hill climb": "Improve a result one small change at a time: measure each change, keep it if the score goes up, and repeat until it stops improving or reaches the goal.",
     "LLM": "A large language model learns patterns from text and other data. Given the start of a sentence or a program, it can predict what might come next.",
+    "local maximum": "A result that no small change can improve, even though a much better one exists. Hill climbing gets stuck there unless the agent tries a very different approach.",
     "MCP server": "A program that connects an AI agent to another service’s tools and data, using the Model Context Protocol.",
     "one-way door": "A decision that is hard or impossible to undo, so it deserves a pause and a person’s approval.",
     "Ralph loop": "Feeding an agent the same prompt again and again until a stated completion condition holds. Named after Ralph Wiggum.",

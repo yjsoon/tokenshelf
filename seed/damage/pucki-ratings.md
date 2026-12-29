@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (136 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (137 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -140,6 +140,7 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (13
 | 134 | inline-validation | Inline validation | Design | 2 Modest | Adds field-level validation and errors to form |
 | 135 | optimistic-ui | Optimistic UI | Design | 2 Modest | Adds optimistic like update with failure rollback |
 | 136 | scroll-reveal | Scroll reveal | Design | 2 Modest | Animates sections once and respects reduced motion |
+| 137 | overnight-game-hyperrealism-hill-climb | Overnight game hyperrealism hill climb | Game dev | 5 Wrecking ball | Overnight parallel agents repeatedly rebuild and review whole game |
 
 ## Distribution
 
@@ -147,4 +148,4 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (13
 - 2 Modest: 24
 - 3 Solid: 36
 - 4 Heavy: 37
-- 5 Wrecking ball: 17
+- 5 Wrecking ball: 18

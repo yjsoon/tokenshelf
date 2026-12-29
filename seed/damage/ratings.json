@@ -1118,5 +1118,13 @@
     "model": 1,
     "astra": 2,
     "reason": "Adds a one-time fade-in to page sections, off for reduced motion"
+  },
+  {
+    "id": "overnight-game-hyperrealism-hill-climb",
+    "title": "Overnight game hyperrealism hill climb",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "All-night loop with a three-agent council and maximum parallel subagents"
   }
 ]

@@ -949,5 +949,12 @@
     "category": "Design",
     "damage": 2,
     "reason": "Animates sections once and respects reduced motion"
+  },
+  {
+    "id": "overnight-game-hyperrealism-hill-climb",
+    "title": "Overnight game hyperrealism hill climb",
+    "category": "Game dev",
+    "damage": 5,
+    "reason": "Overnight parallel agents repeatedly rebuild and review whole game"
   }
 ]
