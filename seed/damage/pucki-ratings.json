@@ -956,5 +956,19 @@
     "category": "Game dev",
     "damage": 5,
     "reason": "Overnight parallel agents repeatedly rebuild and review whole game"
+  },
+  {
+    "id": "100-safe-improvements",
+    "title": "100 safe improvements",
+    "category": "Workflow",
+    "damage": 4,
+    "reason": "Finds, implements and lands 100 repo-wide changes autonomously"
+  },
+  {
+    "id": "10-dev-speed-improvements",
+    "title": "10 dev speed improvements",
+    "category": "Workflow",
+    "damage": 3,
+    "reason": "Audits repo and dev environment for ten speedups"
   }
 ]

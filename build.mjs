@@ -374,6 +374,8 @@ add('Ontological', 'Review', ['Ontological audit'])
 add('Design system', 'Design', ['Design system consistency audit'])
 add('Design words', 'Design', ['Focus ring', 'Skeleton', 'Inline validation', 'Optimistic UI', 'Scroll reveal'])
 add('Overnight game', 'Game dev', ['Overnight game hyperrealism hill climb'])
+add('100 safe', 'Workflow', ['100 safe improvements'])
+add('10 dev speed', 'Workflow', ['10 dev speed improvements'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.
