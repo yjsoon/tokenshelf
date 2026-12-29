@@ -168,6 +168,7 @@
     "bento grid": "A grid of cards in different sizes, usually with one or two large cards standing out, like the compartments of a bento box. Landing pages use one to show several features at once.",
     "bottom sheet": "A panel that slides up from the bottom of a phone screen, often with a small handle you can drag down to close it.",
     "breadcrumbs": "A short trail of links that shows where you are in a site, such as Home / Projects / Settings. Each step takes you back up a level.",
+    "choice overload": "Having so many options that choosing gets harder, so people decide slowly or not at all. A toolbar with three buttons is quicker to use than one with twelve.",
     "combobox": "A text field with a dropdown list that gets shorter as you type. It beats a plain dropdown when there are many options, such as every country in the world.",
     "command palette": "A search box, usually opened with a keyboard shortcut, where you type the name of an action and press Enter to run it instead of hunting through menus.",
     "contrast": "How clearly one colour stands out against another. Dark lettering on white paper has high contrast.",
@@ -179,6 +180,7 @@
     "edge fade": "Content that fades out gradually at the edges of its area instead of being cut off sharply, often on scrolling rows of logos.",
     "empty state": "What a screen shows when there is nothing in it yet, such as a new account with no invoices. A good one says what will appear there and offers a way to start.",
     "eyebrow text": "A short label in small type above a heading, such as “FEATURES” above “Ship faster”.",
+    "Fitts’s law": "The bigger a target is and the closer it sits to where you’re already pointing, the faster and easier it is to hit. A wide button beside the cursor beats a tiny link in a far corner.",
     "floating nav": "A navigation bar that sits a little away from the edges of the screen, usually as a rounded pill, so it seems to hover above the page.",
     "focus ring": "The outline that shows which button, link or field is selected when someone moves through a page with the keyboard. Without it, keyboard users can’t tell where they are.",
     "full-bleed": "Stretching all the way to the edges of the screen, with no margin at the sides. Large photos and background videos are often full-bleed.",
@@ -187,6 +189,7 @@
     "inline validation": "A form checks each field as you fill it in and shows any problem right next to that field, instead of listing every error after you press Submit.",
     "kebab menu": "The three vertical dots next to an item that open a menu of extra actions, such as Edit or Delete. With horizontal dots it’s called a meatball menu.",
     "kerning": "Adjusting the space between a particular pair of letters. The top of a T can sit over the curve of an o so the two look evenly spaced.",
+    "law of proximity": "People read things that sit close together as belonging together. A label right next to its field looks like that field’s label, even with no line or box around them.",
     "layout shift": "Content on a page jumps after it appears, for example when an image loads late and pushes the text below it down while you read.",
     "line clamp": "Cutting text off after a set number of lines and ending it with “…”, so cards stay the same height however long their titles are.",
     "maintenance shaft": "Code added only so that people or agents can inspect and control a running app, such as a debug endpoint, a test-only login or a command that seeds data. Users never see it.",
@@ -210,7 +213,8 @@
     "split button": "A button with two parts: the main part does the usual action and a small arrow beside it opens a menu of related ones, such as Publish with Schedule.",
     "sticky header": "A header that stays pinned to the top of the screen while the rest of the page scrolls underneath it.",
     "UI": "The user interface is the part of a product you interact with, including buttons, labels, menus and messages.",
-    "UX": "The user experience is what it feels like to get something done. Can you book a ticket easily and tell whether the booking worked?"
+    "UX": "The user experience is what it feels like to get something done. Can you book a ticket easily and tell whether the booking worked?",
+    "Von Restorff effect": "The one thing that looks different from everything around it is the one people notice and remember, such as a single coloured button in a row of grey ones."
   },
   "Security & privacy": {
     ".env file": "A file in a project folder that holds settings, often API keys and passwords, in plain text for the app to read when it starts.",

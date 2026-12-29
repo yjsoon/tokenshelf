@@ -977,5 +977,12 @@
     "category": "Testing",
     "damage": 4,
     "reason": "Tests every write path for concurrent duplicates, then fixes them"
+  },
+  {
+    "id": "4-design-principles",
+    "title": "4 design principles",
+    "category": "Design",
+    "damage": 1,
+    "reason": "Four short design rules to add to another prompt"
   }
 ]

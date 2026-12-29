@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (140 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (141 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -144,10 +144,11 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (14
 | 138 | 100-safe-improvements | 100 safe improvements | Workflow | 4 Heavy | Finds, implements and lands 100 repo-wide changes autonomously |
 | 139 | 10-dev-speed-improvements | 10 dev speed improvements | Workflow | 3 Solid | Audits repo and dev environment for ten speedups |
 | 140 | fire-every-write-twice | Fire every write twice | Testing | 4 Heavy | Tests every write path for concurrent duplicates, then fixes them |
+| 141 | 4-design-principles | 4 design principles | Design | 1 Light | Four short design rules to add to another prompt |
 
 ## Distribution
 
-- 1 Light: 22
+- 1 Light: 23
 - 2 Modest: 24
 - 3 Solid: 37
 - 4 Heavy: 39

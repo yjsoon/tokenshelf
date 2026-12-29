@@ -1152,5 +1152,13 @@
     "pucki": 4,
     "model": 4,
     "reason": "Double-fires every write, webhook and job, then fixes each break"
+  },
+  {
+    "id": "4-design-principles",
+    "title": "4 design principles",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "Four design rules to paste into prompts; no task itself"
   }
 ]
