@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (141 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (146 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -145,11 +145,16 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (14
 | 139 | 10-dev-speed-improvements | 10 dev speed improvements | Workflow | 3 Solid | Audits repo and dev environment for ten speedups |
 | 140 | fire-every-write-twice | Fire every write twice | Testing | 4 Heavy | Tests every write path for concurrent duplicates, then fixes them |
 | 141 | 4-design-principles | 4 design principles | Design | 1 Light | Four short design rules to add to another prompt |
+| 142 | undo-don-t-ask | Undo, Don't Ask | Design | 3 Solid | Adds delayed deletion, undo and permanent cleanup across app |
+| 143 | yesterday-s-screen-first | Yesterday's Screen First | Performance | 3 Solid | Adds per-user persistent cache, refresh and logout wiping |
+| 144 | the-0-1-second-button | The 0.1-Second Button | Design | 3 Solid | Updates every button with feedback and duplicate-tap protection |
+| 145 | show-the-work | Show the Work | Design | 3 Solid | Adds real progress steps and partial results app-wide |
+| 146 | nothing-jumps | Nothing Jumps | Performance | 3 Solid | Fixes layout shifts across phone and desktop, measures results |
 
 ## Distribution
 
 - 1 Light: 23
 - 2 Modest: 24
-- 3 Solid: 37
+- 3 Solid: 42
 - 4 Heavy: 39
 - 5 Wrecking ball: 18

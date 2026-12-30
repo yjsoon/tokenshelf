@@ -157,6 +157,7 @@ function card(p, id, { text, freshness, label, def }) {
       ${guidance?.[p.slug] ? `<button class="why" id="why-${id}" aria-labelledby="why-${id} title-${id}" aria-expanded="false" aria-controls="note-${id}">${icons['paw-print']}Why run this?</button>` : ''}
     </footer>
     ${guidance?.[p.slug] ? `<div id="note-${id}" hidden></div>` : ''}
+    ${p.more ? `<div class="meta"><span>${escape(p.more.note)} <a href="${escape(p.sources[0])}" target="_blank" rel="noopener">${escape(p.more.link)}</a></span></div>` : ''}
     ${repeat(p.repeat)}
   </article>`
 }

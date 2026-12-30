@@ -1160,5 +1160,46 @@
     "pucki": 1,
     "model": 1,
     "reason": "Four design rules to paste into prompts; no task itself"
+  },
+  {
+    "id": "undo-don-t-ask",
+    "title": "Undo, Don't Ask",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Soft delete, undo toast and 30-day purge across delete flows"
+  },
+  {
+    "id": "yesterday-s-screen-first",
+    "title": "Yesterday's Screen First",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Per-user screen cache, quiet refresh and wipe on log out"
+  },
+  {
+    "id": "the-0-1-second-button",
+    "title": "The 0.1-Second Button",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Sweeps every button for pressed, busy and retry states"
+  },
+  {
+    "id": "show-the-work",
+    "title": "Show the Work",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 4,
+    "reason": "Wires real progress steps and partial results through slow operations"
+  },
+  {
+    "id": "nothing-jumps",
+    "title": "Nothing Jumps",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Reserves space for all media, measures CLS before and after"
   }
 ]

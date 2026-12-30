@@ -82,7 +82,7 @@ function add(
   prefix,
   category,
   titles,
-  { author, coder = [], extract, reference, sources: declared, published, label, edited } = {},
+  { author, coder = [], extract, reference, sources: declared, published, label, edited, more } = {},
 ) {
   const matches = notes.filter((n) => n.endsWith('.md') && n.startsWith(prefix))
   if (matches.length !== 1)
@@ -127,6 +127,8 @@ function add(
       era: era(publishedAt),
       label,
       edited,
+      // A pointer shown under the card, linking to the source for the rest of a series.
+      more,
       reference: reference && section(reference),
     }
     if (image) {
@@ -378,6 +380,17 @@ add('100 safe', 'Workflow', ['100 safe improvements'])
 add('10 dev speed', 'Workflow', ['10 dev speed improvements'])
 add('Fire every write', 'Testing', ['Fire every write twice'])
 add('4 design', 'Design', ['4 design principles'])
+add(
+  'Feel instant',
+  ['Design', 'Performance', 'Design', 'Design', 'Performance'],
+  ['Undo, Don\'t Ask', 'Yesterday\'s Screen First', 'The 0.1-Second Button', 'Show the Work', 'Nothing Jumps'],
+  {
+    more: {
+      note: 'One of Vox’s 20 tricks to make your app feel instant.',
+      link: 'See the original post for the other 15',
+    },
+  },
+)
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

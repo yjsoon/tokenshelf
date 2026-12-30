@@ -109,6 +109,7 @@ const examples = {
   'shared element transition': 'You tap a project’s thumbnail in a grid and it grows smoothly into the large image at the top of that project’s page.',
   'split button': 'A Publish button with a small arrow beside it. Click Publish to post now, or the arrow to choose Schedule or Save as draft.',
   'sticky header': 'The menu bar stays at the top of the screen while you scroll a long article, and gains a thin line underneath once the page moves.',
+  'stale-while-revalidate': 'A chat app opens on the messages it saved last time, then adds new ones as they arrive without moving what you’re reading.',
   'bottom sheet': 'On a phone, tapping Filters slides a panel up from the bottom. You swipe it down to close it.',
 }
 

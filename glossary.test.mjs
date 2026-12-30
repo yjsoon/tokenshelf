@@ -53,6 +53,7 @@ test('terms with punctuation, irregular plurals and overlapping phrases work in 
   assert.deepEqual([...matcher.matches(text)].map(m => m.word),
     ['n+1', 'query', 'PR', 'dependency', 'API key', 'TLA+', '.env file', 'CI/CD', 'property test'])
   assert.deepEqual([...matcher.matches('CLIent, my_login, AGENTSxmd, builder')], [])
+  assert.deepEqual([...matcher.matches('Log in, then wipe it on log out. Check the log.')].map(m => m.text), ['log'])
   assert.equal(matcher.lookup('regexes'), 'regular expression')
   assert.equal(matcher.lookup('sub-agents'), 'subagent')
   assert.equal(matcher.lookup('retries'), 'retry')

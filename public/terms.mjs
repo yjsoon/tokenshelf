@@ -23,12 +23,15 @@ export function termMatcher(words) {
     refactoring: 'refactor', "astra'd": 'Astra’d', 'hill climbing': 'hill climb', "fitts's law": 'Fitts’s law',
   }
   for (const [form, word] of Object.entries(variants)) if (words.includes(word)) forms.set(form, word)
+  // Longer phrases that contain a term in another sense; matching them leaves the text plain.
+  for (const phrase of ['log in', 'log out']) if (!forms.has(phrase)) forms.set(phrase, undefined)
   const keys = [...forms.keys()].sort((a, b) => b.length - a.length)
   const pattern = new RegExp('(?<!\\w)(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?!\\w)', 'gi')
   return {
     lookup: (text) => forms.get(text.toLowerCase()),
     *matches(text) {
       for (const match of text.matchAll(pattern)) {
+        if (!forms.get(match[0].toLowerCase())) continue
         yield { word: forms.get(match[0].toLowerCase()), index: match.index, text: match[0] }
       }
     },

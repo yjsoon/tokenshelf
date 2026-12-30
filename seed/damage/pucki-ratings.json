@@ -984,5 +984,40 @@
     "category": "Design",
     "damage": 1,
     "reason": "Four short design rules to add to another prompt"
+  },
+  {
+    "id": "undo-don-t-ask",
+    "title": "Undo, Don't Ask",
+    "category": "Design",
+    "damage": 3,
+    "reason": "Adds delayed deletion, undo and permanent cleanup across app"
+  },
+  {
+    "id": "yesterday-s-screen-first",
+    "title": "Yesterday's Screen First",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "Adds per-user persistent cache, refresh and logout wiping"
+  },
+  {
+    "id": "the-0-1-second-button",
+    "title": "The 0.1-Second Button",
+    "category": "Design",
+    "damage": 3,
+    "reason": "Updates every button with feedback and duplicate-tap protection"
+  },
+  {
+    "id": "show-the-work",
+    "title": "Show the Work",
+    "category": "Design",
+    "damage": 3,
+    "reason": "Adds real progress steps and partial results app-wide"
+  },
+  {
+    "id": "nothing-jumps",
+    "title": "Nothing Jumps",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "Fixes layout shifts across phone and desktop, measures results"
   }
 ]
