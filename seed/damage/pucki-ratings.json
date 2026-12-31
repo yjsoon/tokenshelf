@@ -1019,5 +1019,12 @@
     "category": "Performance",
     "damage": 3,
     "reason": "Fixes layout shifts across phone and desktop, measures results"
+  },
+  {
+    "id": "high-conviction-check",
+    "title": "High conviction check",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "Short follow-up asking for confidence in existing recommendations"
   }
 ]

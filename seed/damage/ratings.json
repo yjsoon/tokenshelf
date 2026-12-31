@@ -1201,5 +1201,14 @@
     "pucki": 3,
     "model": 3,
     "reason": "Reserves space for all media, measures CLS before and after"
+  },
+  {
+    "id": "high-conviction-check",
+    "title": "High conviction check",
+    "damage": 1,
+    "pucki": 1,
+    "model": 2,
+    "astra": 1,
+    "reason": "Short follow-up asking for confidence in existing recommendations"
   }
 ]

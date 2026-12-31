@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (146 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (147 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -150,10 +150,11 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (14
 | 144 | the-0-1-second-button | The 0.1-Second Button | Design | 3 Solid | Updates every button with feedback and duplicate-tap protection |
 | 145 | show-the-work | Show the Work | Design | 3 Solid | Adds real progress steps and partial results app-wide |
 | 146 | nothing-jumps | Nothing Jumps | Performance | 3 Solid | Fixes layout shifts across phone and desktop, measures results |
+| 147 | high-conviction-check | High conviction check | Workflow | 1 Light | Short follow-up asking for confidence in existing recommendations |
 
 ## Distribution
 
-- 1 Light: 23
+- 1 Light: 24
 - 2 Modest: 24
 - 3 Solid: 42
 - 4 Heavy: 39

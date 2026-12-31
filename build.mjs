@@ -391,6 +391,7 @@ add(
     },
   },
 )
+add('High conviction', 'Workflow', ['High conviction check'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.
