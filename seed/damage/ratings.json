@@ -1210,5 +1210,117 @@
     "model": 2,
     "astra": 1,
     "reason": "Short follow-up asking for confidence in existing recommendations"
+  },
+  {
+    "id": "polish-pass",
+    "title": "Polish pass",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 4,
+    "reason": "Browser tests every width and 3G, fixes issues, screenshots each fix"
+  },
+  {
+    "id": "fix-layout-shift",
+    "title": "Fix layout shift",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Loads every page at two widths, fixes shifts, records videos"
+  },
+  {
+    "id": "size-skeletons-to-the-real-ui",
+    "title": "Size skeletons to the real UI",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Measures loaded states with Playwright, resizes every skeleton component"
+  },
+  {
+    "id": "keyboard-only",
+    "title": "Keyboard only",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 5,
+    "reason": "Tabs through every screen and form, fixes each focus problem"
+  },
+  {
+    "id": "cut-the-extra-words",
+    "title": "Cut the extra words",
+    "damage": 2,
+    "pucki": 1,
+    "model": 2,
+    "astra": 3,
+    "reason": "Removes secondary copy, adjusts layouts where screens depend on it"
+  },
+  {
+    "id": "remove-the-slop",
+    "title": "Remove the slop",
+    "damage": 3,
+    "pucki": 2,
+    "model": 3,
+    "astra": 3,
+    "reason": "Strips most of one UI, a large but bounded edit"
+  },
+  {
+    "id": "rebuild-on-a-scale",
+    "title": "Rebuild on a scale",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 4,
+    "reason": "Rebuilds a whole dashboard on new tokens, screenshots two widths"
+  },
+  {
+    "id": "learn-from-last-weeks-bugs",
+    "title": "Learn from last week’s bugs",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Reads a week of bugfixes and writes an analysis"
+  },
+  {
+    "id": "a-smaller-first-load",
+    "title": "A smaller first load",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 4,
+    "reason": "Builds, measures, lazy-loads routes and dependencies, verifies and compares"
+  },
+  {
+    "id": "faster-web-fonts",
+    "title": "Faster web fonts",
+    "damage": 5,
+    "pucki": 4,
+    "model": 5,
+    "astra": 5,
+    "reason": "Subsets and splits every font, pixel-diffs pages before and after"
+  },
+  {
+    "id": "make-it-verifiable",
+    "title": "Make it verifiable",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "Short question; the agent plans how to verify one change"
+  },
+  {
+    "id": "everything-thats-broken",
+    "title": "Everything that’s broken",
+    "damage": 5,
+    "pucki": 4,
+    "model": 5,
+    "astra": 5,
+    "reason": "Reads the whole project, fixes many issues, lists the rest"
+  },
+  {
+    "id": "could-this-be-simpler",
+    "title": "Could this be simpler?",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "One-line question about the current change"
   }
 ]

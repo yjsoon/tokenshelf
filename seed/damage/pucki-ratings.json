@@ -1026,5 +1026,96 @@
     "category": "Workflow",
     "damage": 1,
     "reason": "Short follow-up asking for confidence in existing recommendations"
+  },
+  {
+    "id": "polish-pass",
+    "title": "Polish pass",
+    "category": "Design",
+    "damage": 3,
+    "reason": "Tests several devices and fixes issues with screenshots"
+  },
+  {
+    "id": "fix-layout-shift",
+    "title": "Fix layout shift",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "Finds and fixes layout shifts across pages and interactions"
+  },
+  {
+    "id": "size-skeletons-to-the-real-ui",
+    "title": "Size skeletons to the real UI",
+    "category": "Design",
+    "damage": 3,
+    "reason": "Measures loaded UI states and resizes skeleton components"
+  },
+  {
+    "id": "keyboard-only",
+    "title": "Keyboard only",
+    "category": "Design",
+    "damage": 3,
+    "reason": "Tests every screen by keyboard and fixes focus problems"
+  },
+  {
+    "id": "cut-the-extra-words",
+    "title": "Cut the extra words",
+    "category": "Design",
+    "damage": 1,
+    "reason": "A short standing rule about removing extra interface text"
+  },
+  {
+    "id": "remove-the-slop",
+    "title": "Remove the slop",
+    "category": "Design",
+    "damage": 2,
+    "reason": "One pass removing unnecessary interface elements"
+  },
+  {
+    "id": "rebuild-on-a-scale",
+    "title": "Rebuild on a scale",
+    "category": "Design",
+    "damage": 3,
+    "reason": "Audits a dashboard and rebuilds it using defined scales"
+  },
+  {
+    "id": "learn-from-last-weeks-bugs",
+    "title": "Learn from last week’s bugs",
+    "category": "Review",
+    "damage": 2,
+    "reason": "Reviews one week of bugfixes and suggests architectural changes"
+  },
+  {
+    "id": "a-smaller-first-load",
+    "title": "A smaller first load",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "Measures bundle and loading, then lazy-loads and verifies"
+  },
+  {
+    "id": "faster-web-fonts",
+    "title": "Faster web fonts",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "Subsets fonts, splits files and verifies rendering across pages"
+  },
+  {
+    "id": "make-it-verifiable",
+    "title": "Make it verifiable",
+    "category": "Testing",
+    "damage": 1,
+    "reason": "Asks how to make one change verifiable"
+  },
+  {
+    "id": "everything-thats-broken",
+    "title": "Everything that’s broken",
+    "category": "Review",
+    "damage": 4,
+    "reason": "Audits the whole project, fixes issues and lists the rest"
+  },
+  {
+    "id": "could-this-be-simpler",
+    "title": "Could this be simpler?",
+    "category": "Simplification",
+    "damage": 1,
+    "reason": "A short question asking whether something can be simpler"
   }
 ]

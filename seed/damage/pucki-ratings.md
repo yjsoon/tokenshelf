@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (147 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (160 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -151,11 +151,24 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (14
 | 145 | show-the-work | Show the Work | Design | 3 Solid | Adds real progress steps and partial results app-wide |
 | 146 | nothing-jumps | Nothing Jumps | Performance | 3 Solid | Fixes layout shifts across phone and desktop, measures results |
 | 147 | high-conviction-check | High conviction check | Workflow | 1 Light | Short follow-up asking for confidence in existing recommendations |
+| 148 | polish-pass | Polish pass | Design | 3 Solid | Tests several devices and fixes issues with screenshots |
+| 149 | fix-layout-shift | Fix layout shift | Performance | 4 Heavy | Finds and fixes layout shifts across pages and interactions |
+| 150 | size-skeletons-to-the-real-ui | Size skeletons to the real UI | Design | 3 Solid | Measures loaded UI states and resizes skeleton components |
+| 151 | keyboard-only | Keyboard only | Design | 3 Solid | Tests every screen by keyboard and fixes focus problems |
+| 152 | cut-the-extra-words | Cut the extra words | Design | 1 Light | A short standing rule about removing extra interface text |
+| 153 | remove-the-slop | Remove the slop | Design | 2 Modest | One pass removing unnecessary interface elements |
+| 154 | rebuild-on-a-scale | Rebuild on a scale | Design | 3 Solid | Audits a dashboard and rebuilds it using defined scales |
+| 155 | learn-from-last-weeks-bugs | Learn from last week’s bugs | Review | 2 Modest | Reviews one week of bugfixes and suggests architectural changes |
+| 156 | a-smaller-first-load | A smaller first load | Performance | 3 Solid | Measures bundle and loading, then lazy-loads and verifies |
+| 157 | faster-web-fonts | Faster web fonts | Performance | 4 Heavy | Subsets fonts, splits files and verifies rendering across pages |
+| 158 | make-it-verifiable | Make it verifiable | Testing | 1 Light | Asks how to make one change verifiable |
+| 159 | everything-thats-broken | Everything that’s broken | Review | 4 Heavy | Audits the whole project, fixes issues and lists the rest |
+| 160 | could-this-be-simpler | Could this be simpler? | Simplification | 1 Light | A short question asking whether something can be simpler |
 
 ## Distribution
 
-- 1 Light: 24
-- 2 Modest: 24
-- 3 Solid: 42
-- 4 Heavy: 39
+- 1 Light: 27
+- 2 Modest: 26
+- 3 Solid: 47
+- 4 Heavy: 42
 - 5 Wrecking ball: 18

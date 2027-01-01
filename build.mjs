@@ -392,6 +392,20 @@ add(
   },
 )
 add('High conviction', 'Workflow', ['High conviction check'])
+// Found through https://aiforui.dev/prompts; each card credits and dates the original post.
+add('Polish pass', 'Design', ['Polish pass'])
+add('Fix layout shift', 'Performance', ['Fix layout shift'])
+add('Size skeletons', 'Design', ['Size skeletons to the real UI'])
+add('Keyboard only', 'Design', ['Keyboard only'])
+add('Cut the extra words', 'Design', ['Cut the extra words'])
+add('Remove the slop', 'Design', ['Remove the slop'])
+add('Rebuild on a scale', 'Design', ['Rebuild on a scale'])
+add('Learn from last week', 'Review', ['Learn from last week’s bugs'])
+add('A smaller first load', 'Performance', ['A smaller first load'])
+add('Faster web fonts', 'Performance', ['Faster web fonts'])
+add('Make it verifiable', 'Testing', ['Make it verifiable'])
+add('Everything that', 'Review', ['Everything that’s broken'])
+add('Could this be simpler', 'Simplification', ['Could this be simpler?'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.
