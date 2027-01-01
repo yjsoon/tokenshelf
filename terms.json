@@ -163,6 +163,7 @@
     "wall time": "The real time a task takes from start to finish, including any waiting."
   },
   "Design & UX": {
+    "accordion": "A stack of headings that each open to show the text below them and close to hide it again. FAQ pages often use one.",
     "accessibility tree": "The list of an app’s buttons, text fields and other controls, with each one’s name, role and state, that the operating system gives to screen readers and other assistive tools.",
     "AXPress": "The macOS accessibility action that activates a control, as a click would. Screen readers and automation tools use it to press a button without moving the pointer.",
     "backdrop blur": "An effect that blurs whatever sits behind a panel, so the panel looks like frosted glass.",
@@ -197,6 +198,7 @@
     "maintenance shaft": "Code added only so that people or agents can inspect and control a running app, such as a debug endpoint, a test-only login or a command that seeds data. Users never see it.",
     "masonry": "A layout of equal-width columns where each item keeps its own height, so items stack like uneven bricks. Pinterest uses one.",
     "mesh gradient": "A gradient where several colours blend into each other in soft, uneven patches instead of running in one straight direction.",
+    "morph": "An animation where one shape smoothly turns into another, such as a play triangle bending into the two bars of a pause button.",
     "micro-interaction": "A small response to one user action, such as a button that dips when pressed or a switch that slides when tapped.",
     "onboarding": "The first steps that help someone start using a product. A writing app might open a sample document you can edit right away.",
     "optimistic update": "An app shows a change before the server confirms it. For example, a heart lights up as soon as you tap it, even while the app is still saving your like.",
@@ -209,6 +211,7 @@
     "screen reader": "Software that reads text and describes controls aloud or through a braille display. It can announce a button’s name and whether you can press it.",
     "scrim": "A dark, see-through layer that makes text readable over an image, usually a gradient. The dimmed page behind a dialog is also a scrim.",
     "scroll reveal": "Content that fades or slides into view as you scroll down to it, instead of being there from the start.",
+    "scroll snap": "Scrolling that always comes to rest on a whole item, such as a full card or photo, instead of stopping halfway between two.",
     "segmented control": "A small group of buttons joined in one rounded box that switches how you see the same content, such as Day, Week and Month on a chart.",
     "shared element transition": "An animation where one item travels from one screen to the next, such as a thumbnail that grows into the header of the page it opens.",
     "skeleton": "Grey placeholder shapes laid out like the content that is still loading. When the real content arrives it takes their place, so the page doesn’t jump.",
