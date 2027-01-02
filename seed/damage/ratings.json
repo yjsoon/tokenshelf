@@ -1322,5 +1322,23 @@
     "pucki": 1,
     "model": 1,
     "reason": "One-line question about the current change"
+  },
+  {
+    "id": "do-the-hard-right-thing",
+    "title": "Do the hard, right thing",
+    "damage": 3,
+    "pucki": 4,
+    "model": 3,
+    "astra": 3,
+    "reason": "Replaces quick workarounds with root-cause fixes and real speedups"
+  },
+  {
+    "id": "push-to-the-limits-of-physics",
+    "title": "Push to the limits of physics",
+    "damage": 4,
+    "pucki": 5,
+    "model": 4,
+    "astra": 4,
+    "reason": "Open-ended benchmark loops on hot paths until near hardware limits"
   }
 ]

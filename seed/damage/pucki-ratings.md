@@ -1,6 +1,6 @@
 # Token Shelf damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (160 cards).
+Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (162 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -164,11 +164,13 @@ Rated from each prompt's full text at https://tokenshelf.tk.sg/prompts/*.txt (16
 | 158 | make-it-verifiable | Make it verifiable | Testing | 1 Light | Asks how to make one change verifiable |
 | 159 | everything-thats-broken | Everything that’s broken | Review | 4 Heavy | Audits the whole project, fixes issues and lists the rest |
 | 160 | could-this-be-simpler | Could this be simpler? | Simplification | 1 Light | A short question asking whether something can be simpler |
+| 161 | do-the-hard-right-thing | Do the hard, right thing | Performance | 4 Heavy | Rewrites workarounds to address underlying root causes |
+| 162 | push-to-the-limits-of-physics | Push to the limits of physics | Performance | 5 Wrecking ball | Repeatedly optimizes critical code toward hardware limits |
 
 ## Distribution
 
 - 1 Light: 27
 - 2 Modest: 26
 - 3 Solid: 47
-- 4 Heavy: 42
-- 5 Wrecking ball: 18
+- 4 Heavy: 43
+- 5 Wrecking ball: 19

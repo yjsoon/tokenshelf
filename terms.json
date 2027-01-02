@@ -141,11 +141,13 @@
     "webhook": "A web address one service calls to tell another that something happened, such as a payment going through."
   },
   "Performance": {
+    "bandwidth": "How much data a connection or a computer’s memory can move each second. A video call stutters when the network has too little bandwidth for the picture.",
     "benchmark": "A repeatable way to measure performance. Timing the same search before and after a change can show whether it actually got faster.",
     "bottleneck": "The part of a system that holds up the rest. Making a page render faster may barely help if most of the wait is a database query.",
     "cache": "A copy kept somewhere quick to reach. A browser can reuse a saved logo on every page until the copy expires or changes.",
     "CLS": "Cumulative Layout Shift, a score for how much a page’s content jumps around while it loads. Google counts under 0.1 as good.",
     "CPU": "The central processing unit carries out the instructions in a program. A busy CPU might spend most of its time resizing photos.",
+    "frame time": "How long a program takes to draw one frame on screen. At 60 frames per second each frame gets about 16 milliseconds, so a longer frame time shows up as stutter.",
     "hot path": "A part of a program that runs so often that even a small delay there can slow down the whole program.",
     "hot-path": "Describes code that runs so often that even a small delay there can slow down the whole program.",
     "jitter": "Uneven timing that you can see or feel. A loading screen might update smoothly for a moment, stall, then jump ahead.",

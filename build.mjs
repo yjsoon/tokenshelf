@@ -406,6 +406,7 @@ add('Faster web fonts', 'Performance', ['Faster web fonts'])
 add('Make it verifiable', 'Testing', ['Make it verifiable'])
 add('Everything that', 'Review', ['Everything that’s broken'])
 add('Could this be simpler', 'Simplification', ['Could this be simpler?'])
+add('Grok 5 perf', 'Performance', ['Do the hard, right thing', 'Push to the limits of physics'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

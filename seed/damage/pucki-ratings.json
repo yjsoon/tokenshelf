@@ -1117,5 +1117,19 @@
     "category": "Simplification",
     "damage": 1,
     "reason": "A short question asking whether something can be simpler"
+  },
+  {
+    "id": "do-the-hard-right-thing",
+    "title": "Do the hard, right thing",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "Rewrites workarounds to address underlying root causes"
+  },
+  {
+    "id": "push-to-the-limits-of-physics",
+    "title": "Push to the limits of physics",
+    "category": "Performance",
+    "damage": 5,
+    "reason": "Repeatedly optimizes critical code toward hardware limits"
   }
 ]

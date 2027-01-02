@@ -17,6 +17,7 @@ const preferred = {
   'state machine': 'find-implicit-state-machines',
   'two-way door': 'two-way-doors-swing-freely',
   'root cause': 'accountable-engineering-owner',
+  timeout: 'five-parallel-breakers',
   tautological: 'no-tautological-tests',
   commit: 'incremental-commits',
   handoff: 'agent-handoff',
